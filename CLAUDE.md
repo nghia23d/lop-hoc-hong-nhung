@@ -17,6 +17,11 @@
 - Văn phong tự nhiên, không “mùi AI”: tránh câu sáo rỗng, tránh lạm dụng gạch ngang dài và liệt kê ba vế, không hứa điểm số.
 - Hiệu ứng vừa phải, luôn tôn trọng `prefers-reduced-motion`. Giữ focus rõ ràng, chạm ≥44px trên mobile.
 
+## Hình ảnh nhân vật
+- Hình cô Nhung trên poster và ảnh poster: `co-nhung.webp`, `lop-hoc.webp`, `co-nhung-avatar.webp` (cắt từ poster gốc).
+- Nhân vật thêm (cô đứng toàn thân `co-nhung-dung.webp`, anh Nghĩa `nghia.webp`, `nghia-avatar.webp`) ghép từ bộ **Open Peeps** (CC0) qua `react-peeps`, script ở `tools/nhan-vat/tao-nhan-vat.js`. Muốn thêm dáng mới thì dùng lại script này, đừng tự vẽ SVG tay (người dùng chê xấu) và không có khóa API tạo ảnh AI.
+- Màu nét `#17203D`, nền vàng `#FEC329` chấm bi `#FFE7A6` để khớp poster.
+
 ## Kiểm tra trước khi push
 - `npm run build` không lỗi.
 - Chụp màn hình desktop 1440px và mobile 390px (Playwright): không tràn ngang, không lỗi console.
