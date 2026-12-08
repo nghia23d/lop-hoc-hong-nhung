@@ -4,13 +4,17 @@ import Footer from '../components/Footer.astro';
 import { SITE, NAV } from '../config.mjs';
 import SEO from '../data/seo.json';
 import '@fontsource/be-vietnam-pro/400.css';
-import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
 import '@fontsource/be-vietnam-pro/800.css';
 import '@fontsource/be-vietnam-pro/900.css';
 import '@fontsource/pangolin/400.css';
 import '../styles/global.css';
+// Tải trước font của tiêu đề và chữ thường để màn hình đầu không bị nháy font
+import f900vi from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-900-normal.woff2?url';
+import f900la from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-900-normal.woff2?url';
+import f400vi from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url';
+import f400la from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url';
 
 // Tiêu đề/mô tả lấy từ src/data/seo.json theo `page`; trang bài viết truyền trực tiếp qua props.
 const { page, type = 'website', crumbs } = Astro.props;
@@ -19,25 +23,27 @@ const title = Astro.props.title ?? pageSeo.title ?? SEO.siteName;
 const description = Astro.props.description ?? pageSeo.description ?? '';
 const image = Astro.props.image || pageSeo.image || SEO.defaultImage;
 const fullTitle = page === 'home' ? title : `${title} | ${SEO.siteName}`;
+// abs(): đường dẫn trong web → URL đầy đủ (có base khi web nằm trong thư mục con)
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p) => new URL(p.startsWith('/') && !p.startsWith(B + '/') ? B + p : p, Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
+const ogImage = abs(image);
 const org = {
   '@context': 'https://schema.org',
   '@type': ['EducationalOrganization', 'LocalBusiness'],
-  description: 'Lớp Toán và Khoa học tự nhiên, tối đa 10 học sinh mỗi lớp, kèm 1-1 tận nhà. Luyện thi vào lớp 10 và tốt nghiệp THPT.',
-  image: new URL('/assets/og.jpg', Astro.site).href,
-  priceRange: '$$',
+  description: SITE.description,
+  image: abs(SEO.defaultImage).href,
   areaServed: 'TP. Hồ Chí Minh',
   ...(SITE.fanpageUrl ? { sameAs: [SITE.fanpageUrl] } : {}),
   name: SITE.name,
-  url: SITE.url,
-  logo: new URL('/assets/logo-1024.png', Astro.site).href,
+  url: abs('/').href,
+  logo: abs('/assets/logo-1024.png').href,
   telephone: '+84' + SITE.phone.slice(1),
   address: { '@type': 'PostalAddress', streetAddress: '71 Trương Quốc Dung', addressLocality: 'Phường Phú Nhuận', addressRegion: 'TP. Hồ Chí Minh', addressCountry: 'VN' },
 };
 // Breadcrumb cho Google ở trang con: Trang chủ › (các cấp) › trang hiện tại
 const trail = page === 'home' ? null : [{ name: 'Trang chủ', url: '/' }, ...(crumbs || []), { name: Astro.props.title ?? NAV.find((n) => n.id === page)?.label ?? title, url: Astro.url.pathname }];
-const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.url, Astro.site).href })) };
+const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.url).href })) };
 ---
 <!DOCTYPE html>
 <html lang="vi">
@@ -48,6 +54,7 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
   <meta name="theme-color" content="#E1272C">
+  {[f900la, f900vi, f400la, f400vi].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo-1024.png">
   <link rel="sitemap" href="/sitemap-index.xml">

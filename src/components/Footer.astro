@@ -2,7 +2,7 @@
 import { SITE, NAV } from '../config.mjs';
 const { page } = Astro.props;
 const form = page === 'home' ? '#dang-ky' : '/lien-he/#dang-ky';
-const band = !['home', 'lien-he', 'admin'].includes(page);
+const band = !['home', 'lien-he', 'admin', '404'].includes(page);
 ---
 {band && (
   <section class="cta-band">
@@ -26,7 +26,7 @@ const band = !['home', 'lien-he', 'admin'].includes(page);
       <p class="slogan">Đồng hành cùng em đến điểm 10.</p>
       <ul class="contact">
         <li><span>Điện thoại & Zalo</span><a href={`tel:${SITE.phone}`}>{SITE.phoneText}</a></li>
-        <li><span>Trang Facebook</span>{SITE.fanpageUrl ? <a href={SITE.fanpageUrl} target="_blank" rel="noopener">{SITE.fanpageName}</a> : SITE.fanpageName}</li>
+        {SITE.fanpageUrl && <li><span>Trang Facebook</span><a href={SITE.fanpageUrl} target="_blank" rel="noopener">{SITE.fanpageName}</a></li>}
         <li><span>Địa chỉ</span><a href={SITE.mapLink} target="_blank" rel="noopener">{SITE.address}</a></li>
       </ul>
       <nav class="foot-links" aria-label="Liên kết cuối trang">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>

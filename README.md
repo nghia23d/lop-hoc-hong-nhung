@@ -39,6 +39,8 @@ npm run preview    # xem thử bản build
     │   ├── seo.json        ★ Tiêu đề, mô tả Google từng trang, ảnh chia sẻ, mã Search Console
     │   ├── faq.json        ★ Câu hỏi thường gặp (mục Hỏi đáp)
     │   ├── media.json      ★ Ảnh, video, bảng vàng điểm thi, cảm nhận
+    │   ├── schedule.json   ★ Lịch khai giảng
+    │   ├── media.demo.json Nội dung mẫu (có nhãn “Mẫu minh họa”) khi chưa có ảnh thật
     │   └── quiz.js         Câu đố “Thử sức 30 giây” theo lớp 6–9
     ├── scripts/            JS chia theo chức năng: menu, quiz, form, ảnh/video, tab, hiệu ứng
     └── styles/             CSS chia theo khu vực: tokens (màu), base, layout, home, pages, blog, responsive
@@ -57,11 +59,13 @@ npm run preview    # xem thử bản build
 | Tiêu đề, mô tả trên Google (SEO) | Trang quản trị, hoặc `src/data/seo.json` |
 | SEO riêng cho bài viết | Trường `seoTitle`, `seoDescription`, `image` trong bài |
 | Câu đố thử sức lớp 6–9 | `src/data/quiz.js` |
+| Lịch khai giảng (trang Khóa học) | Trang quản trị, hoặc `src/data/schedule.json` |
+| Nội dung mẫu khi chưa có ảnh thật | `src/data/media.demo.json` (tắt bằng `showDemo: false` trong `media.json`) |
 | Ảnh, video, điểm thi, cảm nhận | Trang quản trị, hoặc `src/data/media.json` |
 | Viết bài Cẩm nang | Trang quản trị, hoặc thêm file `.md` vào `src/content/blog/` |
 | Thêm trang mới | Tạo `src/pages/ten-trang.astro`, thêm vào `NAV` trong `src/config.mjs` |
 
-Ô ảnh/video chưa có dữ liệu sẽ tự hiện khung “Sắp cập nhật”. Ảnh có thể là file tải lên, link Google Drive (dạng `drive:ID`, file phải bật “Bất kỳ ai có đường liên kết”) hoặc link YouTube.
+Nhóm ảnh/video/điểm thi/cảm nhận nào chưa có dữ liệu thật sẽ hiện **nội dung mẫu có nhãn “Mẫu minh họa”**; thêm dữ liệu thật vào nhóm nào thì mẫu của nhóm đó tự biến mất. Ảnh có thể là file tải lên, link Google Drive (dạng `drive:ID`, file phải bật “Bất kỳ ai có đường liên kết”) hoặc link YouTube.
 
 ## 4. Trang quản trị (không cần code)
 
@@ -73,7 +77,15 @@ Dùng [Pages CMS](https://pagescms.org), miễn phí, đăng nhập bằng GitHu
 
 Trên web có trang `/admin/` hướng dẫn nhanh (đã ẩn khỏi Google).
 
-## 5. Đưa web lên mạng: Cloudflare Pages (miễn phí)
+## 5. Đưa web lên mạng
+
+### Đang chạy: GitHub Pages (miễn phí)
+
+Web đang chạy tại **https://nghia23d.github.io/lop-hoc-hong-nhung/**. Mỗi lần push lên nhánh `main`, GitHub Actions (`.github/workflows/deploy.yml`) tự build và cập nhật web sau 1–2 phút. Xem tiến trình ở tab **Actions** của repo.
+
+Vì web nằm trong thư mục con `/lop-hoc-hong-nhung/`, workflow truyền `SITE_URL` và `BASE_PATH` khi build; `astro.config.mjs` tự gắn tiền tố này vào mọi đường dẫn. Khi chuyển sang tên miền riêng thì không cần làm gì thêm.
+
+### Khi có tên miền: Cloudflare Pages (miễn phí, nhanh hơn ở Việt Nam)
 
 1. Tạo tài khoản https://dash.cloudflare.com → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → chọn repo này.
 2. Build command: `npm run build` · Output directory: `dist`.
@@ -112,13 +124,17 @@ Sau này nếu cần quản lý học sinh, tiến độ học tập: Cloudflare
 | Quản trị nội dung | Pages CMS | Sửa trên web, lưu thẳng vào GitHub |
 | SEO | @astrojs/sitemap, robots.txt, canonical, Open Graph, JSON-LD (tổ chức giáo dục, hỏi đáp, breadcrumb, bài viết) | Chỉnh trong trang quản trị, sẵn sàng cho Google Search Console |
 | Lưu trữ code | GitHub | |
-| Hosting đề xuất | Cloudflare Pages | Miễn phí, tự build khi push |
+| Hosting | GitHub Pages (hiện tại) · Cloudflare Pages (khi có tên miền) | Miễn phí, tự build khi push |
+| Video giới thiệu mẫu | HyperFrames (HTML → video) | `public/assets/demo/gioi-thieu.mp4` |
 | Bản đồ | Google Maps embed | Không cần API key |
 | Logo | SVG vẽ lại | `public/assets/logo.svg`, có bản PNG 1024px |
 
 Khả năng tiếp cận: có link “bỏ qua đến nội dung”, focus rõ ràng, tôn trọng chế độ giảm chuyển động (`prefers-reduced-motion`), kích thước chạm đủ lớn trên điện thoại.
 
 ## 9. Việc cần làm tiếp
+
+Danh sách đầy đủ và ý tưởng nội dung: `docs/Y-TUONG-NOI-DUNG.md`.
+
 
 - [ ] Link fanpage Facebook → `fanpageUrl` trong `src/config.mjs`
 - [ ] Ảnh thật của cô, lớp học, video, bảng điểm, cảm nhận (qua trang quản trị)

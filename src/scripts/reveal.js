@@ -10,6 +10,5 @@ export function initReveal() {
   }, { rootMargin: '0px 0px -8% 0px' });
   observe = function (root) { $$('.reveal:not(.in)', root).forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io ? io.observe(el) : el.classList.add('in'); }); };
   observe();
-  observe();
 }
 export const revealIn = (root) => observe(root);

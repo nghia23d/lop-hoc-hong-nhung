@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base page="404" title="Không tìm thấy trang" description="Trang em tìm không tồn tại hoặc đã được đổi địa chỉ.">
+  <meta slot="head" name="robots" content="noindex">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="tag">Lỗi 404</p>
+      <h1>Ối, trang này<br><span class="red">không có trong vở.</span></h1>
+      <p class="lead">Có thể đường dẫn đã cũ hoặc gõ nhầm. Em quay về trang chủ, hoặc nhắn cô nếu cần tìm gì nhé.</p>
+      <div class="cta-row"><a class="btn btn-red btn-lg" href="/">Về trang chủ →</a><a class="btn btn-ghost btn-lg" href="/lien-he/">Liên hệ cô Nhung</a></div>
+    </div>
+  </section>
+</Base>

@@ -38,7 +38,7 @@
 .form{background:#fff;color:var(--ink);border-radius:28px;padding:30px;box-shadow:0 40px 80px -30px rgba(80,0,0,.6);display:grid;gap:14px}
 .form h3{font-size:24px;margin-bottom:4px}
 .form label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
-.form input:not([type=radio]),.form select,.form textarea{width:100%;border:2px solid var(--line);background:#FFFCF6;border-radius:12px;padding:12px 14px;font-weight:500;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.form input:not([type=radio]),.form select,.form textarea{width:100%;border:2px solid var(--line);background:#FFFCF6;border-radius:12px;padding:12px 14px;font-weight:400;font-size:16px;transition:border-color .2s,box-shadow .2s}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px var(--yellow-l)}
 .form [aria-invalid=true]{border-color:var(--red)!important}
 .row2{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}
@@ -50,7 +50,7 @@
 .pills span{display:block;text-align:center;border:2px solid var(--line);border-radius:12px;padding:11px 6px;cursor:pointer;font-size:15px;transition:all .2s}
 .pills input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
 .pills input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-.opt{font-weight:500;color:var(--ink2)}
+.opt{font-weight:400;color:var(--ink2)}
 .err{color:var(--red-d);font-weight:700;font-size:14.5px;min-height:0}
 .err:empty,.ok-msg:empty{display:none}
 .ok-msg{background:var(--green-50);color:#0E5C3A;border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px}
@@ -87,3 +87,4 @@
 .mbar a svg{width:17px;height:17px;fill:currentColor;margin-right:6px;vertical-align:-3px}
 .map-link{display:inline-block;margin-top:10px;color:var(--yellow);font-weight:700;text-decoration:none}
 .form-note{font-size:13.5px;color:var(--ink2);text-align:center}
+.slogan-cta{font-family:var(--hand);font-size:22px;color:#FFE3E3;margin-top:14px}

@@ -1,6 +1,7 @@
 // Thông tin chung của lớp — sửa ở đây, cả web tự cập nhật.
 export const SITE = {
   name: 'Lớp học luyện thi Hồng Nhung',
+  description: 'Lớp Toán và Khoa học tự nhiên, tối đa 10 học sinh mỗi lớp, kèm 1-1 tận nhà. Luyện thi vào lớp 10 và tốt nghiệp THPT.',
   // Đổi thành tên miền thật khi mua (dùng cho canonical, sitemap, ảnh chia sẻ).
   url: 'https://lop-hoc-hong-nhung.pages.dev',
   teacher: 'Lê Hồng Nhung',

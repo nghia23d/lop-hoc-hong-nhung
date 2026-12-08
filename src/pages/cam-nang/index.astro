@@ -5,8 +5,9 @@ import Base from '../../layouts/Base.astro';
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date - a.data.date);
 // Chủ đề sắp viết — xóa dòng tương ứng khi đã có bài thật
 const upcoming = [
-  { subject: 'KHTN', color: 'green', big: '⚛', title: 'Học KHTN lớp 8 sao cho nhớ lâu?' },
-  { subject: 'Thi vào 10', color: 'blue', big: '10', title: 'Lộ trình ôn thi vào 10 trong 5 tháng' },
+  { subject: 'KHTN', color: 'green', big: '⚛', title: 'Học KHTN lớp 6–9 thế nào để không học vẹt?' },
+  { subject: 'Thi vào 10', color: 'red', big: '100', title: 'Ôn thi vào 10 từ lớp 8: lộ trình theo từng học kỳ' },
+  { subject: 'THPT', color: 'blue', big: '12', title: 'Kế hoạch 100 ngày ôn thi tốt nghiệp THPT môn Toán' },
 ];
 ---
 <Base page="cam-nang">
@@ -18,7 +19,7 @@ const upcoming = [
       <p class="lead">Kinh nghiệm học Toán, KHTN và ôn thi rút ra từ chính những buổi học trên lớp, viết ngắn gọn cho học sinh và ba mẹ.</p>
     </div>
   </section>
-  <section class="sec" style="padding-top:12px">
+  <section class="sec pt-s">
     <div class="wrap posts">
       {posts.map((p) => (
         <a class="post-card reveal" href={`/cam-nang/${p.id}/`}>

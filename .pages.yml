@@ -20,14 +20,14 @@ content:
       - { name: title, label: Tiêu đề, type: string, required: true }
       - { name: description, label: Mô tả ngắn (hiện ở danh sách & Google), type: text, required: true }
       - { name: date, label: Ngày đăng, type: date, required: true }
-      - { name: subject, label: Môn / chủ đề, type: string, default: Toán }
-      - { name: readTime, label: Thời gian đọc, type: string, default: 5 phút đọc }
+      - { name: subject, label: Môn / chủ đề, type: string, default: Toán, required: true }
+      - { name: readTime, label: Thời gian đọc, type: string, default: 5 phút đọc, required: true }
       - name: cover
         label: Ảnh bìa dạng chữ
         type: object
         fields:
-          - { name: big, label: Chữ to (VD 5 hoặc 10), type: string }
-          - { name: text, label: Dòng chữ nhỏ, type: string }
+          - { name: big, label: Chữ to (VD 5 hoặc 10), type: string, required: true }
+          - { name: text, label: Dòng chữ nhỏ, type: string, required: true }
           - { name: color, label: Màu, type: select, options: { values: [red, green, blue] }, default: red }
       - { name: image, label: Ảnh bìa (tùy chọn, cũng là ảnh khi chia sẻ Facebook/Zalo), type: image }
       - { name: seoTitle, label: SEO · Tiêu đề trên Google (bỏ trống = dùng Tiêu đề), type: string }
@@ -41,6 +41,7 @@ content:
     path: src/data/media.json
     format: json
     fields:
+      - { name: showDemo, label: Hiện nội dung mẫu ở nhóm chưa có dữ liệu thật, type: boolean, default: true }
       - name: items
         label: Ảnh & video
         type: object
@@ -50,6 +51,7 @@ content:
           - { name: upload, label: Tải ảnh lên, type: image }
           - { name: src, label: Hoặc dán link (Google Drive dạng drive:ID, YouTube, .mp4), type: string }
           - { name: caption, label: Chú thích, type: string }
+          - { name: thumb, label: Ảnh đại diện cho video (tùy chọn), type: image }
       - name: scores
         label: Bảng vàng điểm thi (chỉ kết quả thật, có sự đồng ý)
         type: object
@@ -101,55 +103,67 @@ content:
             label: Trang chủ
             type: object
             fields:
-              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
-              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
               - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
           - name: gioi-thieu
             label: Về cô Nhung
             type: object
             fields:
-              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
-              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
               - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
           - name: khoa-hoc
             label: Khóa học
             type: object
             fields:
-              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
-              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
               - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
           - name: thanh-tich
             label: Thành tích
             type: object
             fields:
-              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
-              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
               - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
           - name: thu-vien
             label: Thư viện
             type: object
             fields:
-              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
-              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
               - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
           - name: cam-nang
             label: Cẩm nang
             type: object
             fields:
-              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
-              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
               - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
           - name: lien-he
             label: Liên hệ
             type: object
             fields:
-              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
-              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
               - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
-          - name: admin
-            label: Quản trị
-            type: object
-            fields:
-              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
-              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
-              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
+
+  - name: schedule
+    label: Lịch khai giảng (trang Khóa học)
+    type: file
+    path: src/data/schedule.json
+    format: json
+    fields:
+      - { name: isSample, label: Đây là lịch mẫu (hiện nhãn “Lịch mẫu”), type: boolean, default: true }
+      - { name: note, label: Ghi chú dưới bảng (khi là lịch mẫu), type: text }
+      - name: rows
+        label: Các lớp
+        type: object
+        list: true
+        fields:
+          - { name: grade, label: Lớp (VD Lớp 9), type: string, required: true }
+          - { name: subject, label: Môn, type: string, required: true }
+          - { name: days, label: Ngày học, type: string }
+          - { name: time, label: Giờ học, type: string }
+          - { name: seats, label: Tình trạng, type: select, options: { values: [Còn chỗ, Sắp đủ, Đã đủ, Nhận đăng ký] } }

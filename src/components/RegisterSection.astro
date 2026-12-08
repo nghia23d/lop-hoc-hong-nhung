@@ -7,8 +7,9 @@ import { SITE } from '../config.mjs';
     <div class="final-copy reveal">
       <p class="tag tag-light">Khai giảng Học kỳ 2 · Khóa 2027</p>
       <h2>Giữ chỗ cho em<br>trước khi lớp đủ 10.</h2>
-      <p>Điền vài dòng, bấm gửi là xong. Cô sẽ hẹn lịch kiểm tra đầu vào, không mất phí và chưa cần đóng gì. Học phí hợp lý, báo rõ từ đầu, chỉ đóng khi em đã học thử và thấy hợp.</p>
+      <p>{SITE.sheetEndpoint ? "Điền vài dòng, bấm gửi là xong." : "Điền vài dòng, bấm gửi rồi dán vào khung chat Zalo là xong."} Cô sẽ hẹn lịch kiểm tra đầu vào, không mất phí và chưa cần đóng gì. Học phí hợp lý, báo rõ từ đầu, chỉ đóng khi em đã học thử và thấy hợp.</p>
       <a class="big-phone" href={`tel:${SITE.phone}`}><small>Điện thoại & Zalo · Cô Hồng Nhung</small>{SITE.phoneText}</a>
+      <p class="slogan-cta">Đồng hành cùng em đến điểm 10.</p>
     </div>
     <form class="form reveal" id="form" novalidate data-endpoint={SITE.sheetEndpoint}>
       <h3>Đăng ký kiểm tra đầu vào</h3>

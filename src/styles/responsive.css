@@ -78,3 +78,10 @@
   .mark path{stroke-dashoffset:0}
   .track,.pulse,.seal svg,.floaters span,.chip{animation:none!important}
 }
+@media (max-width:560px){
+  .chip-seats{position:static;margin:12px auto 0;width:max-content;animation:none}
+  .hero-visual{max-width:270px;padding-bottom:8px}
+  .seal{width:104px}
+  .btn-sm{min-height:44px}
+  .table-wrap{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+}

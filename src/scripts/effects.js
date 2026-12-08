@@ -1,4 +1,4 @@
-import { $, $$ } from './dom.js';
+import { $ } from './dom.js';
 export function initEffects() {
   /* mobile action bar: hide while the registration form is on screen */
   var reg = $('#dang-ky');

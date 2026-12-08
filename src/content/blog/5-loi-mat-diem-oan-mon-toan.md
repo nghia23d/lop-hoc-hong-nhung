@@ -23,7 +23,7 @@ Lỗi kinh điển: chuyển vế quên đổi dấu, hoặc nhân, chia hai v�
 
 ## 3. Không đối chiếu điều kiện khi kết luận
 
-Giải ra nghiệm rồi kết luận ngay, quên rằng phương trình chứa căn, chứa ẩn ở mẫu, hay bài toán thực tế (số người, số sản phẩm phải là số nguyên dương) đều có điều kiện. Ví dụ giải x − 1 = √(x + 5), bình phương hai vế ra x = 4 hoặc x = −1. Thử lại: x = −1 cho vế trái bằng −2 nhưng căn thì không âm, nên phải loại. Đáp án chỉ còn x = 4.
+Giải ra nghiệm rồi kết luận ngay, quên rằng phương trình chứa ẩn ở mẫu hay bài toán thực tế (số người, số sản phẩm phải là số nguyên dương) đều có điều kiện. Ví dụ giải (x² − 4)/(x − 2) = 0 ra x = 2 hoặc x = −2. Nhưng x = 2 làm mẫu bằng 0 nên phải loại. Đáp án chỉ còn x = −2.
 
 **Nên làm:** viết điều kiện ngay dòng đầu bài giải, và câu kết luận luôn bắt đầu bằng “Đối chiếu điều kiện…”.
 

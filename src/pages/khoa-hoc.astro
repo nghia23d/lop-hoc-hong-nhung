@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
+import SCHEDULE from '../data/schedule.json';
 ---
 <Base page="khoa-hoc">
 <section class="page-hero">
@@ -11,7 +12,7 @@ import SectionHead from '../components/SectionHead.astro';
     <p class="lead">Ngay từ buổi đầu, em và ba mẹ biết tháng này học gì, mục tiêu là gì và đang tiến bộ tới đâu. Chọn khối lớp để xem lộ trình Học kỳ 2.</p>
   </div>
 </section>
-<section class="sec" style="padding-top:12px">
+<section class="sec pt-s">
   <div class="wrap">
     <div data-tabs class="reveal">
       <div class="seg" role="tablist" aria-label="Chọn khối lớp">
@@ -26,7 +27,7 @@ import SectionHead from '../components/SectionHead.astro';
   </div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec pt-0">
   <div class="wrap">
     <SectionHead tag="Hình thức học">Lớp nhóm nhỏ hay <span class="red">kèm 1-1 tận nhà?</span>
       <Fragment slot="sub">Cùng một phương pháp và lộ trình cá nhân hóa bằng AI, chỉ khác cách học. Chưa biết chọn gì, cô tư vấn sau buổi kiểm tra đầu vào.</Fragment>
@@ -38,11 +39,54 @@ import SectionHead from '../components/SectionHead.astro';
   </div>
 </section>
 
+<section class="sec pt-0">
+  <div class="wrap">
+    <SectionHead tag="Lịch khai giảng Học kỳ 2">Chọn lớp, <span class="red">giữ chỗ sớm.</span>
+      <Fragment slot="sub">Mỗi lớp tối đa 10 em. Lớp đủ chỗ, cô mở lớp mới thay vì nhận thêm.</Fragment>
+    </SectionHead>
+    <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Lịch khai giảng (vuốt ngang để xem hết)">
+      {SCHEDULE.isSample && <span class="demo-badge">Lịch mẫu</span>}
+      <table class="schedule">
+        <thead><tr><th scope="col">Lớp</th><th scope="col">Môn</th><th scope="col">Ngày học</th><th scope="col">Giờ</th><th scope="col">Tình trạng</th></tr></thead>
+        <tbody>
+          {SCHEDULE.rows.map((r) => (
+            <tr><td><b>{r.grade}</b></td><td>{r.subject}</td><td>{r.days}</td><td>{r.time}</td><td><span class:list={['pill', r.seats === 'Sắp đủ' ? 'pill-red' : 'pill-green']}>{r.seats}</span></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {SCHEDULE.isSample && <p class="note mt-m">{SCHEDULE.note}</p>}
+  </div>
+</section>
+
+<section class="sec pt-0">
+  <div class="wrap grid2 items-start fit">
+    <article class="card reveal fit-yes">
+      <h3>Lớp cô phù hợp với em nếu</h3>
+      <ul>
+        <li>Em muốn hiểu bài thật sự, không chỉ chép cách giải</li>
+        <li>Em đang hổng một phần kiến thức và muốn lấp lại từ gốc</li>
+        <li>Em chuẩn bị thi vào 10 hoặc tốt nghiệp THPT và cần lộ trình rõ ràng</li>
+        <li>Ba mẹ muốn biết con học tới đâu qua báo cáo đều đặn</li>
+      </ul>
+    </article>
+    <article class="card reveal fit-no">
+      <h3>Có thể chưa phù hợp nếu</h3>
+      <ul>
+        <li>Gia đình cần một lời hứa chắc chắn về con số điểm</li>
+        <li>Em chỉ muốn có người làm bài tập giúp</li>
+        <li>Em cần học các môn ngoài Toán và Khoa học tự nhiên</li>
+      </ul>
+      <p class="fit-foot">Chưa chắc? Buổi kiểm tra đầu vào miễn phí sẽ giúp cả nhà quyết định.</p>
+    </article>
+  </div>
+</section>
+
 <section class="sec sec-tint">
   <div class="wrap">
     <SectionHead tag="Thông tin lớp học">Học thế nào, <span class="red">học ở đâu?</span>
     </SectionHead>
-    <div class="table-wrap reveal">
+    <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Bảng thông tin lớp học (vuốt ngang để xem hết)">
       <table>
         <thead><tr><th scope="col">Khối lớp</th><th scope="col">Môn</th><th scope="col">Mục tiêu</th><th scope="col">Sĩ số</th></tr></thead>
         <tbody>
@@ -53,7 +97,7 @@ import SectionHead from '../components/SectionHead.astro';
         </tbody>
       </table>
     </div>
-    <div class="grid3" style="margin-top:22px">
+    <div class="grid3 mt-m">
       <article class="card reveal"><h3>Mỗi buổi 90 phút</h3><p>Học trực tiếp tại 71 Trương Quốc Dung, Phú Nhuận. Lịch cụ thể theo từng lớp, cô gửi qua Zalo khi xếp lớp.</p></article>
       <article class="card reveal"><h3>Học phí hợp lý</h3><p>Báo rõ từ đầu theo khối lớp, môn và hình thức học. Học thử trước, thấy phù hợp mới đóng phí.</p></article>
       <article class="card reveal"><h3>Nghỉ học có phép</h3><p>Em nhận tài liệu, bài tập của buổi đó và được cô hỗ trợ phần chưa hiểu để không hổng bài.</p></article>
