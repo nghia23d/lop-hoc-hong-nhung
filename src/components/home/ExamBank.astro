@@ -1,0 +1,44 @@
+---
+import '../../styles/home/ExamBank.css';
+// 04 · Kho đề luôn cập nhật: đề bám sát cấu trúc thi + AI hỗ trợ biên soạn
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+---
+<section class="sec" id="kho-de">
+  <div class="wrap bank-in">
+    <div>
+      <SectionHead tag="04 · Kho đề luôn cập nhật" num="04">Đề sát cấu trúc thi.<br><span class="red">Luôn được cập nhật.</span>
+        <Fragment slot="sub">Cô tự biên soạn kho đề và chỉnh ngay mỗi khi Sở, Bộ GD&ĐT công bố đề minh họa hay cấu trúc mới. AI giúp làm nhanh và kỹ hơn, cô duyệt từng câu trước khi đến tay em.</Fragment>
+      </SectionHead>
+      <ul class="bank-list">
+        <li class="reveal"><span class="ic ic-red"><Icon name="clipboard-check" /></span><div><b>Đúng cấu trúc đề thật</b>Đủ số câu, dạng bài và thang điểm như đề thi vào 10 TP.HCM, đề tốt nghiệp THPT ba phần.</div></li>
+        <li class="reveal"><span class="ic ic-blue"><Icon name="refresh-cw" /></span><div><b>Cập nhật liên tục</b>Có đề minh họa mới là kho đề được chỉnh theo, em không luyện đề lỗi thời.</div></li>
+        <li class="reveal"><span class="ic ic-green"><Icon name="sparkles" /></span><div><b>AI tạo đề biến thể</b>Từ một dạng bài, AI sinh thêm đề tương tự với số liệu khác để em luyện tới khi chắc.</div></li>
+        <li class="reveal"><span class="ic ic-orange"><Icon name="sliders-horizontal" /></span><div><b>Độ khó vừa sức từng em</b>Đề được trộn từ nhận biết tới vận dụng cao, khớp với lộ trình và lỗi sai của em.</div></li>
+      </ul>
+    </div>
+
+    <div class="exam reveal" aria-label="Ví dụ minh họa một đề luyện trong kho đề">
+      <div class="exam-back" aria-hidden="true"></div>
+      <div class="exam-card">
+        <div class="exam-head">
+          <div><small>Kho đề lớp cô Nhung</small><b>Đề luyện vào 10 · Số 12</b></div>
+          <span class="muted">Minh họa</span>
+        </div>
+        <div class="exam-meta"><span>7 bài · 120 phút</span><span>Cấu trúc TP.HCM</span><span class="upd">Cập nhật 12/2026</span></div>
+        <ol class="exam-rows">
+          <li><span>Bài 1</span>Hàm số y = ax² và đồ thị<em>1,5đ</em></li>
+          <li><span>Bài 3</span>Thống kê, xác suất thực tế<em>1,5đ</em></li>
+          <li><span>Bài 6</span>Bài toán thực tế lập hệ<em>1đ</em></li>
+          <li><span>Bài 7</span>Hình học phẳng, 3 ý<em>3đ</em></li>
+        </ol>
+        <p class="ai-label">Mức độ câu hỏi</p>
+        <div class="levels" role="img" aria-label="Nhận biết 30%, thông hiểu 30%, vận dụng 25%, vận dụng cao 15%">
+          <i style="--w:30%"></i><i style="--w:30%"></i><i style="--w:25%"></i><i style="--w:15%"></i>
+        </div>
+        <ul class="legend"><li>Nhận biết</li><li>Thông hiểu</li><li>Vận dụng</li><li>Vận dụng cao</li></ul>
+        <div class="exam-foot"><span>✦ AI đã tạo 3 đề biến thể</span><span class="ok">Cô Nhung đã duyệt ✓</span></div>
+      </div>
+    </div>
+  </div>
+</section>
