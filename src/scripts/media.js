@@ -38,6 +38,8 @@ export function initMedia() {
   $$('[data-media]').forEach(function (box) {
     var cat = box.dataset.media, n = +box.dataset.slots || 3, ar = box.dataset.ar;
     var list = M.items.filter(function (x) { return x.cat === cat; });
+    if (box.dataset.pick) list = list.slice(+box.dataset.pick).concat(list.slice(0, +box.dataset.pick)); // chọn ảnh thứ mấy làm ảnh chính
+    if (box.dataset.pick) list = list.slice(+box.dataset.pick).concat(list.slice(0, +box.dataset.pick)); // ảnh thứ mấy làm ảnh chính
     var html = list.slice(0, Math.max(n, list.length && box.dataset.all ? list.length : n)).map(function (x) { return frame(x, ar); });
     if (!list.length && box.dataset.fallback) html[0] = '<figure class="frame" style="--ar:' + (ar || '4/3') + '"><img src="' + withBase(box.dataset.fallback) + '" alt="' + esc(box.dataset.alt || '') + '"></figure>';
     while (html.length < n) html.push(empty(cat, ar));

@@ -8,13 +8,19 @@
     },
     {
       "cat": "co-giao",
+      "src": "/assets/co-nhung-dung.webp",
+      "caption": "",
+      "demo": true
+    },
+    {
+      "cat": "co-giao",
       "src": "/assets/demo/co-va-lop.webp",
       "caption": "",
       "demo": true
     },
     {
       "cat": "chuyen-gia",
-      "src": "/assets/nghia-chan-dung.svg",
+      "src": "/assets/nghia.webp",
       "caption": "",
       "demo": true
     },

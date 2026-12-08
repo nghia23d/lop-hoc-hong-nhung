@@ -132,6 +132,7 @@ Sau này nếu cần quản lý học sinh, tiến độ học tập: Cloudflare
 | Hosting | GitHub Pages (hiện tại) · Cloudflare Pages (khi có tên miền) | Miễn phí, tự build khi push |
 | Video giới thiệu mẫu | HyperFrames (HTML → video) | `public/assets/demo/gioi-thieu.mp4` |
 | Bản đồ | Google Maps embed | Không cần API key |
+| Nhân vật minh họa | Open Peeps (Pablo Stanley, miễn phí bản quyền CC0), ghép qua thư viện react-peeps | Cùng nét với poster: cô Nhung đứng giảng, anh Nghĩa |
 | Logo | SVG vẽ lại | `public/assets/logo.svg`, có bản PNG 1024px |
 
 Khả năng tiếp cận: có link “bỏ qua đến nội dung”, focus rõ ràng, tôn trọng chế độ giảm chuyển động (`prefers-reduced-motion`), kích thước chạm đủ lớn trên điện thoại.
