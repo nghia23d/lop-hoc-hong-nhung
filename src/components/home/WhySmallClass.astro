@@ -1,4 +1,5 @@
 ---
+import Logo from '../Logo.astro';
 import '../../styles/home/WhySmallClass.css';
 // 01 · So sánh lớp đông và lớp nhỏ
 import SectionHead from '../SectionHead.astro';
@@ -20,7 +21,7 @@ import SectionHead from '../SectionHead.astro';
       </div>
       <div class="vs" aria-hidden="true">VS</div>
       <div class="col col-new">
-        <h3><img loading="lazy" decoding="async" src="/assets/logo.svg" alt="" width="28" height="28"> Lớp cô Hồng Nhung</h3>
+        <h3><Logo size={28} /> Lớp cô Hồng Nhung</h3>
         <ul>
           <li><b>Tối đa 10</b> học sinh một lớp</li>
           <li>Hỏi ngay tại chỗ, cô giảng lại theo cách khác</li>

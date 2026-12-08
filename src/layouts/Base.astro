@@ -59,7 +59,7 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   {page !== '404' && <link rel="canonical" href={canonical}>}
   <meta name="theme-color" content="#E1272C">
   {[f900la, f900vi, f400la, f400vi].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
-  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" id="favicon" href={SITE.theme === 'vui' ? '/assets/logo.svg' : `/assets/logo-${SITE.theme}.svg`} type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo-1024.png">
   <link rel="sitemap" href="/sitemap-index.xml">
   <meta property="og:type" content={type}>
@@ -82,7 +82,7 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   <script is:inline>
     // Xem thử giao diện: thêm ?theme=xanh | co-dien | vui vào link (trình duyệt nhớ lựa chọn)
     (function (d) { d.classList.add('js'); try { var q = new URLSearchParams(location.search).get('theme'), ok = ['xanh', 'co-dien', 'vui'];
-      if (ok.indexOf(q) > -1) localStorage.setItem('theme', q); var t = localStorage.getItem('theme'); if (ok.indexOf(t) > -1) d.dataset.theme = t; } catch (e) {} })(document.documentElement);
+      if (ok.indexOf(q) > -1) localStorage.setItem('theme', q); var t = localStorage.getItem('theme'); if (ok.indexOf(t) > -1) { d.dataset.theme = t; var f = document.getElementById('favicon'); if (f) f.href = f.href.replace(/logo(-[a-z-]+)?\.svg/, t === 'vui' ? 'logo.svg' : 'logo-' + t + '.svg'); } } catch (e) {} })(document.documentElement);
   </script>
   <slot name="head" />
 </head>

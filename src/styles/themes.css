@@ -12,14 +12,14 @@
   --red:#1E4FD8; --red-d:#1739A8; --red-50:#EAF0FF;
   --yellow:#F5B800; --yellow-l:#DCE7FF; --yellow-50:#F1F6FF;
   --blue:#1E4FD8; --green:#0F8A5F; --orange:#E5850B;
-  --tint:#EEF4FF; --deep:#0B1F4B; --brand-red:#E1272C;
+  --tint:#EEF4FF; --deep:#0B1F4B; --logo:#1E4FD8;
 }
 :root[data-theme="co-dien"]{
   --bg:#FFFFFF; --paper:#fff; --ink:#14213D; --ink2:#4B5468; --line:#E4E7EE;
   --red:#B4232A; --red-d:#8F1B21; --red-50:#FBECEC;
   --yellow:#C9A227; --yellow-l:#F3E7C2; --yellow-50:#FBF6E8;
   --blue:#1F3A8A; --green:#1F6B4E; --orange:#B86E12;
-  --tint:#F5F6F9; --deep:#14213D; --brand-red:#B4232A;
+  --tint:#F5F6F9; --deep:#14213D; --logo:#B4232A;
   --serif:"Lora",Georgia,"Times New Roman",serif;
 }
 
@@ -62,12 +62,14 @@
 :is([data-theme="xanh"],[data-theme="co-dien"]) .btn-red{box-shadow:0 8px 18px -10px rgba(30,79,216,.6)}
 :is([data-theme="xanh"],[data-theme="co-dien"]) .btn-ghost{box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}
 :is([data-theme="xanh"],[data-theme="co-dien"]) :is(.burger){border-radius:10px}
+/* chữ HỒNG NHUNG ở footer nền tối: sáng hơn cho dễ đọc */
+[data-theme="xanh"] .brand-light b{color:#8FB0FF}
+[data-theme="co-dien"] .brand-light b{color:#F08A8F}
 
 /* chữ: tiêu đề chắc, bớt “poster” */
 :is([data-theme="xanh"],[data-theme="co-dien"]) h1{font-weight:800;letter-spacing:-.03em}
 :is([data-theme="xanh"],[data-theme="co-dien"]) h2{font-weight:800;letter-spacing:-.025em}
 :is([data-theme="xanh"],[data-theme="co-dien"]) .subj h3{text-transform:none}
-:is([data-theme="xanh"],[data-theme="co-dien"]) .brand b{color:var(--brand-red)}
 :is([data-theme="xanh"],[data-theme="co-dien"]) :is(.slogan,.slogan-cta){font-family:var(--f);font-weight:600}
 :is([data-theme="xanh"],[data-theme="co-dien"]) .tag::before{border-radius:50%}
 :is([data-theme="xanh"],[data-theme="co-dien"]) .big-phone{color:#fff}

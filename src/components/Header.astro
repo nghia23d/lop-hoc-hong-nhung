@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { SITE, NAV } from '../config.mjs';
 const { page } = Astro.props;
@@ -13,7 +14,7 @@ const form = page === 'home' ? '#dang-ky' : '/lien-he/#dang-ky';
 <header class="nav" id="top">
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label={`${SITE.name} – Trang chủ`}>
-      <img src="/assets/logo.svg" alt="" width="44" height="44">
+      <Logo size={44} />
       <span><small>Lớp học luyện thi</small><b>Hồng Nhung</b></span>
     </a>
     <nav id="menu" aria-label="Điều hướng chính">

@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { SITE, NAV } from '../config.mjs';
 const { page } = Astro.props;
@@ -23,7 +24,7 @@ const band = !['home', 'lien-he', 'admin', '404'].includes(page);
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <a class="brand brand-light" href="/" aria-label={`${SITE.name} – Trang chủ`}><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><span><small>Lớp học luyện thi</small><b>Hồng Nhung</b></span></a>
+      <a class="brand brand-light" href="/" aria-label={`${SITE.name} – Trang chủ`}><Logo size={44} /><span><small>Lớp học luyện thi</small><b>Hồng Nhung</b></span></a>
       <p class="slogan">Đồng hành cùng em đến điểm 10.</p>
       <ul class="contact">
         <li><span>Điện thoại & Zalo</span><a href={`tel:${SITE.phone}`}>{SITE.phoneText}</a></li>
