@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const date = d.date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+---
+<Base title={d.title} description={d.description} page="cam-nang" type="article">
+  <article class="article">
+    <header class="wrap art-head">
+      <p class="crumbs"><a href="/">Trang chủ</a> / <a href="/cam-nang/">Cẩm nang</a></p>
+      <p class="post-meta"><span class="pill pill-blue">{d.subject}</span> · {d.readTime} · Cô Hồng Nhung · <time datetime={d.date.toISOString()}>{date}</time></p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+    </header>
+    <div class="wrap prose art-body"><Content /></div>
+  </article>
+</Base>

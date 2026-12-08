@@ -1,0 +1,44 @@
+---
+import { SITE, NAV } from '../config.mjs';
+const { page } = Astro.props;
+const form = page === 'home' ? '#dang-ky' : '/lien-he/#dang-ky';
+const band = !['home', 'lien-he', 'admin'].includes(page);
+---
+{band && (
+  <section class="cta-band">
+    <div class="wrap cta-band-in">
+      <div>
+        <p class="tag tag-light">Kiểm tra đầu vào miễn phí</p>
+        <h2>Sẵn sàng bắt đầu cùng cô?</h2>
+        <p>Mỗi lớp chỉ 10 chỗ. Nhắn cô hôm nay để giữ chỗ cho Học kỳ 2.</p>
+      </div>
+      <div class="cta-band-btns">
+        <a class="btn btn-white btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào →</a>
+        <a class="btn btn-yellow btn-lg" href={SITE.zalo} target="_blank" rel="noopener">Nhắn Zalo cô Nhung</a>
+      </div>
+    </div>
+  </section>
+)}
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand brand-light" href="/" aria-label={`${SITE.name} – Trang chủ`}><img src="/assets/logo.svg" alt="" width="44" height="44"><span><small>Lớp học luyện thi</small><b>Hồng Nhung</b></span></a>
+      <p class="slogan">Đồng hành cùng em đến điểm 10.</p>
+      <ul class="contact">
+        <li><span>Hotline & Zalo</span><a href={`tel:${SITE.phone}`}>{SITE.phoneText}</a></li>
+        <li><span>Fanpage</span>{SITE.fanpageUrl ? <a href={SITE.fanpageUrl} target="_blank" rel="noopener">{SITE.fanpageName}</a> : SITE.fanpageName}</li>
+        <li><span>Địa chỉ</span><a href={SITE.mapLink} target="_blank" rel="noopener">{SITE.address}</a></li>
+      </ul>
+      <nav class="foot-links" aria-label="Liên kết cuối trang">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    </div>
+    <div class="map">
+      <iframe title="Bản đồ đường đến lớp: 71 Trương Quốc Dung, Phú Nhuận" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={SITE.mapEmbed}></iframe>
+    </div>
+  </div>
+  <p class="copy">© {new Date().getFullYear()} {SITE.name} · Toán & Khoa học tự nhiên · Phú Nhuận, TP.HCM</p>
+</footer>
+<div class="mbar" aria-label="Liên hệ nhanh">
+  <a href={`tel:${SITE.phone}`}>📞 Gọi cô</a>
+  <a href={SITE.zalo} target="_blank" rel="noopener">💬 Zalo</a>
+  <a class="go" href={form}>Đăng ký</a>
+</div>

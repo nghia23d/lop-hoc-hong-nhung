@@ -1,0 +1,91 @@
+import { $, $$ } from './dom.js';
+import MEDIA from '../data/media.json';
+export function initMedia() {
+  /* ===== media: photos & videos from assets/data/media.js ===== */
+  // upload = ảnh tải lên từ trang quản trị; src = link (Drive/YouTube/đường dẫn)
+  var M = { items: (MEDIA.items || []).map(function (x) { return Object.assign({}, x, { src: x.upload || x.src }); }), scores: MEDIA.scores || [], reviews: MEDIA.reviews || [] };
+  var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var yt = function (u) { var m = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(u || ''); return m && m[1]; };
+  var drive = function (u) { var m = /^drive:(.+)$/.exec(u || '') || /drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/.exec(u || ''); return m && m[1]; };
+  var imgUrl = function (u) { var d = drive(u); return d ? 'https://drive.google.com/thumbnail?id=' + d + '&sz=w1600' : u; };
+  var thumbOf = function (it) { if (it.thumb) return imgUrl(it.thumb); var y = yt(it.src); if (y) return 'https://i.ytimg.com/vi/' + y + '/hqdefault.jpg'; var d = drive(it.src); return d ? 'https://drive.google.com/thumbnail?id=' + d + '&sz=w1000' : (it.type === 'video' ? '' : it.src); };
+  var LABEL = { 'chuyen-gia': 'Ảnh chuyên gia', 'co-giao': 'Ảnh cô Hồng Nhung', 'lop-hoc': 'Ảnh lớp học', 'diem-thi': 'Ảnh bảng điểm', 'video': 'Video bài giảng' };
+  var ICON = { img: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>', video: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>' };
+  var isVideo = function (it) { return it.type === 'video' || it.cat === 'video' || !!yt(it.src) || /\.(mp4|webm|mov)$/i.test(it.src || ''); };
+  var empty = function (cat, ar) { return '<div class="frame empty" style="--ar:' + (ar || '4/3') + '"><div>' + (cat === 'video' ? ICON.video : ICON.img) + '<span>' + (LABEL[cat] || 'Ảnh') + '</span><small>Sắp cập nhật</small></div></div>'; };
+  var frame = function (it, ar) {
+    var v = isVideo(it), t = thumbOf(it), n = M.items.indexOf(it);
+    return '<figure class="frame" style="--ar:' + (ar || '4/3') + '">' + (t ? '<img src="' + esc(t) + '" alt="' + esc(it.caption || LABEL[it.cat]) + '" loading="lazy">' : '<video src="' + esc(it.src) + '#t=0.5" muted preload="metadata"></video>') +
+      (v ? '<span class="play" aria-hidden="true"></span>' : '') + (it.caption ? '<figcaption>' + esc(it.caption) + '</figcaption>' : '') +
+      '<button class="open" type="button" data-n="' + n + '" aria-label="' + (v ? 'Xem video: ' : 'Phóng to ảnh: ') + esc(it.caption || LABEL[it.cat]) + '"></button></figure>';
+  };
+  /* <div data-media="co-giao" data-slots="3" data-ar="4/5"> → that many frames (real or placeholder) */
+  $$('[data-media]').forEach(function (box) {
+    var cat = box.dataset.media, n = +box.dataset.slots || 3, ar = box.dataset.ar;
+    var list = M.items.filter(function (x) { return x.cat === cat; });
+    var html = list.slice(0, Math.max(n, list.length && box.dataset.all ? list.length : n)).map(function (x) { return frame(x, ar); });
+    if (!list.length && box.dataset.fallback) html[0] = '<figure class="frame" style="--ar:' + (ar || '4/3') + '"><img src="' + box.dataset.fallback + '" alt="' + esc(box.dataset.alt || '') + '"></figure>';
+    while (html.length < n) html.push(empty(cat, ar));
+    box.innerHTML = html.join('');
+  });
+  /* gallery with filter tabs (thu-vien) */
+  var gal = $('#gallery');
+  if (gal) {
+    var cur = 'all';
+    var draw = function () {
+      var cats = cur === 'all' ? ['co-giao', 'lop-hoc', 'diem-thi', 'video'] : [cur];
+      var html = [];
+      cats.forEach(function (c) {
+        var list = M.items.filter(function (x) { return x.cat === c; });
+        if (list.length) list.forEach(function (x) { html.push(frame(x, c === 'video' ? '16/9' : '4/3')); });
+        else for (var k = 0; k < (cur === 'all' ? 1 : 3); k++) html.push(empty(c, c === 'video' ? '16/9' : '4/3'));
+      });
+      gal.innerHTML = html.join('');
+    };
+    $$('.tabs button').forEach(function (b) {
+      var c = b.dataset.cat, cnt = c === 'all' ? M.items.length : M.items.filter(function (x) { return x.cat === c; }).length;
+      if (cnt) b.insertAdjacentHTML('beforeend', '<span>' + cnt + '</span>');
+      b.addEventListener('click', function () { cur = c; $$('.tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); draw(); });
+    });
+    draw();
+  }
+  /* exam scores + reviews (thanh-tich, home) */
+  var scoreBox = $('#scores');
+  if (scoreBox) {
+    var s = M.scores.length ? M.scores : [{}, {}, {}, {}, {}, {}].slice(0, +scoreBox.dataset.slots || 6);
+    scoreBox.innerHTML = s.map(function (x) {
+      return '<article class="score-card">' + (x.img ? '<figure class="frame"><img src="' + esc(imgUrl(x.img)) + '" alt="Bảng điểm của ' + esc(x.name) + '" loading="lazy"></figure>' : empty('diem-thi')) +
+        '<div class="meta"><div><b>' + esc(x.name || 'Học sinh của lớp') + '</b><small>' + esc(x.exam || 'Kết quả sẽ cập nhật') + '</small></div><span class="pt">' + esc(x.score || '—') + '</span></div></article>';
+    }).join('');
+  }
+  var revBox = $('#reviews');
+  if (revBox) {
+    var r = M.reviews.length ? M.reviews : [0, 0, 0];
+    revBox.innerHTML = r.map(function (x) {
+      if (!x) return '<article class="tcard empty"><blockquote>“Cảm nhận của ba mẹ và học sinh sẽ được cập nhật tại đây.”</blockquote><div class="who"><span class="avatar">♡</span><div><b>Phụ huynh lớp cô Nhung</b>Sắp cập nhật</div></div></article>';
+      return '<article class="tcard"><blockquote>“' + esc(x.text) + '”</blockquote><div class="who"><span class="avatar">' + (x.img ? '<img src="' + esc(imgUrl(x.img)) + '" alt="">' : esc((x.name || '?').trim().split(' ').pop()[0])) + '</span><div><b>' + esc(x.name) + '</b>' + esc(x.role) + '</div></div></article>';
+    }).join('');
+  }
+  /* notes shown only while there is no real data yet */
+  if (M.scores.length || M.reviews.length) $$('[data-empty-note]').forEach(function (n) { n.hidden = true; });
+  /* lightbox */
+  if ($('.frame .open')) {
+    document.body.insertAdjacentHTML('beforeend', '<div class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh/video"><button class="x" type="button" aria-label="Đóng">×</button><div class="lb-in"></div></div>');
+    var lb = $('.lightbox'), lbIn = $('.lb-in'), last;
+    var close = function () { lb.classList.remove('on'); lbIn.innerHTML = ''; last && last.focus(); };
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.frame .open');
+      if (b) {
+        var it = M.items[+b.dataset.n]; if (!it) return; last = b;
+        var y = yt(it.src), d = drive(it.src), body;
+        if (y) body = '<iframe src="https://www.youtube-nocookie.com/embed/' + y + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="' + esc(it.caption || 'Video') + '"></iframe>';
+        else if (d && isVideo(it)) body = '<iframe src="https://drive.google.com/file/d/' + d + '/preview" allow="autoplay; fullscreen" allowfullscreen title="' + esc(it.caption || 'Video') + '"></iframe>';
+        else if (isVideo(it)) body = '<video src="' + esc(it.src) + '" controls autoplay playsinline></video>';
+        else body = '<img src="' + esc(imgUrl(it.src)) + '" alt="' + esc(it.caption || '') + '">';
+        lbIn.innerHTML = body + (it.caption ? '<p>' + esc(it.caption) + '</p>' : '');
+        lb.classList.add('on'); $('.x', lb).focus();
+      } else if (e.target === lb || e.target.closest('.lightbox .x')) close();
+    });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
+  }
+}

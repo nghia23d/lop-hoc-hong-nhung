@@ -1,0 +1,35 @@
+---
+import { SITE } from '../config.mjs';
+---
+<section class="final" id="dang-ky">
+  <div class="giant" aria-hidden="true">ĐIỂM 10</div>
+  <div class="wrap final-in">
+    <div class="final-copy reveal">
+      <p class="tag tag-light">Khai giảng Học kỳ 2 · Khóa 2027</p>
+      <h2>Giữ chỗ cho em<br>trước khi lớp đủ 10.</h2>
+      <p>Điền nhanh thông tin, bấm gửi: tin nhắn được soạn sẵn để gửi cô qua Zalo hoặc SMS. Cô sẽ hẹn lịch kiểm tra đầu vào miễn phí.</p>
+      <a class="big-phone" href={`tel:${SITE.phone}`}><small>Hotline & Zalo · Cô Hồng Nhung</small>{SITE.phoneText}</a>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <h3>Đăng ký kiểm tra đầu vào</h3>
+      <div class="row2"><label>Họ tên học sinh<input name="name" required placeholder="VD: Nguyễn Minh Anh"></label><label>Ba mẹ <span class="opt">(nếu ba mẹ đăng ký)</span><input name="parent" autocomplete="name" placeholder="VD: Chị Lan"></label></div>
+      <label>Số điện thoại liên hệ<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="VD: 0903 064 731"></label>
+      <div class="row2">
+        <label>Em đang học lớp<select name="grade" required><option value="">Chọn lớp</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option><option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option></select></label>
+        <fieldset><legend>Môn muốn học</legend>
+          <div class="pills"><label><input type="radio" name="subject" value="Toán" checked><span>Toán</span></label><label><input type="radio" name="subject" value="KHTN"><span>KHTN</span></label><label><input type="radio" name="subject" value="Toán + KHTN"><span>Cả hai</span></label></div>
+        </fieldset>
+      </div>
+      <fieldset><legend>Hình thức học</legend>
+        <div class="pills"><label><input type="radio" name="format" value="Lớp nhóm nhỏ" checked><span>Lớp nhóm (≤10 em)</span></label><label><input type="radio" name="format" value="Kèm 1-1 tận nhà"><span>Kèm 1-1 tận nhà</span></label></div>
+      </fieldset>
+      <label>Em đang gặp khó ở đâu? <span class="opt">(không bắt buộc)</span><textarea name="note" rows="2" placeholder="VD: Hình học yếu, hay mất điểm câu khó…"></textarea></label>
+      <p class="err" id="formErr" role="alert"></p>
+      <div class="form-btns">
+        <button class="btn btn-red btn-lg" type="submit" value="zalo">Gửi qua Zalo →</button>
+        <button class="btn btn-ghost" type="submit" value="sms">Gửi bằng SMS</button>
+      </div>
+      <p class="ok-msg" id="formOk" role="status"></p>
+    </form>
+  </div>
+</section>

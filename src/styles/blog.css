@@ -1,0 +1,23 @@
+/* Cẩm nang: danh sách bài và trang bài viết */
+/* blog */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.post-card{display:grid;gap:10px;align-content:start;background:#fff;border-radius:24px;padding:14px 14px 22px;box-shadow:var(--sh);border:1px solid var(--line);text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s}
+a.post-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
+.post-card h2{font-size:21px;letter-spacing:-.02em;padding:0 6px}
+.post-card p,.post-meta{color:var(--ink2);font-size:15px;padding:0 6px}
+.post-meta{font-weight:600;font-size:13.5px}
+.post-card.soon{opacity:.6}
+.post-cover{display:grid;place-items:center;aspect-ratio:16/10;border-radius:16px;color:#fff;text-align:center;background-size:22px 22px}
+.post-cover b{font-size:72px;font-weight:900;line-height:.9;letter-spacing:-.04em}
+.post-cover i{font-style:normal;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.08em;margin-top:-30px}
+.cv-red{background:var(--red) radial-gradient(rgba(255,255,255,.14) 2px,transparent 2.2px) 0 0/22px 22px}
+.cv-green{background:var(--green) radial-gradient(rgba(255,255,255,.14) 2px,transparent 2.2px) 0 0/22px 22px}
+.cv-blue{background:var(--blue) radial-gradient(rgba(255,255,255,.14) 2px,transparent 2.2px) 0 0/22px 22px}
+.art-head,.art-body{max-width:760px}
+.art-head{padding:56px 0 8px}
+.art-head h1{font-size:clamp(34px,4.6vw,54px);margin:14px 0 18px}
+.art-body{padding:24px 0 90px}
+.art-body h2{font-size:clamp(24px,2.6vw,30px);margin:36px 0 12px}
+.tip{background:var(--ink);color:#fff;border-radius:20px;padding:22px 24px;margin:32px 0}
+.tip b{color:var(--yellow);font-size:18px}
+.tip p{color:#D6DAEC!important;margin:6px 0 0!important}

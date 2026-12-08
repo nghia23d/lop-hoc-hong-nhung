@@ -1,0 +1,54 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config.mjs';
+import '../styles/global.css';
+
+const { title, description, page, image = '/assets/og.jpg', type = 'website' } = Astro.props;
+const fullTitle = page === 'home' ? title : `${title} | ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: SITE.name,
+  url: SITE.url,
+  logo: new URL('/assets/logo-1024.png', Astro.site).href,
+  telephone: '+84' + SITE.phone.slice(1),
+  address: { '@type': 'PostalAddress', streetAddress: '71 Trương Quốc Dung', addressLocality: 'Phường Phú Nhuận', addressRegion: 'TP. Hồ Chí Minh', addressCountry: 'VN' },
+};
+---
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta name="theme-color" content="#E1272C">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo-1024.png">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <meta property="og:type" content={type}>
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content={SITE.name}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
+  {SITE.gscVerification && <meta name="google-site-verification" content={SITE.gscVerification}>}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Pangolin&display=swap" rel="stylesheet">
+  <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  <slot name="head" />
+</head>
+<body>
+  <Header page={page} />
+  <main id="main"><slot /></main>
+  <Footer page={page} />
+  <script>import '../scripts/main.js';</script>
+</body>
+</html>

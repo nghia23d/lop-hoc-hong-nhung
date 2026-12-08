@@ -1,0 +1,13 @@
+/* Biến thiết kế: màu, bo góc, bóng, font. Đổi màu thương hiệu ở đây. */
+:root{
+  --bg:#FFF8EC; --paper:#fff; --ink:#151C36; --ink2:#4E5576; --line:#EBDFC9;
+  --red:#E1272C; --red-d:#B81B21; --red-50:#FDECEC;
+  --yellow:#FFC21F; --yellow-l:#FFE9A6; --yellow-50:#FFF4D2;
+  --blue:#2454C3; --blue-50:#E9EFFC; --green:#198B5A; --green-50:#E4F4EB; --orange:#EC8D17;
+  --r:22px; --r-sm:14px;
+  --sh:0 1px 0 rgba(21,28,54,.04),0 10px 30px -12px rgba(21,28,54,.18);
+  --sh-lg:0 30px 60px -24px rgba(21,28,54,.35);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --f:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --hand:"Pangolin","Be Vietnam Pro",cursive;
+}

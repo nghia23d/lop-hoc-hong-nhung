@@ -1,0 +1,30 @@
+// Thông tin chung của lớp — sửa ở đây, cả web tự cập nhật.
+export const SITE = {
+  name: 'Lớp học luyện thi Hồng Nhung',
+  // Đổi thành tên miền thật khi mua (dùng cho canonical, sitemap, ảnh chia sẻ).
+  url: 'https://lop-hoc-hong-nhung.pages.dev',
+  teacher: 'Lê Hồng Nhung',
+  years: 8, // số năm kinh nghiệm giảng dạy của cô Nhung
+  expert: 'Lê Trọng Nghĩa',
+  expertYears: 10, // số năm kinh nghiệm AI của chuyên gia công nghệ
+  phone: '0903064731',
+  phoneText: '0903.064.731',
+  zalo: 'https://zalo.me/0903064731',
+  address: '71 Trương Quốc Dung, P. Phú Nhuận, TP.HCM',
+  fanpageName: 'Lê Hồng Nhung',
+  fanpageUrl: '', // dán link fanpage Facebook vào đây
+  mapEmbed: 'https://maps.google.com/maps?q=71%20Tr%C6%B0%C6%A1ng%20Qu%E1%BB%91c%20Dung%2C%20Ph%C3%BA%20Nhu%E1%BA%ADn%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh&z=16&output=embed',
+  mapLink: 'https://maps.google.com/?q=71+Tr%C6%B0%C6%A1ng+Qu%E1%BB%91c+Dung,+Ph%C3%BA+Nhu%E1%BA%ADn,+H%E1%BB%93+Ch%C3%AD+Minh',
+  // Google Search Console → "Thẻ HTML" → dán phần content="..." vào đây
+  gscVerification: '',
+};
+
+export const NAV = [
+  { id: 'home', href: '/', label: 'Trang chủ' },
+  { id: 'gioi-thieu', href: '/gioi-thieu/', label: 'Về cô Nhung' },
+  { id: 'khoa-hoc', href: '/khoa-hoc/', label: 'Khóa học' },
+  { id: 'thanh-tich', href: '/thanh-tich/', label: 'Thành tích' },
+  { id: 'thu-vien', href: '/thu-vien/', label: 'Thư viện' },
+  { id: 'cam-nang', href: '/cam-nang/', label: 'Cẩm nang' },
+  { id: 'lien-he', href: '/lien-he/', label: 'Liên hệ' },
+];

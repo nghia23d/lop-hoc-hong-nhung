@@ -1,0 +1,68 @@
+# Cấu hình trang quản trị Pages CMS (https://app.pagescms.org)
+# Đăng nhập bằng GitHub → chọn repo này → sửa bài viết, ảnh, điểm thi ngay trên web.
+media:
+  input: public/assets/media
+  output: /assets/media
+
+content:
+  - name: blog
+    label: Cẩm nang (bài viết)
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, subject, date]
+      primary: title
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Tiêu đề, type: string, required: true }
+      - { name: description, label: Mô tả ngắn (hiện ở danh sách & Google), type: text, required: true }
+      - { name: date, label: Ngày đăng, type: date, required: true }
+      - { name: subject, label: Môn / chủ đề, type: string, default: Toán }
+      - { name: readTime, label: Thời gian đọc, type: string, default: 5 phút đọc }
+      - name: cover
+        label: Ảnh bìa dạng chữ
+        type: object
+        fields:
+          - { name: big, label: Chữ to (VD 5 hoặc 10), type: string }
+          - { name: text, label: Dòng chữ nhỏ, type: string }
+          - { name: color, label: Màu, type: select, options: { values: [red, green, blue] }, default: red }
+      - { name: draft, label: Bản nháp (chưa đăng), type: boolean, default: false }
+      - { name: body, label: Nội dung, type: rich-text }
+
+  - name: media
+    label: Ảnh · Video · Điểm thi · Cảm nhận
+    type: file
+    path: src/data/media.json
+    format: json
+    fields:
+      - name: items
+        label: Ảnh & video
+        type: object
+        list: true
+        fields:
+          - { name: cat, label: Nhóm, type: select, required: true, options: { values: [co-giao, chuyen-gia, lop-hoc, diem-thi, video] } }
+          - { name: upload, label: Tải ảnh lên, type: image }
+          - { name: src, label: Hoặc dán link (Google Drive dạng drive:ID, YouTube, .mp4), type: string }
+          - { name: caption, label: Chú thích, type: string }
+      - name: scores
+        label: Bảng vàng điểm thi (chỉ kết quả thật, có sự đồng ý)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Tên học sinh (VD Nguyễn Minh A.), type: string, required: true }
+          - { name: exam, label: Kỳ thi (VD Thi vào 10 · 2026), type: string }
+          - { name: subject, label: Môn, type: string }
+          - { name: score, label: Điểm, type: string }
+          - { name: img, label: Ảnh bảng điểm, type: image }
+      - name: reviews
+        label: Cảm nhận ba mẹ / học sinh (trích nguyên văn, có sự đồng ý)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Tên (VD Chị Lan), type: string, required: true }
+          - { name: role, label: Vai trò (VD Mẹ em Minh, lớp 9), type: string }
+          - { name: text, label: Nội dung, type: text, required: true }
+          - { name: img, label: Ảnh đại diện, type: image }
