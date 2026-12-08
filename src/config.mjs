@@ -6,7 +6,7 @@ export const SITE = {
   url: 'https://lop-hoc-hong-nhung.pages.dev',
   teacher: 'Lê Hồng Nhung',
   // Giao diện: 'xanh' (học thuật xanh) | 'co-dien' (cổ điển, chữ có chân) | 'vui' (phong cách poster)
-  theme: 'xanh',
+  theme: 'vui',
   years: 8, // số năm kinh nghiệm giảng dạy của cô Nhung
   expert: 'Lê Trọng Nghĩa',
   expertYears: 10, // số năm kinh nghiệm AI của chuyên gia công nghệ

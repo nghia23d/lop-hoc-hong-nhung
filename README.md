@@ -53,7 +53,7 @@ npm run preview    # xem thử bản build
 | Muốn sửa | File |
 |---|---|
 | Số điện thoại, Zalo, địa chỉ, link fanpage, tên miền, menu | `src/config.mjs` |
-| Giao diện (Xanh học thuật / Cổ điển / Vui nhộn) | `theme` trong `src/config.mjs`; xem thử bằng `?theme=xanh`, `?theme=co-dien`, `?theme=vui` |
+| Giao diện (Vui nhộn là mặc định / Xanh học thuật / Cổ điển) | `theme` trong `src/config.mjs`; xem thử bằng `?theme=xanh`, `?theme=co-dien`, `?theme=vui` |
 | Màu thương hiệu, bo góc, font | `src/styles/tokens.css` (bản Vui nhộn), `src/styles/themes.css` (2 bản học thuật) |
 | Nội dung một section trang chủ | `src/components/home/<Tên>.astro` |
 | Câu hỏi thường gặp | Trang quản trị, hoặc `src/data/faq.json` |
