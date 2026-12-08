@@ -11,13 +11,15 @@ const { Content } = await render(post);
 const d = post.data;
 const date = d.date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 ---
-<Base title={d.title} description={d.description} page="cam-nang" type="article">
+<Base title={d.seoTitle || d.title} description={d.seoDescription || d.description} image={d.image} page="cam-nang" type="article" crumbs={[{ name: 'Cẩm nang', url: '/cam-nang/' }]}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.seoDescription || d.description, ...(d.image ? { image: new URL(d.image, Astro.site).href } : {}), datePublished: d.date.toISOString(), inLanguage: 'vi', author: { '@type': 'Person', name: 'Lê Hồng Nhung' }, publisher: { '@type': 'EducationalOrganization', name: 'Lớp học luyện thi Hồng Nhung' } })} />
   <article class="article">
     <header class="wrap art-head">
       <p class="crumbs"><a href="/">Trang chủ</a> / <a href="/cam-nang/">Cẩm nang</a></p>
       <p class="post-meta"><span class="pill pill-blue">{d.subject}</span> · {d.readTime} · Cô Hồng Nhung · <time datetime={d.date.toISOString()}>{date}</time></p>
       <h1>{d.title}</h1>
       <p class="lead">{d.description}</p>
+      {d.image && <img class="art-cover" src={d.image} alt="" width="1200" height="630">}
     </header>
     <div class="wrap prose art-body"><Content /></div>
   </article>

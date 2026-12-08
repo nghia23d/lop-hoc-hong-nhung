@@ -1,0 +1,27 @@
+/* subjects */
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.subj{position:relative;overflow:hidden;border-radius:28px;padding:34px;color:#fff;box-shadow:var(--sh-lg);transition:transform .4s var(--ease)}
+.subj:hover{transform:translateY(-6px) rotate(-.4deg)}
+.subj-math{background:var(--blue)}
+.subj-sci{background:var(--green)}
+.subj-deco{position:absolute;right:-10px;top:10px;font-size:84px;font-weight:900;opacity:.1;letter-spacing:.1em;white-space:nowrap}
+.subj-ic{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:30px;font-weight:900;margin-bottom:18px}
+.lv{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:10px}
+.subj h3{font-size:clamp(32px,3.4vw,42px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1.22}
+.topics{font-weight:600;opacity:.9;margin:4px 0 18px}
+.subj ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.subj li{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;font-size:15.5px}
+/* lesson formats (group vs 1-1 at home) */
+.formats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.fmt{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:var(--r);padding:22px 24px;border:1px solid var(--line);box-shadow:var(--sh)}
+.fmt-hl{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fmt-ic{flex-shrink:0;width:48px;height:48px;border-radius:14px;background:var(--yellow);display:grid;place-items:center}
+.fmt-ic svg{width:24px;height:24px;fill:var(--ink)}
+.fmt-k{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+.fmt-hl .fmt-k{color:var(--yellow)}
+.fmt h3{font-size:22px;margin:4px 0 6px}
+.fmt p:not(.fmt-k),.fmt li{color:var(--ink2);font-size:15.5px}
+.fmt-hl p:not(.fmt-k),.fmt-hl li{color:#C5CAE0}
+.fmt ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+.fmt-link{display:inline-block;margin-top:12px;font-weight:800;color:var(--yellow);text-decoration:none}
+.fmt-link:hover{text-decoration:underline}

@@ -1,0 +1,11 @@
+/* faq */
+.faq-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border-radius:18px;border:1px solid var(--line);transition:box-shadow .3s}
+.faq details[open]{box-shadow:var(--sh)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 56px 18px 22px;font-weight:700;font-size:17.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:600;transition:rotate .3s var(--ease),background .3s}
+.faq details[open] summary::after{rotate:45deg;background:var(--red);color:#fff}
+.faq details p{padding:0 22px 20px;color:var(--ink2)}
+.faq-in .sec-head{position:sticky;top:110px}

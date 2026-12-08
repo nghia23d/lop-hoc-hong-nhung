@@ -9,12 +9,12 @@ const upcoming = [
   { subject: 'Thi vào 10', color: 'blue', big: '10', title: 'Lộ trình ôn thi vào 10 trong 5 tháng' },
 ];
 ---
-<Base title="Cẩm nang học tập" description="Bài viết cho học sinh và ba mẹ: phương pháp học Toán, KHTN, ôn thi vào 10 và tốt nghiệp THPT, từ lớp cô Hồng Nhung." page="cam-nang">
+<Base page="cam-nang">
   <section class="page-hero">
     <div class="wrap">
       <p class="crumbs"><a href="/">Trang chủ</a> / Cẩm nang</p>
       <p class="tag">Cẩm nang</p>
-      <h1>Mẹo học hay,<br><span class="red">cô chia sẻ thật.</span></h1>
+      <h1>Mẹo học hay,<br><span class="red">rút từ lớp cô.</span></h1>
       <p class="lead">Kinh nghiệm học Toán, KHTN và ôn thi rút ra từ chính những buổi học trên lớp, viết ngắn gọn cho học sinh và ba mẹ.</p>
     </div>
   </section>
@@ -22,7 +22,9 @@ const upcoming = [
     <div class="wrap posts">
       {posts.map((p) => (
         <a class="post-card reveal" href={`/cam-nang/${p.id}/`}>
-          <span class={`post-cover cv-${p.data.cover.color}`} aria-hidden="true"><b>{p.data.cover.big}</b><i>{p.data.cover.text}</i></span>
+          {p.data.image
+            ? <img class="post-cover" src={p.data.image} alt="" loading="lazy" decoding="async">
+            : <span class={`post-cover cv-${p.data.cover.color}`} aria-hidden="true"><b>{p.data.cover.big}</b><i>{p.data.cover.text}</i></span>}
           <span class="post-meta"><span class="pill pill-blue">{p.data.subject}</span> · {p.data.readTime}</span>
           <h2>{p.data.title}</h2>
           <p>{p.data.description}</p>

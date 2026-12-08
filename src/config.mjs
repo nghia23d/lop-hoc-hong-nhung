@@ -15,8 +15,10 @@ export const SITE = {
   fanpageUrl: '', // dán link fanpage Facebook vào đây
   mapEmbed: 'https://maps.google.com/maps?q=71%20Tr%C6%B0%C6%A1ng%20Qu%E1%BB%91c%20Dung%2C%20Ph%C3%BA%20Nhu%E1%BA%ADn%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh&z=16&output=embed',
   mapLink: 'https://maps.google.com/?q=71+Tr%C6%B0%C6%A1ng+Qu%E1%BB%91c+Dung,+Ph%C3%BA+Nhu%E1%BA%ADn,+H%E1%BB%93+Ch%C3%AD+Minh',
-  // Google Search Console → "Thẻ HTML" → dán phần content="..." vào đây
-  gscVerification: '',
+  // Link Google Apps Script nhận đăng ký (xem integrations/google-sheets/HUONG-DAN.md).
+  // Để trống: form sẽ soạn sẵn tin nhắn và mở Zalo.
+  sheetEndpoint: '',
+  // Tiêu đề, mô tả SEO từng trang và mã Google Search Console: xem src/data/seo.json
 };
 
 export const NAV = [

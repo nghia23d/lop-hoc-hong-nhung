@@ -1,0 +1,6 @@
+/* ribbon */
+.ribbon{background:var(--red);color:#fff;transform:rotate(-1.6deg);margin:36px -20px 0;padding:14px 0;overflow:hidden;box-shadow:0 14px 30px -18px rgba(225,39,44,.9);position:relative;z-index:2}
+.track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.track span{white-space:nowrap;font-weight:900;font-size:clamp(18px,2.2vw,26px);text-transform:uppercase;letter-spacing:-.01em;padding-right:.4em}
+@keyframes marq{to{transform:translateX(-50%)}}
+.ribbon:hover .track{animation-play-state:paused}

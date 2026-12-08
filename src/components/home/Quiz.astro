@@ -1,20 +1,25 @@
 ---
-// 06 · Thử sức 30 giây (câu hỏi ở src/data/quiz.js)
+import '../../styles/home/Quiz.css';
+// 06 · Thử sức 30 giây: câu hỏi ở src/data/quiz.js, logic ở src/scripts/quiz.js
+import { GRADES } from '../../data/quiz.js';
 ---
 <section class="sec sec-yellow" id="thu-suc">
   <div class="wrap quiz-in">
     <div class="reveal">
       <p class="tag">06 · Thử sức 30 giây</p>
-      <h2>Em có trả lời được<br>cả 4 câu này không?</h2>
-      <p class="sub">Mỗi câu là một kiến thức nền tảng. Sai cũng không sao: đọc lời giải để thấy hiểu bản chất khác học thuộc lòng thế nào.</p>
+      <h2>Đố em trả lời<br>đúng cả 4 câu!</h2>
+      <p class="sub">Chọn lớp của em: 3 câu kiến thức nền tảng và 1 câu đố mẹo. Sai cũng không sao, đọc lời giải để thấy hiểu bản chất khác học thuộc lòng thế nào.</p>
     </div>
     <div class="quiz reveal" id="quiz" aria-live="polite">
-      <div class="q-top"><span class="q-sub" id="qSub">Toán 9</span><span class="q-step" id="qStep">Câu 1/4</span></div>
+      <div class="q-grades" role="group" aria-label="Chọn lớp">
+        {GRADES.map((g, k) => <button type="button" data-grade={g} aria-pressed={k === 0 ? 'true' : 'false'}>Lớp {g}</button>)}
+      </div>
+      <div class="q-top"><span class="q-sub" id="qSub">Toán</span><span class="q-step" id="qStep">Câu 1/4</span></div>
       <div class="q-bar"><i id="qBar"></i></div>
       <p class="q-text" id="qText">Đang tải câu hỏi…</p>
       <div class="q-opts" id="qOpts"></div>
       <div class="q-exp" id="qExp" hidden></div>
-      <button class="btn btn-dark" id="qNext" hidden>Câu tiếp theo →</button>
+      <button class="btn btn-dark" id="qNext" type="button" hidden>Câu tiếp theo →</button>
     </div>
   </div>
 </section>

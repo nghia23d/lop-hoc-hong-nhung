@@ -9,7 +9,8 @@
 
 ## Quy tắc
 - Thông tin chung (SĐT, địa chỉ, số năm kinh nghiệm, menu, tên miền) chỉ sửa ở `src/config.mjs`, không viết cứng vào trang.
-- Nội dung dạng danh sách để ở `src/data/` (faq, quiz, media.json); bài viết ở `src/content/blog/*.md`. `media.json` và blog được sửa bằng Pages CMS (`.pages.yml`), nên giữ đúng tên trường.
+- Nội dung dạng danh sách để ở `src/data/` (seo.json, faq.json, media.json, quiz.js); bài viết ở `src/content/blog/*.md`. Các file JSON và blog được sửa bằng Pages CMS (`.pages.yml`), nên giữ đúng tên trường. Tiêu đề/mô tả SEO lấy từ `seo.json` theo prop `page` của `Base`.
+- Style riêng từng section trang chủ ở `src/styles/home/<Tên>.css`, import trong component cùng tên.
 - CSS theo khu vực trong `src/styles/`, biến màu ở `tokens.css`, mọi breakpoint ở `responsive.css`. JS chia module trong `src/scripts/`, mỗi module tự thoát nếu trang không có phần tử của nó.
 - Đường dẫn tuyệt đối (`/assets/...`, `/khoa-hoc/`).
 - **Không bịa** đánh giá, điểm số, thành tích, bằng cấp. Dữ liệu thật chỉ vào `media.json` khi có sự đồng ý. Thẻ giao diện mô phỏng phải ghi “Minh họa”.

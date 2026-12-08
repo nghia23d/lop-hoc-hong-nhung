@@ -36,9 +36,10 @@ npm run preview    # xem thử bản build
     │   └── admin.astro     Hướng dẫn vào trang quản trị (/admin/)
     ├── content/blog/       ★ Bài viết Cẩm nang, mỗi bài 1 file .md
     ├── data/
+    │   ├── seo.json        ★ Tiêu đề, mô tả Google từng trang, ảnh chia sẻ, mã Search Console
+    │   ├── faq.json        ★ Câu hỏi thường gặp (mục Hỏi đáp)
     │   ├── media.json      ★ Ảnh, video, bảng vàng điểm thi, cảm nhận
-    │   ├── faq.js          ★ Câu hỏi thường gặp
-    │   └── quiz.js         Câu hỏi “Thử sức 30 giây”
+    │   └── quiz.js         Câu đố “Thử sức 30 giây” theo lớp 6–9
     ├── scripts/            JS chia theo chức năng: menu, quiz, form, ảnh/video, tab, hiệu ứng
     └── styles/             CSS chia theo khu vực: tokens (màu), base, layout, home, pages, blog, responsive
 ```
@@ -52,8 +53,10 @@ npm run preview    # xem thử bản build
 | Số điện thoại, Zalo, địa chỉ, link fanpage, tên miền, menu | `src/config.mjs` |
 | Màu thương hiệu, bo góc, font | `src/styles/tokens.css` |
 | Nội dung một section trang chủ | `src/components/home/<Tên>.astro` |
-| Câu hỏi thường gặp | `src/data/faq.js` |
-| Câu hỏi thử sức | `src/data/quiz.js` |
+| Câu hỏi thường gặp | Trang quản trị, hoặc `src/data/faq.json` |
+| Tiêu đề, mô tả trên Google (SEO) | Trang quản trị, hoặc `src/data/seo.json` |
+| SEO riêng cho bài viết | Trường `seoTitle`, `seoDescription`, `image` trong bài |
+| Câu đố thử sức lớp 6–9 | `src/data/quiz.js` |
 | Ảnh, video, điểm thi, cảm nhận | Trang quản trị, hoặc `src/data/media.json` |
 | Viết bài Cẩm nang | Trang quản trị, hoặc thêm file `.md` vào `src/content/blog/` |
 | Thêm trang mới | Tạo `src/pages/ten-trang.astro`, thêm vào `NAV` trong `src/config.mjs` |
@@ -65,7 +68,7 @@ npm run preview    # xem thử bản build
 Dùng [Pages CMS](https://pagescms.org), miễn phí, đăng nhập bằng GitHub:
 
 1. Vào https://app.pagescms.org, đăng nhập GitHub, cài Pages CMS cho repo này.
-2. Chọn **Cẩm nang** để viết bài, hoặc **Ảnh · Video · Điểm thi · Cảm nhận** để cập nhật.
+2. Chọn mục cần sửa: **Cẩm nang** (viết bài, có ô SEO riêng), **Ảnh · Video · Điểm thi · Cảm nhận**, **Hỏi đáp**, **SEO** (tiêu đề và mô tả trên Google của từng trang).
 3. Bấm **Save**. Thay đổi được ghi vào GitHub, Cloudflare Pages tự build lại sau 1–2 phút.
 
 Trên web có trang `/admin/` hướng dẫn nhanh (đã ẩn khỏi Google).
@@ -83,16 +86,18 @@ Lý do chọn Cloudflare Pages: miễn phí, CDN nhanh ở Việt Nam, SSL và t
 1. Mua tên miền: `.com` khoảng 300–450k/năm (Cloudflare Registrar, Mắt Bão, PA Việt Nam…), `.vn` khoảng 650k năm đầu (nhà đăng ký trong nước). `.edu.vn` chỉ dành cho tổ chức giáo dục có giấy phép.
 2. Cloudflare Pages → project → **Custom domains** → thêm tên miền, làm theo hướng dẫn trỏ DNS.
 3. Sửa `url` trong `src/config.mjs` thành tên miền thật, push lên. Canonical, sitemap và ảnh chia sẻ sẽ dùng tên miền này.
-4. Google Search Console → thêm property → chọn xác minh bằng **thẻ HTML** → copy phần `content="..."` vào `gscVerification` trong `src/config.mjs` → push → bấm Xác minh.
+4. Google Search Console → thêm trang web → chọn xác minh bằng **thẻ HTML** → copy phần `content="..."` vào ô **Mã xác minh Google Search Console** ở mục SEO trong trang quản trị (hoặc `gscVerification` trong `src/data/seo.json`) → lưu → bấm Xác minh.
 5. Trong Search Console, gửi sitemap: `https://<tên-miền>/sitemap-index.xml`.
 
-Đã có sẵn: sitemap tự động, `robots.txt`, canonical, Open Graph (ảnh chia sẻ Facebook/Zalo), dữ liệu có cấu trúc (EducationalOrganization, FAQPage).
+Đã có sẵn: sitemap tự động, `robots.txt`, canonical, ảnh chia sẻ Facebook/Zalo, dữ liệu có cấu trúc cho Google (thông tin lớp học, hỏi đáp, breadcrumb, bài viết).
 
 ## 7. Form đăng ký
 
-Hiện tại form **không cần server**: soạn sẵn tin nhắn, sao chép rồi mở Zalo của cô (hoặc mở SMS). Code ở `src/scripts/form.js`.
+Đăng ký được gửi về **Google Sheet** (miễn phí, không cần server), kèm email báo cho cô nếu muốn. Cài đặt 5 phút theo `integrations/google-sheets/HUONG-DAN.md`, rồi dán link vào `sheetEndpoint` trong `src/config.mjs`.
 
-Khi muốn lưu danh sách đăng ký (vẫn miễn phí, không VPS): dùng **Cloudflare Pages Functions + D1** (database của Cloudflare) và gửi thông báo qua Telegram bot hoặc email. Cách nhanh hơn: Google Sheets + Apps Script.
+Khi chưa cài Sheet, form tự chuyển sang chế độ soạn sẵn tin nhắn và mở Zalo (hoặc SMS) của cô. Code ở `src/scripts/form.js`. Có ô ẩn chống spam.
+
+Sau này nếu cần quản lý học sinh, tiến độ học tập: Cloudflare Pages Functions + D1 (vẫn miễn phí, không VPS).
 
 ## 8. Công nghệ sử dụng
 
@@ -100,11 +105,12 @@ Khi muốn lưu danh sách đăng ký (vẫn miễn phí, không VPS): dùng **C
 |---|---|---|
 | Khung web | [Astro](https://astro.build) 7 | Build ra HTML tĩnh, tải nhanh, tốt cho SEO |
 | Giao diện | HTML + CSS thuần, chia file theo khu vực | Không dùng framework CSS, không phụ thuộc thư viện ngoài |
-| Tương tác | JavaScript thuần (ES modules) | Menu, quiz, form, thư viện ảnh, lightbox, hiệu ứng |
-| Font | Be Vietnam Pro, Pangolin (Google Fonts) | Hỗ trợ tiếng Việt đầy đủ |
+| Tương tác | JavaScript thuần (ES modules) | Menu, câu đố theo lớp, form, thư viện ảnh, lightbox, hiệu ứng |
+| Nhận đăng ký | Google Sheets + Apps Script | Miễn phí, có email báo, dự phòng mở Zalo |
+| Font | Be Vietnam Pro, Pangolin (tự host qua Fontsource) | Hỗ trợ tiếng Việt đầy đủ, không phụ thuộc Google Fonts |
 | Bài viết | Astro Content Collections (Markdown) | Mỗi bài 1 file `.md`, có kiểm tra dữ liệu |
 | Quản trị nội dung | Pages CMS | Sửa trên web, lưu thẳng vào GitHub |
-| SEO | @astrojs/sitemap, robots.txt, canonical, Open Graph, JSON-LD | Sẵn sàng cho Google Search Console |
+| SEO | @astrojs/sitemap, robots.txt, canonical, Open Graph, JSON-LD (tổ chức giáo dục, hỏi đáp, breadcrumb, bài viết) | Chỉnh trong trang quản trị, sẵn sàng cho Google Search Console |
 | Lưu trữ code | GitHub | |
 | Hosting đề xuất | Cloudflare Pages | Miễn phí, tự build khi push |
 | Bản đồ | Google Maps embed | Không cần API key |
@@ -116,6 +122,7 @@ Khả năng tiếp cận: có link “bỏ qua đến nội dung”, focus rõ r
 
 - [ ] Link fanpage Facebook → `fanpageUrl` trong `src/config.mjs`
 - [ ] Ảnh thật của cô, lớp học, video, bảng điểm, cảm nhận (qua trang quản trị)
+- [ ] Cài Google Sheet nhận đăng ký (mục 7)
 - [ ] Xác nhận các chi tiết đang ghi mặc định: kiểm tra đầu vào + học thử 1 buổi miễn phí, buổi học 90 phút, báo cáo hằng tháng, hỏi bài Zalo buổi tối, khu vực nhận kèm 1-1
 - [ ] Mua tên miền, kết nối Cloudflare Pages, Google Search Console (mục 5–6)
-- [ ] (Tùy chọn) Lưu form đăng ký vào D1 + báo Telegram (mục 7)
+- [ ] Bằng cấp, quá trình giảng dạy của cô (trang Về cô Nhung)

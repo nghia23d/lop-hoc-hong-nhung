@@ -2,7 +2,7 @@
 // Trang hướng dẫn quản trị. Nội dung được sửa qua Pages CMS (không cần server riêng).
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Quản trị website" description="Trang quản trị nội dung." page="admin">
+<Base page="admin">
   <meta slot="head" name="robots" content="noindex, nofollow">
   <section class="page-hero">
     <div class="wrap">
@@ -16,7 +16,7 @@ import Base from '../layouts/Base.astro';
     <div class="wrap grid3">
       <article class="card"><h3>1. Đăng nhập</h3><p>Bấm “Mở trang quản trị”, đăng nhập bằng tài khoản GitHub có quyền với repo của web (lần đầu cần cài ứng dụng Pages CMS cho repo).</p></article>
       <article class="card"><h3>2. Chọn mục cần sửa</h3><p><b>Cẩm nang</b> để viết bài mới. <b>Ảnh · Video · Điểm thi · Cảm nhận</b> để tải ảnh lên hoặc dán link Google Drive, YouTube.</p></article>
-      <article class="card"><h3>3. Lưu</h3><p>Bấm Save. Hệ thống ghi thay đổi vào GitHub, Cloudflare Pages tự build lại web trong 1–2 phút.</p></article>
+      <article class="card"><h3>3. Lưu</h3><p>Bấm nút Lưu (Save). Thay đổi được ghi lại và web tự cập nhật sau 1–2 phút.</p></article>
     </div>
   </section>
 </Base>

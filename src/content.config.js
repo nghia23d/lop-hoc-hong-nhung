@@ -16,6 +16,9 @@ const blog = defineCollection({
       text: z.string(),               // dòng nhỏ, VD: "lỗi mất điểm oan"
       color: z.enum(['red', 'green', 'blue']).default('red'),
     }),
+    image: z.string().optional(),          // ảnh bìa (tùy chọn), cũng dùng làm ảnh chia sẻ
+    seoTitle: z.string().optional(),       // tiêu đề hiện trên Google (bỏ trống = dùng title)
+    seoDescription: z.string().optional(), // mô tả trên Google (bỏ trống = dùng description)
     draft: z.boolean().default(false),
   }),
 });

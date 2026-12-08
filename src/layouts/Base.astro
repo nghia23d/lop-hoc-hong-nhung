@@ -1,22 +1,43 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE } from '../config.mjs';
+import { SITE, NAV } from '../config.mjs';
+import SEO from '../data/seo.json';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/be-vietnam-pro/800.css';
+import '@fontsource/be-vietnam-pro/900.css';
+import '@fontsource/pangolin/400.css';
 import '../styles/global.css';
 
-const { title, description, page, image = '/assets/og.jpg', type = 'website' } = Astro.props;
-const fullTitle = page === 'home' ? title : `${title} | ${SITE.name}`;
+// Tiêu đề/mô tả lấy từ src/data/seo.json theo `page`; trang bài viết truyền trực tiếp qua props.
+const { page, type = 'website', crumbs } = Astro.props;
+const pageSeo = SEO.pages[page] || {};
+const title = Astro.props.title ?? pageSeo.title ?? SEO.siteName;
+const description = Astro.props.description ?? pageSeo.description ?? '';
+const image = Astro.props.image || pageSeo.image || SEO.defaultImage;
+const fullTitle = page === 'home' ? title : `${title} | ${SEO.siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const org = {
   '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
+  '@type': ['EducationalOrganization', 'LocalBusiness'],
+  description: 'Lớp Toán và Khoa học tự nhiên, tối đa 10 học sinh mỗi lớp, kèm 1-1 tận nhà. Luyện thi vào lớp 10 và tốt nghiệp THPT.',
+  image: new URL('/assets/og.jpg', Astro.site).href,
+  priceRange: '$$',
+  areaServed: 'TP. Hồ Chí Minh',
+  ...(SITE.fanpageUrl ? { sameAs: [SITE.fanpageUrl] } : {}),
   name: SITE.name,
   url: SITE.url,
   logo: new URL('/assets/logo-1024.png', Astro.site).href,
   telephone: '+84' + SITE.phone.slice(1),
   address: { '@type': 'PostalAddress', streetAddress: '71 Trương Quốc Dung', addressLocality: 'Phường Phú Nhuận', addressRegion: 'TP. Hồ Chí Minh', addressCountry: 'VN' },
 };
+// Breadcrumb cho Google ở trang con: Trang chủ › (các cấp) › trang hiện tại
+const trail = page === 'home' ? null : [{ name: 'Trang chủ', url: '/' }, ...(crumbs || []), { name: Astro.props.title ?? NAV.find((n) => n.id === page)?.label ?? title, url: Astro.url.pathname }];
+const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.url, Astro.site).href })) };
 ---
 <!DOCTYPE html>
 <html lang="vi">
@@ -37,12 +58,17 @@ const org = {
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={`${SITE.name}: Toán & KHTN, tối đa 10 học sinh mỗi lớp`}>
   <meta name="twitter:card" content="summary_large_image">
-  {SITE.gscVerification && <meta name="google-site-verification" content={SITE.gscVerification}>}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Pangolin&display=swap" rel="stylesheet">
+  <meta name="twitter:title" content={fullTitle}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  {SEO.gscVerification && <meta name="google-site-verification" content={SEO.gscVerification}>}
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
+  <script is:inline>document.documentElement.classList.add('js')</script>
   <slot name="head" />
 </head>
 <body>

@@ -29,6 +29,9 @@ content:
           - { name: big, label: Chữ to (VD 5 hoặc 10), type: string }
           - { name: text, label: Dòng chữ nhỏ, type: string }
           - { name: color, label: Màu, type: select, options: { values: [red, green, blue] }, default: red }
+      - { name: image, label: Ảnh bìa (tùy chọn, cũng là ảnh khi chia sẻ Facebook/Zalo), type: image }
+      - { name: seoTitle, label: SEO · Tiêu đề trên Google (bỏ trống = dùng Tiêu đề), type: string }
+      - { name: seoDescription, label: SEO · Mô tả trên Google (khoảng 150 ký tự), type: text }
       - { name: draft, label: Bản nháp (chưa đăng), type: boolean, default: false }
       - { name: body, label: Nội dung, type: rich-text }
 
@@ -66,3 +69,87 @@ content:
           - { name: role, label: Vai trò (VD Mẹ em Minh, lớp 9), type: string }
           - { name: text, label: Nội dung, type: text, required: true }
           - { name: img, label: Ảnh đại diện, type: image }
+
+  - name: faq
+    label: Hỏi đáp (câu hỏi thường gặp)
+    type: file
+    path: src/data/faq.json
+    format: json
+    fields:
+      - name: items
+        label: Danh sách câu hỏi (kéo thả để đổi thứ tự)
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Câu hỏi, type: string, required: true }
+          - { name: a, label: Câu trả lời, type: text, required: true }
+
+  - name: seo
+    label: SEO (tiêu đề, mô tả trên Google)
+    type: file
+    path: src/data/seo.json
+    format: json
+    fields:
+      - { name: siteName, label: Tên website (gắn sau tiêu đề mỗi trang), type: string }
+      - { name: defaultImage, label: Ảnh chia sẻ mặc định (1200×630), type: image }
+      - { name: gscVerification, label: Mã xác minh Google Search Console (phần content trong thẻ HTML), type: string }
+      - name: pages
+        label: Từng trang
+        type: object
+        fields:
+          - name: home
+            label: Trang chủ
+            type: object
+            fields:
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
+          - name: gioi-thieu
+            label: Về cô Nhung
+            type: object
+            fields:
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
+          - name: khoa-hoc
+            label: Khóa học
+            type: object
+            fields:
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
+          - name: thanh-tich
+            label: Thành tích
+            type: object
+            fields:
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
+          - name: thu-vien
+            label: Thư viện
+            type: object
+            fields:
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
+          - name: cam-nang
+            label: Cẩm nang
+            type: object
+            fields:
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
+          - name: lien-he
+            label: Liên hệ
+            type: object
+            fields:
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
+          - name: admin
+            label: Quản trị
+            type: object
+            fields:
+              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string }
+              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text }
+              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
