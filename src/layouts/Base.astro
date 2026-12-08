@@ -80,9 +80,11 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
   <script is:inline>
-    // Xem thử giao diện: thêm ?theme=xanh | co-dien | vui vào link (trình duyệt nhớ lựa chọn)
-    (function (d) { d.classList.add('js'); try { var q = new URLSearchParams(location.search).get('theme'), ok = ['xanh', 'co-dien', 'vui'];
-      if (ok.indexOf(q) > -1) localStorage.setItem('theme', q); var t = localStorage.getItem('theme'); if (ok.indexOf(t) > -1) { d.dataset.theme = t; var f = document.getElementById('favicon'); if (f) f.href = f.href.replace(/logo(-[a-z-]+)?\.svg/, t === 'vui' ? 'logo.svg' : 'logo-' + t + '.svg'); } } catch (e) {} })(document.documentElement);
+    // Xem thử giao diện: thêm ?theme=xanh | co-dien | vui vào link. Chỉ nhớ trong phiên (đóng tab là về mặc định).
+    (function (d) { d.classList.add('js'); try { localStorage.removeItem('theme');
+      var q = new URLSearchParams(location.search).get('theme'), ok = ['xanh', 'co-dien', 'vui'];
+      if (ok.indexOf(q) > -1) sessionStorage.setItem('theme', q); var t = sessionStorage.getItem('theme');
+      if (ok.indexOf(t) > -1) { d.dataset.theme = t; var f = document.getElementById('favicon'); if (f) f.href = f.href.replace(/logo(-[a-z-]+)?\.svg/, t === 'vui' ? 'logo.svg' : 'logo-' + t + '.svg'); } } catch (e) {} })(document.documentElement);
   </script>
   <slot name="head" />
 </head>
