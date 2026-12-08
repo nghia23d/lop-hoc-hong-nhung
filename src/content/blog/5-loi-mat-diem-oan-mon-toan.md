@@ -4,6 +4,7 @@ description: Biết làm mà vẫn mất điểm? 5 lỗi phổ biến nhất kh
 date: 2026-12-08
 subject: Toán
 readTime: 5 phút đọc
+image: /assets/blog/5-loi-mat-diem-oan-mon-toan.jpg
 cover: { big: "5", text: "lỗi mất điểm oan", color: red }
 ---
 

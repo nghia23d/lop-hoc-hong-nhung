@@ -4,6 +4,7 @@ description: Lớp nhóm nhỏ và kèm 1-1 đều tốt, nhưng hợp với nh�
 date: 2026-12-06
 subject: Ba mẹ hỏi
 readTime: 4 phút đọc
+image: /assets/blog/lop-nhom-hay-kem-1-1.jpg
 cover: { big: "1:1", text: "hay lớp nhóm?", color: green }
 seoTitle: Học nhóm nhỏ hay gia sư kèm 1-1? Cách chọn cho con
 ---

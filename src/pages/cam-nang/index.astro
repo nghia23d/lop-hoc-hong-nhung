@@ -4,11 +4,7 @@ import Base from '../../layouts/Base.astro';
 
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date - a.data.date);
 // Chủ đề sắp viết — xóa dòng tương ứng khi đã có bài thật
-const upcoming = [
-  { subject: 'KHTN', color: 'green', big: '⚛', title: 'Học KHTN lớp 6–9 thế nào để không học vẹt?' },
-  { subject: 'Thi vào 10', color: 'red', big: '100', title: 'Ôn thi vào 10 từ lớp 8: lộ trình theo từng học kỳ' },
-  { subject: 'THPT', color: 'blue', big: '12', title: 'Kế hoạch 100 ngày ôn thi tốt nghiệp THPT môn Toán' },
-];
+const upcoming = []; // VD: { subject: 'Toán', color: 'green', big: '?', title: 'Bài sắp viết' }
 ---
 <Base page="cam-nang">
   <section class="page-hero">

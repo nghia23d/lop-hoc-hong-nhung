@@ -4,6 +4,7 @@ description: Đề Toán tuyển sinh lớp 10 TP.HCM gồm 7 bài, làm trong 1
 date: 2026-12-08
 subject: Thi vào 10
 readTime: 6 phút đọc
+image: /assets/blog/cau-truc-de-toan-vao-10-tphcm.jpg
 cover: { big: "7", text: "bài toán vào 10", color: blue }
 seoTitle: Cấu trúc đề Toán vào 10 TP.HCM và cách ôn từng bài
 ---
