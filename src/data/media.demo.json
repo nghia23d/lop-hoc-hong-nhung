@@ -14,7 +14,7 @@
     },
     {
       "cat": "chuyen-gia",
-      "src": "/assets/demo/chuyen-gia.svg",
+      "src": "/assets/nghia-chan-dung.svg",
       "caption": "",
       "demo": true
     },
@@ -120,5 +120,9 @@
       "text": "Chia sẻ của gia đình học kèm 1-1 tận nhà sẽ được cập nhật tại vị trí này.",
       "demo": true
     }
-  ]
+  ],
+  "featureVideo": {
+    "src": "/assets/demo/gioi-thieu.mp4",
+    "poster": "/assets/demo/gioi-thieu.jpg"
+  }
 }

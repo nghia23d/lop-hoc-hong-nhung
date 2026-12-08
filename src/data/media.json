@@ -2,5 +2,9 @@
   "showDemo": true,
   "items": [],
   "scores": [],
-  "reviews": []
+  "reviews": [],
+  "featureVideo": {
+    "src": "",
+    "poster": ""
+  }
 }

@@ -42,6 +42,12 @@ content:
     format: json
     fields:
       - { name: showDemo, label: Hiện nội dung mẫu ở nhóm chưa có dữ liệu thật, type: boolean, default: true }
+      - name: featureVideo
+        label: Video lớn tự chạy (trang Về cô Nhung)
+        type: object
+        fields:
+          - { name: src, label: Link video (.mp4 trong /assets/media/ hoặc link YouTube), type: string }
+          - { name: poster, label: Ảnh hiện trước khi video chạy, type: image }
       - name: items
         label: Ảnh & video
         type: object

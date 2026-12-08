@@ -1,6 +1,7 @@
 ---
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
+import FeatureVideo from '../components/FeatureVideo.astro';
 import SectionHead from '../components/SectionHead.astro';
 ---
 <Base page="gioi-thieu">
@@ -74,10 +75,8 @@ import SectionHead from '../components/SectionHead.astro';
     <SectionHead tag="Hình ảnh & video">Cô Nhung <span class="red">trên lớp</span>
       <Fragment slot="sub">Xem thêm tại <a href="/thu-vien/">Thư viện ảnh & video</a>.</Fragment>
     </SectionHead>
-    <div class="grid2 items-start">
-      <div class="reveal" data-media="video" data-slots="1" data-ar="16/9"></div>
-      <div class="gallery reveal cols-2" data-media="co-giao" data-slots="2" data-ar="4/3"></div>
-    </div>
+    <FeatureVideo />
+    <div class="gallery reveal mt-m" data-media="lop-hoc" data-slots="3" data-ar="4/3"></div>
   </div>
 </section>
 </Base>

@@ -1,0 +1,22 @@
+---
+/**
+ * Video lớn tự chạy (không tiếng, lặp lại) như video nền.
+ * Nguồn: media.json → featureVideo { src, poster } (file .mp4 hoặc link YouTube).
+ * Chưa có thì dùng video mẫu trong media.demo.json (có nhãn “Video mẫu”).
+ */
+import MEDIA from '../data/media.json';
+import DEMO from '../data/media.demo.json';
+
+const real = MEDIA.featureVideo?.src ? MEDIA.featureVideo : null;
+const v = real || (MEDIA.showDemo !== false ? DEMO.featureVideo : null);
+const yt = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(v?.src || '')?.[1];
+const { label = 'Video giới thiệu lớp cô Hồng Nhung' } = Astro.props;
+---
+{v && (
+  <div class="video-feature reveal">
+    {yt
+      ? <iframe src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&controls=0&rel=0&playsinline=1`} title={label} allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>
+      : <video src={v.src} poster={v.poster} autoplay muted loop playsinline preload="metadata" aria-label={label}></video>}
+    {!real && <span class="demo-badge">Video mẫu</span>}
+  </div>
+)}

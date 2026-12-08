@@ -20,7 +20,7 @@ const prefixBase = {
       const files = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.html')).map((f) => join(root, f));
       for (const f of files) {
         const html = await readFile(f, 'utf8');
-        const out = html.replace(/\b(href|src|action)="\/(?!\/)/g, (m, attr, i) => (html.startsWith(b + '/', i + attr.length + 2) ? m : `${attr}="${b}/`));
+        const out = html.replace(/\b(href|src|action|poster)="\/(?!\/)/g, (m, attr, i) => (html.startsWith(b + '/', i + attr.length + 2) ? m : `${attr}="${b}/`));
         if (out !== html) await writeFile(f, out);
       }
     },
