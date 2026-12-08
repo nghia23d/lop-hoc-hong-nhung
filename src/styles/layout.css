@@ -5,7 +5,7 @@
 .topbar a:hover{text-decoration:underline}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(225,39,44,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(225,39,44,0)}100%{box-shadow:0 0 0 0 rgba(225,39,44,0)}}
-.nav{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
 .nav.scrolled{border-color:var(--line);box-shadow:0 8px 24px -18px rgba(21,28,54,.4)}
 .nav-in{display:flex;align-items:center;gap:16px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
