@@ -78,7 +78,7 @@ export function initMedia() {
     var r = M.reviews.length ? M.reviews : [0, 0, 0];
     revBox.innerHTML = r.map(function (x) {
       if (!x) return '<article class="tcard empty"><blockquote>“Cảm nhận của ba mẹ và học sinh sẽ được cập nhật tại đây.”</blockquote><div class="who"><span class="avatar">♡</span><div><b>Phụ huynh lớp cô Nhung</b>Sắp cập nhật</div></div></article>';
-      return '<article class="tcard' + (x.demo ? ' is-demo' : '') + '">' + (x.demo ? BADGE : '') + '<blockquote>“' + esc(x.text) + '”</blockquote><div class="who"><span class="avatar">' + (x.img ? '<img src="' + esc(imgUrl(x.img)) + '" alt="">' : esc((x.name || '?').trim().split(' ').pop()[0])) + '</span><div><b>' + esc(x.name) + '</b>' + esc(x.role) + '</div></div></article>';
+      return '<article class="tcard' + (x.demo ? ' is-demo' : '') + '">' + (x.demo ? BADGE : '') + '<blockquote>“' + esc(x.text) + '”</blockquote><div class="who"><span class="avatar">' + (x.img ? '<img src="' + esc(imgUrl(x.img)) + '" alt="">' : x.demo ? '♡' : esc((x.name || '?').trim().split(' ').pop()[0])) + '</span><div><b>' + esc(x.name) + '</b>' + esc(x.role) + '</div></div></article>';
     }).join('');
   }
   /* notes shown only while there is no real data yet */

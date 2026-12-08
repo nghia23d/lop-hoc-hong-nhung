@@ -13,3 +13,27 @@
 .col b{color:var(--ink);font-weight:800}
 .col-new b{color:var(--red)}
 .vs{align-self:center;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:grid;place-items:center;font-size:18px;box-shadow:0 0 0 6px var(--bg)}
+
+/* Hiệu ứng khi cuộn tới: lớp đông mờ dần và bị gạch, VS bật lên, lớp cô Nhung tích xanh từng dòng */
+.js [data-anim=compare] .col-old li{transition:opacity .5s var(--ease),color .5s}
+.js [data-anim=compare] .col-old li span.t{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:transparent;transition:text-decoration-color .5s var(--ease)}
+.js [data-anim=compare].in .col-old li{opacity:.6}
+.js [data-anim=compare].in .col-old li span.t{text-decoration-color:currentColor}
+.js [data-anim=compare] .vs{transform:scale(0) rotate(-120deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .9s}
+.js [data-anim=compare].in .vs{transform:none}
+.js [data-anim=compare] .col-new{transform:translateX(30px) rotate(3deg);opacity:0;transition:transform .7s var(--ease) 1.1s,opacity .5s 1.1s}
+.js [data-anim=compare].in .col-new{transform:rotate(.6deg);opacity:1}
+.js [data-anim=compare] .col-new li{opacity:0;transform:translateX(14px);transition:opacity .4s,transform .4s var(--ease)}
+.js [data-anim=compare] .col-new li::before{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.js [data-anim=compare].in .col-new li{opacity:1;transform:none}
+.js [data-anim=compare].in .col-new li::before{transform:scale(1)}
+.js [data-anim=compare] .col-old li:nth-child(1),.js [data-anim=compare] .col-old li:nth-child(1) span.t{transition-delay:0.30s}
+.js [data-anim=compare] .col-new li:nth-child(1),.js [data-anim=compare] .col-new li:nth-child(1)::before{transition-delay:1.57s}
+.js [data-anim=compare] .col-old li:nth-child(2),.js [data-anim=compare] .col-old li:nth-child(2) span.t{transition-delay:0.45s}
+.js [data-anim=compare] .col-new li:nth-child(2),.js [data-anim=compare] .col-new li:nth-child(2)::before{transition-delay:1.79s}
+.js [data-anim=compare] .col-old li:nth-child(3),.js [data-anim=compare] .col-old li:nth-child(3) span.t{transition-delay:0.60s}
+.js [data-anim=compare] .col-new li:nth-child(3),.js [data-anim=compare] .col-new li:nth-child(3)::before{transition-delay:2.01s}
+.js [data-anim=compare] .col-old li:nth-child(4),.js [data-anim=compare] .col-old li:nth-child(4) span.t{transition-delay:0.75s}
+.js [data-anim=compare] .col-new li:nth-child(4),.js [data-anim=compare] .col-new li:nth-child(4)::before{transition-delay:2.23s}
+.js [data-anim=compare] .col-old li:nth-child(5),.js [data-anim=compare] .col-old li:nth-child(5) span.t{transition-delay:0.90s}
+.js [data-anim=compare] .col-new li:nth-child(5),.js [data-anim=compare] .col-new li:nth-child(5)::before{transition-delay:2.45s}

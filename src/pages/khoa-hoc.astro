@@ -44,8 +44,8 @@ import SCHEDULE from '../data/schedule.json';
     <SectionHead tag="Lịch khai giảng Học kỳ 2">Chọn lớp, <span class="red">giữ chỗ sớm.</span>
       <Fragment slot="sub">Mỗi lớp tối đa 10 em. Lớp đủ chỗ, cô mở lớp mới thay vì nhận thêm.</Fragment>
     </SectionHead>
+    {SCHEDULE.isSample && <p class="note mb-m">{SCHEDULE.note}</p>}
     <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Lịch khai giảng (vuốt ngang để xem hết)">
-      {SCHEDULE.isSample && <span class="demo-badge">Lịch mẫu</span>}
       <table class="schedule">
         <thead><tr><th scope="col">Lớp</th><th scope="col">Môn</th><th scope="col">Ngày học</th><th scope="col">Giờ</th><th scope="col">Tình trạng</th></tr></thead>
         <tbody>
@@ -55,7 +55,6 @@ import SCHEDULE from '../data/schedule.json';
         </tbody>
       </table>
     </div>
-    {SCHEDULE.isSample && <p class="note mt-m">{SCHEDULE.note}</p>}
   </div>
 </section>
 
@@ -86,18 +85,7 @@ import SCHEDULE from '../data/schedule.json';
   <div class="wrap">
     <SectionHead tag="Thông tin lớp học">Học thế nào, <span class="red">học ở đâu?</span>
     </SectionHead>
-    <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Bảng thông tin lớp học (vuốt ngang để xem hết)">
-      <table>
-        <thead><tr><th scope="col">Khối lớp</th><th scope="col">Môn</th><th scope="col">Mục tiêu</th><th scope="col">Sĩ số</th></tr></thead>
-        <tbody>
-          <tr><td><b>Lớp 6 – 8</b></td><td><span class="pill pill-blue">Toán</span> <span class="pill pill-green">KHTN</span></td><td>Học tốt trên lớp, vững nền tảng</td><td>Tối đa 10</td></tr>
-          <tr><td><b>Lớp 9</b></td><td><span class="pill pill-blue">Toán</span> <span class="pill pill-green">KHTN</span></td><td>Thi tuyển sinh vào lớp 10</td><td>Tối đa 10</td></tr>
-          <tr><td><b>Lớp 10 – 11</b></td><td><span class="pill pill-blue">Toán</span> <span class="pill pill-green">Lý · Hóa · Sinh</span></td><td>Bám chương trình, điểm cao trên lớp</td><td>Tối đa 10</td></tr>
-          <tr><td><b>Lớp 12</b></td><td><span class="pill pill-blue">Toán</span> <span class="pill pill-green">Lý · Hóa · Sinh</span></td><td>Thi tốt nghiệp THPT</td><td>Tối đa 10</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="grid3 mt-m">
+    <div class="grid3">
       <article class="card reveal"><h3>Mỗi buổi 90 phút</h3><p>Học trực tiếp tại 71 Trương Quốc Dung, Phú Nhuận. Lịch cụ thể theo từng lớp, cô gửi qua Zalo khi xếp lớp.</p></article>
       <article class="card reveal"><h3>Học phí hợp lý</h3><p>Báo rõ từ đầu theo khối lớp, môn và hình thức học. Học thử trước, thấy phù hợp mới đóng phí.</p></article>
       <article class="card reveal"><h3>Nghỉ học có phép</h3><p>Em nhận tài liệu, bài tập của buổi đó và được cô hỗ trợ phần chưa hiểu để không hổng bài.</p></article>

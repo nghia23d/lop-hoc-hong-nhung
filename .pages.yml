@@ -92,7 +92,8 @@ content:
     path: src/data/seo.json
     format: json
     fields:
-      - { name: siteName, label: Tên website (gắn sau tiêu đề mỗi trang), type: string }
+      - { name: siteName, label: Tên website, type: string }
+      - { name: titleSuffix, label: Hậu tố gắn sau tiêu đề ngắn (VD Cô Hồng Nhung), type: string }
       - { name: defaultImage, label: Ảnh chia sẻ mặc định (1200×630), type: image }
       - { name: gscVerification, label: Mã xác minh Google Search Console (phần content trong thẻ HTML), type: string }
       - name: pages

@@ -22,7 +22,8 @@ const pageSeo = SEO.pages[page] || {};
 const title = Astro.props.title ?? pageSeo.title ?? SEO.siteName;
 const description = Astro.props.description ?? pageSeo.description ?? '';
 const image = Astro.props.image || pageSeo.image || SEO.defaultImage;
-const fullTitle = page === 'home' ? title : `${title} | ${SEO.siteName}`;
+// Tiêu đề dài (> 50 ký tự) thì không gắn hậu tố để Google không cắt chữ
+const fullTitle = page === 'home' || title.length > 50 ? title : `${title} | ${SEO.titleSuffix || SEO.siteName}`;
 // abs(): đường dẫn trong web → URL đầy đủ (có base khi web nằm trong thư mục con)
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p) => new URL(p.startsWith('/') && !p.startsWith(B + '/') ? B + p : p, Astro.site);
@@ -52,7 +53,7 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
-  <link rel="canonical" href={canonical}>
+  {page !== '404' && <link rel="canonical" href={canonical}>}
   <meta name="theme-color" content="#E1272C">
   {[f900la, f900vi, f400la, f400vi].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">

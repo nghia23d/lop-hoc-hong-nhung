@@ -16,7 +16,6 @@
 .ai-card{background:#fff;color:var(--ink);border-radius:26px;padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:rotate(1.2deg)}
 .ai-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .ai-badge{background:linear-gradient(90deg,var(--red),#FF6A3D);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px}
-.muted{color:#4E5576;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .ai-name{font-size:18px;margin-bottom:16px}
 .ai-label{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#4E5576;margin:6px 0 8px}
 .errs{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}

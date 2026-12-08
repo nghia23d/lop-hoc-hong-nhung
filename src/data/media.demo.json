@@ -13,6 +13,12 @@
       "demo": true
     },
     {
+      "cat": "chuyen-gia",
+      "src": "/assets/demo/chuyen-gia.svg",
+      "caption": "",
+      "demo": true
+    },
+    {
       "cat": "lop-hoc",
       "src": "/assets/demo/hoc-vui.webp",
       "caption": "Học vui, học chất",
@@ -70,6 +76,27 @@
       "name": "Học sinh lớp 12",
       "exam": "Tốt nghiệp THPT · Toán",
       "score": "8.8",
+      "img": "/assets/demo/bang-diem.svg",
+      "demo": true
+    },
+    {
+      "name": "Học sinh lớp 7",
+      "exam": "Cuối kỳ I · Toán",
+      "score": "9.0",
+      "img": "/assets/demo/bang-diem.svg",
+      "demo": true
+    },
+    {
+      "name": "Học sinh lớp 11",
+      "exam": "Giữa kỳ II · Hóa",
+      "score": "8.75",
+      "img": "/assets/demo/bang-diem.svg",
+      "demo": true
+    },
+    {
+      "name": "Học sinh lớp 6",
+      "exam": "Cuối kỳ II · KHTN",
+      "score": "9.5",
       "img": "/assets/demo/bang-diem.svg",
       "demo": true
     }

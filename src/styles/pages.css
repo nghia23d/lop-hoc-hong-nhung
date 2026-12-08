@@ -4,7 +4,7 @@
 .page-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(21,28,54,.08) 1.2px,transparent 1.3px) 0 0/22px 22px;mask-image:linear-gradient(90deg,transparent 30%,#000);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);pointer-events:none}
 .crumbs{font-size:14px;color:var(--ink2);margin-bottom:14px}
 .crumbs a{text-decoration:none;font-weight:600}.crumbs a:hover{color:var(--red)}
-.page-hero h1{font-size:clamp(40px,5.6vw,70px);margin:0 0 18px;max-width:14em}
+.page-hero h1{font-size:clamp(40px,5.6vw,70px);line-height:1.2;margin:10px 0 18px;max-width:14em}
 .page-hero .lead{max-width:40em}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -65,7 +65,7 @@ td b{display:block}
 .pill-red{background:var(--red-50);color:var(--red-d)}
 
 /* media frames (placeholders until real photos/videos are added in src/data/media.json) */
-.frame{position:relative;border-radius:var(--r);overflow:hidden;background:#F3EADA;box-shadow:inset 0 0 0 2px var(--line);aspect-ratio:var(--ar,4/3)}
+.frame{margin:0;width:100%;position:relative;border-radius:var(--r);overflow:hidden;background:#F3EADA;box-shadow:inset 0 0 0 2px var(--line);aspect-ratio:var(--ar,4/3)}
 .frame img,.frame video,.frame iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
 .frame.empty{display:grid;place-items:center;text-align:center;color:#8C8170;background:#FBF3E4 radial-gradient(rgba(21,28,54,.1) 1.4px,transparent 1.6px) 0 0/16px 16px;box-shadow:inset 0 0 0 2px #EADCC3}
 .frame.empty div{display:grid;gap:4px;justify-items:center;padding:16px;font-size:14px;font-weight:700;color:var(--ink)}
@@ -120,3 +120,29 @@ td b{display:block}
 .fit-yes{border-color:var(--green)}.fit-yes li::before{content:"✓";background:var(--green);color:#fff}
 .fit-no li::before{content:"–";background:#E2DBD0;color:var(--ink2)}
 .fit-foot{margin-top:14px;font-weight:700;color:var(--ink)!important}
+
+/* Thành phần dùng chung giữa trang chủ và trang con (icon tròn, 4 điểm mạnh, hình thức học) */
+.pillars{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.pillar{display:flex;gap:14px;background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh);border:1px solid var(--line);transition:transform .3s var(--ease),box-shadow .3s}
+.pillar:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.pillar small{display:block;color:var(--ink2);font-size:13px;font-weight:600}
+.pillar b{display:block;font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:4px}
+.pillar p{font-size:14px;color:var(--ink2);line-height:1.5}
+.ic{flex-shrink:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ic svg{width:24px;height:24px}
+.ic-red{background:var(--red)}.ic-blue{background:var(--blue)}.ic-green{background:var(--green)}.ic-orange{background:var(--orange)}
+.formats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.fmt{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:var(--r);padding:22px 24px;border:1px solid var(--line);box-shadow:var(--sh)}
+.fmt-hl{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fmt-ic{flex-shrink:0;width:48px;height:48px;border-radius:14px;background:var(--yellow);display:grid;place-items:center}
+.fmt-ic svg{width:24px;height:24px;color:var(--ink)}
+.fmt-k{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+.fmt-hl .fmt-k{color:var(--yellow)}
+.fmt h3{font-size:22px;margin:4px 0 6px}
+.fmt p:not(.fmt-k),.fmt li{color:var(--ink2);font-size:15.5px}
+.fmt-hl p:not(.fmt-k),.fmt-hl li{color:#C5CAE0}
+.fmt ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+.fmt-link{display:inline-block;margin-top:12px;font-weight:800;color:var(--yellow);text-decoration:none}
+.fmt-link:hover{text-decoration:underline}
+.muted{color:#4E5576;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#scores{grid-template-columns:repeat(3,1fr)}

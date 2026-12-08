@@ -6,7 +6,7 @@ img{max-width:100%;height:auto;display:block}
 main{overflow-x:clip}
 [hidden]{display:none!important}
 a{color:inherit}
-h1,h2,h3{line-height:1.12;letter-spacing:-.025em;margin:0;font-weight:800}
+h1,h2,h3{line-height:1.24;letter-spacing:-.025em;margin:0;font-weight:800}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
@@ -39,7 +39,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sec-head{position:relative;isolation:isolate;max-width:760px;margin-bottom:44px}
 .sec-head[data-num]::before{content:attr(data-num);position:absolute;left:calc(100% + 48px);top:-10px;font-size:170px;font-weight:900;line-height:1;color:rgba(225,39,44,.08);letter-spacing:-.06em;z-index:-1;pointer-events:none}
 .sec-head.center{margin-inline:auto;text-align:center}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin-bottom:14px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin-bottom:18px}
 .tag::before{content:"";width:8px;height:8px;background:var(--red);border-radius:2px}
 .tag-dark{color:var(--yellow)}.tag-dark::before{background:var(--yellow)}
 .tag-light{color:#fff}.tag-light::before{background:var(--yellow)}
@@ -51,3 +51,4 @@ h2{font-size:clamp(30px,4.6vw,56px);font-weight:900;letter-spacing:-.035em}
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
+.nowrap{white-space:nowrap}

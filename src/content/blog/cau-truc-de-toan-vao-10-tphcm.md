@@ -9,7 +9,7 @@ cover: { big: "7", text: "bài toán vào 10", color: blue }
 seoTitle: Cấu trúc đề Toán vào 10 TP.HCM và cách ôn từng bài
 ---
 
-Ôn thi vào 10 mà không nắm cấu trúc đề thì giống đi đường không có bản đồ. Theo cấu trúc Sở GD&ĐT TP.HCM áp dụng cho kỳ thi năm 2026, đề Toán gồm **7 bài, tổng 10 điểm, làm trong 120 phút**. Đề càng ngày càng chuộng **bài toán thực tế**, nên học thuộc dạng thôi là chưa đủ.
+Ôn thi vào 10 mà không nắm cấu trúc đề thì giống đi đường không có bản đồ. Theo cấu trúc Sở GD&ĐT TP.HCM áp dụng ở các kỳ thi gần đây (cập nhật 12/2026), đề Toán gồm **7 bài, tổng 10 điểm, làm trong 120 phút**. Đề càng ngày càng chuộng **bài toán thực tế**, nên học thuộc dạng thôi là chưa đủ.
 
 > Cấu trúc có thể được Sở điều chỉnh theo từng năm. Cô luôn cập nhật theo thông báo chính thức mới nhất trước khi xây lộ trình cho lớp.
 
