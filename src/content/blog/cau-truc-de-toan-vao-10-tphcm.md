@@ -31,6 +31,23 @@ seoTitle: Cấu trúc đề Toán vào 10 TP.HCM và cách ôn từng bài
 
 **Bài 3, 5, 6: đọc hiểu tình huống.** Khó nhất không phải phép tính mà là chuyển lời văn thành phép toán. Cô luyện cho em thói quen gạch chân dữ kiện, đặt ẩn rõ ràng, ghi đơn vị và trả lời đúng câu đề hỏi.
 
+## Ví dụ một bài toán thực tế (dạng bài 6)
+
+> **Đề:** Một nhà sách bán bút bi giá 5 000 đồng/cây và vở giá 12 000 đồng/quyển. Bạn An mua tổng cộng 10 món, trả hết 78 000 đồng. Hỏi An mua bao nhiêu cây bút, bao nhiêu quyển vở?
+
+**Bước 1. Đặt ẩn, nêu điều kiện.** Gọi x là số cây bút, y là số quyển vở An mua (x, y là số nguyên dương).
+
+**Bước 2. Lập hệ phương trình** từ hai dữ kiện của đề:
+
+- Tổng số món: x + y = 10
+- Tổng số tiền: 5 000x + 12 000y = 78 000, chia cả hai vế cho 1 000 được 5x + 12y = 78
+
+**Bước 3. Giải hệ.** Từ phương trình đầu, x = 10 − y. Thế vào phương trình sau: 5(10 − y) + 12y = 78 ⇔ 50 + 7y = 78 ⇔ y = 4, suy ra x = 6.
+
+**Bước 4. Đối chiếu và kết luận.** x = 6, y = 4 đều là số nguyên dương, thỏa điều kiện. Thử lại: 6 × 5 000 + 4 × 12 000 = 30 000 + 48 000 = 78 000 đồng. Vậy An mua **6 cây bút và 4 quyển vở**.
+
+Bài không khó về tính toán, nhưng rất nhiều em mất điểm vì bỏ bước 1 (không nêu điều kiện) hoặc bước 4 (không đối chiếu, không ghi rõ câu kết luận). Ở lớp, cô luyện cho em đi đủ 4 bước này đến khi thành thói quen.
+
 **Bài 7: 3 điểm chia làm 3 ý.** Ý a thường chứng minh tứ giác nội tiếp hoặc tam giác đồng dạng, ai trình bày đủ lý do là có điểm. Ý c thường để phân loại, em nên làm chắc ý a, b trước rồi mới dành thời gian cho ý c.
 
 ## Phân bổ 120 phút gợi ý
