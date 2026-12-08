@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Hình minh họa cô Hồng Nhung">
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3.4" fill="#fff" opacity=".55"/></pattern>
+    <clipPath id="face"><ellipse cx="200" cy="292" rx="60" ry="70"/></clipPath>
+  </defs>
+
+  <!-- nền -->
+  <rect width="400" height="500" fill="#FFC21F"/>
+  <rect width="400" height="500" fill="url(#dots)"/>
+
+  <!-- bảng đen -->
+  <rect x="44" y="34" width="312" height="150" rx="10" fill="#24594A" stroke="#7A4A25" stroke-width="10"/>
+  <g font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="800" fill="#fff">
+    <text x="200" y="92" text-anchor="middle" font-size="30">a² + b² = c²</text>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55">
+    <path d="M76 140h56M76 156h38"/>
+    <path d="M290 132l18 18M308 132l-18 18"/>
+  </g>
+
+  <!-- tóc phía sau -->
+  <path d="M128 440C110 356 116 258 156 226c26-22 62-22 88 0 40 32 46 130 28 214z" fill="#151C36"/>
+
+  <!-- áo -->
+  <path d="M88 500c4-58 44-92 112-96 68 4 108 38 112 96z" fill="#151C36"/>
+  <path d="M168 404l32 40 32-40z" fill="#fff" stroke="#151C36" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M182 404l18 22 18-22" fill="none" stroke="#E1272C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff" opacity=".9"><circle cx="128" cy="470" r="3"/><circle cx="150" cy="486" r="3"/><circle cx="262" cy="470" r="3"/><circle cx="282" cy="488" r="3"/><circle cx="240" cy="492" r="3"/></g>
+
+  <!-- cổ -->
+  <rect x="186" y="352" width="28" height="44" rx="10" fill="#fff" stroke="#151C36" stroke-width="4"/>
+
+  <!-- mặt -->
+  <ellipse cx="200" cy="292" rx="60" ry="70" fill="#fff" stroke="#151C36" stroke-width="4"/>
+  <g clip-path="url(#face)">
+    <!-- mái tóc -->
+    <path d="M134 280c-2-44 30-64 68-64 40 0 66 26 62 66-12-22-34-36-60-38-24 6-48 18-70 36z" fill="#151C36"/>
+  </g>
+  <!-- má hồng -->
+  <ellipse cx="166" cy="326" rx="11" ry="7" fill="#F4929F" opacity=".7"/>
+  <ellipse cx="236" cy="326" rx="11" ry="7" fill="#F4929F" opacity=".7"/>
+  <!-- kính -->
+  <g fill="none" stroke="#151C36" stroke-width="4">
+    <circle cx="177" cy="302" r="18"/>
+    <circle cx="225" cy="302" r="18"/>
+    <path d="M195 300c3-4 9-4 12 0"/>
+  </g>
+  <circle cx="179" cy="304" r="4.5" fill="#151C36"/>
+  <circle cx="227" cy="304" r="4.5" fill="#151C36"/>
+  <!-- miệng cười -->
+  <path d="M186 336c8 9 22 9 30 0" fill="none" stroke="#151C36" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- tai nghe + mic -->
+  <path d="M134 296c-2-60 30-96 66-96s68 36 66 96" fill="none" stroke="#E1272C" stroke-width="6" stroke-linecap="round"/>
+  <rect x="122" y="280" width="22" height="36" rx="10" fill="#E1272C" stroke="#151C36" stroke-width="4"/>
+  <path d="M133 316c2 20 16 32 38 32" fill="none" stroke="#151C36" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="174" cy="348" r="7" fill="#E1272C" stroke="#151C36" stroke-width="3"/>
+
+  <!-- cuốn sách -->
+  <g transform="translate(200 458)">
+    <path d="M-74-26c26-8 52-6 74 8v62c-22-14-48-16-74-8z" fill="#fff" stroke="#151C36" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M74-26c-26-8-52-6-74 8v62c22-14 48-16 74-8z" fill="#fff" stroke="#151C36" stroke-width="4" stroke-linejoin="round"/>
+    <g stroke="#151C36" stroke-width="2.5" stroke-linecap="round" opacity=".35"><path d="M-60-10c16-4 32-3 46 4M-60 4c16-4 32-3 46 4M14-6c14-7 30-8 46-4M14 8c14-7 30-8 46-4"/></g>
+    <text x="-38" y="30" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="900" font-size="15" fill="#E1272C">TOÁN</text>
+    <text x="38" y="30" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="900" font-size="15" fill="#198B5A">KHTN</text>
+    <ellipse cx="-80" cy="10" rx="13" ry="16" fill="#fff" stroke="#151C36" stroke-width="4"/>
+    <ellipse cx="80" cy="10" rx="13" ry="16" fill="#fff" stroke="#151C36" stroke-width="4"/>
+  </g>
+
+  <!-- sticker -->
+  <g transform="translate(318 214) rotate(10)">
+    <circle r="32" fill="#198B5A" stroke="#151C36" stroke-width="4"/>
+    <g fill="none" stroke="#fff" stroke-width="3"><ellipse rx="20" ry="8"/><ellipse rx="20" ry="8" transform="rotate(60)"/><ellipse rx="20" ry="8" transform="rotate(-60)"/></g>
+    <circle r="4" fill="#fff"/>
+  </g>
+  <g transform="translate(78 236) rotate(-12)">
+    <circle r="28" fill="#E1272C" stroke="#151C36" stroke-width="4"/>
+    <text y="11" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="900" font-size="32" fill="#fff">π</text>
+  </g>
+  <g transform="translate(70 360) rotate(-8)">
+    <rect x="-30" y="-18" width="60" height="36" rx="18" fill="#2454C3" stroke="#151C36" stroke-width="4"/>
+    <text y="7" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="900" font-size="19" fill="#fff">x²</text>
+  </g>
+  <g fill="#fff" stroke="#151C36" stroke-width="3" stroke-linejoin="round">
+    <path d="M330 330l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/>
+    <path d="M110 186l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" transform="translate(-10 -6)"/>
+  </g>
+</svg>
