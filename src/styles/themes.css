@@ -1,0 +1,87 @@
+/* ==========================================================================
+   CHỦ ĐỀ GIAO DIỆN (theme). Chọn mặc định ở src/config.mjs → SITE.theme.
+   Xem thử: thêm ?theme=xanh | co-dien | vui vào cuối link (trình duyệt nhớ lựa chọn).
+   - vui     : phong cách poster (chấm bi, nghiêng, viền dày) — các file CSS gốc
+   - xanh    : học thuật, nền trắng-xanh, chủ đạo xanh dương (tham khảo writerzen.net)
+   - co-dien : học thuật cổ điển, nền trắng, navy + đỏ thương hiệu, tiêu đề chữ có chân
+   ========================================================================== */
+
+/* ---------- Bảng màu ---------- */
+:root[data-theme="xanh"]{
+  --bg:#F8FBFF; --paper:#fff; --ink:#0F1B3D; --ink2:#4A5573; --line:#E2E9F5;
+  --red:#1E4FD8; --red-d:#1739A8; --red-50:#EAF0FF;
+  --yellow:#F5B800; --yellow-l:#DCE7FF; --yellow-50:#F1F6FF;
+  --blue:#1E4FD8; --green:#0F8A5F; --orange:#E5850B;
+  --tint:#EEF4FF; --deep:#0B1F4B; --brand-red:#E1272C;
+}
+:root[data-theme="co-dien"]{
+  --bg:#FFFFFF; --paper:#fff; --ink:#14213D; --ink2:#4B5468; --line:#E4E7EE;
+  --red:#B4232A; --red-d:#8F1B21; --red-50:#FBECEC;
+  --yellow:#C9A227; --yellow-l:#F3E7C2; --yellow-50:#FBF6E8;
+  --blue:#1F3A8A; --green:#1F6B4E; --orange:#B86E12;
+  --tint:#F5F6F9; --deep:#14213D; --brand-red:#B4232A;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+}
+
+/* ---------- Phần dùng chung cho 2 chủ đề học thuật: phẳng, gọn, nghiêm túc ---------- */
+:root:is([data-theme="xanh"],[data-theme="co-dien"]){ --r:14px; --r-sm:10px; --hand:var(--f);
+  --sh:0 1px 2px rgba(15,27,61,.05),0 4px 16px -8px rgba(15,27,61,.12);
+  --sh-lg:0 2px 4px rgba(15,27,61,.04),0 18px 40px -18px rgba(15,27,61,.22); }
+:root:is([data-theme="xanh"],[data-theme="co-dien"]) body{background:var(--bg)}
+
+/* bỏ họa tiết trang trí */
+[data-theme="xanh"] .hero::before,[data-theme="xanh"] .page-hero::before,[data-theme="co-dien"] .hero::before,[data-theme="co-dien"] .page-hero::before{display:none}
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.floaters,.checker,.seal,.giant,.subj-deco,.mark svg){display:none!important}
+[data-theme="xanh"] .sec-head[data-num]::before,[data-theme="co-dien"] .sec-head[data-num]::before{display:none}
+[data-theme="xanh"] .sec-yellow::before,[data-theme="xanh"] .sec-yellow::after,[data-theme="xanh"] .cta-band::after,[data-theme="co-dien"] .sec-yellow::before,[data-theme="co-dien"] .sec-yellow::after,[data-theme="co-dien"] .cta-band::after{display:none}
+
+/* nền các khối */
+:is([data-theme="xanh"],[data-theme="co-dien"]) .sec-tint{background:var(--tint)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .sec-yellow{background:var(--tint)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .sec-dark{background:var(--deep)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .topbar{background:var(--deep)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.final,.cta-band){background:var(--deep)}
+:is([data-theme="xanh"]) :is(.final,.cta-band){background:linear-gradient(135deg,#1E4FD8,#14329A)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .nav{background:rgba(255,255,255,.96)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .ribbon{transform:none;margin:0;background:var(--deep);box-shadow:none;padding:12px 0}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .track span{font-size:16px;letter-spacing:.04em;font-weight:700}
+
+/* bỏ nghiêng, viền dày → viền mảnh, bóng nhẹ */
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.teacher-card,.col-new,.ai-card,.chat,.exam-card,.exam-back,.subj,.subj:hover){transform:none!important}
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.teacher-card,.col-new,.banner,.quiz,.chat,.exam-card,.video-feature){box-shadow:var(--sh-lg);border:1px solid var(--line)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .exam-back{display:none}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .exam{padding:0}
+:is([data-theme="xanh"],[data-theme="co-dien"]) [data-anim=compare].in .col-new{transform:none}
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.road span,.ph-n){box-shadow:none;background:var(--red-50);color:var(--red)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.teacher-card figcaption,.chip){border-width:1px;border-color:var(--line)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .teacher-card{background:var(--yellow)}
+
+/* bo góc vừa phải */
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.subj,.quiz,.form,.banner,.chat,.ai-card,.exam-card,.teacher-card,.video-feature,.person,.post-card,.timeline,.compare .col){border-radius:16px}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .btn{border-radius:10px}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .btn-red{box-shadow:0 8px 18px -10px rgba(30,79,216,.6)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .btn-ghost{box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.burger){border-radius:10px}
+
+/* chữ: tiêu đề chắc, bớt “poster” */
+:is([data-theme="xanh"],[data-theme="co-dien"]) h1{font-weight:800;letter-spacing:-.03em}
+:is([data-theme="xanh"],[data-theme="co-dien"]) h2{font-weight:800;letter-spacing:-.025em}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .subj h3{text-transform:none}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .brand b{color:var(--brand-red)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.slogan,.slogan-cta){font-family:var(--f);font-weight:600}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .tag::before{border-radius:50%}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .big-phone{color:#fff}
+:is([data-theme="xanh"],[data-theme="co-dien"]) :is(.final-copy>p:not(.tag),.cta-band p:not(.tag)){color:#D6DEF2}
+
+/* thẻ môn học: tông lạnh, phẳng */
+:is([data-theme="xanh"]) .subj-math{background:linear-gradient(160deg,#1E4FD8,#16399F)}
+:is([data-theme="xanh"]) .subj-sci{background:linear-gradient(160deg,#0F8A5F,#0B6B4A)}
+:is([data-theme="co-dien"]) .subj-math{background:#1F3A8A}
+:is([data-theme="co-dien"]) .subj-sci{background:#1F6B4E}
+
+/* cổ điển: tiêu đề chữ có chân */
+:is([data-theme="co-dien"]) :is(h1,h2,h3,.big-phone,.score,.pt){font-family:var(--serif);letter-spacing:-.01em}
+:is([data-theme="co-dien"]) h1{font-weight:700}
+:is([data-theme="co-dien"]) h2{font-weight:700}
+:is([data-theme="co-dien"]) .btn-red{box-shadow:0 8px 18px -10px rgba(180,35,42,.55)}
+:is([data-theme="co-dien"]) .tag{letter-spacing:.12em}

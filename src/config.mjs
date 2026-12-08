@@ -5,6 +5,8 @@ export const SITE = {
   // Đổi thành tên miền thật khi mua (dùng cho canonical, sitemap, ảnh chia sẻ).
   url: 'https://lop-hoc-hong-nhung.pages.dev',
   teacher: 'Lê Hồng Nhung',
+  // Giao diện: 'xanh' (học thuật xanh) | 'co-dien' (cổ điển, chữ có chân) | 'vui' (phong cách poster)
+  theme: 'xanh',
   years: 8, // số năm kinh nghiệm giảng dạy của cô Nhung
   expert: 'Lê Trọng Nghĩa',
   expertYears: 10, // số năm kinh nghiệm AI của chuyên gia công nghệ
