@@ -81,7 +81,11 @@ Trên web có trang `/admin/` hướng dẫn nhanh (đã ẩn khỏi Google).
 
 ### Đang chạy: GitHub Pages (miễn phí)
 
-Web đang chạy tại **https://nghia23d.github.io/lop-hoc-hong-nhung/**. Mỗi lần push lên nhánh `main`, GitHub Actions (`.github/workflows/deploy.yml`) tự build và cập nhật web sau 1–2 phút. Xem tiến trình ở tab **Actions** của repo.
+Web đang chạy tại **https://nghia23d.github.io/lop-hoc-hong-nhung/**.
+
+Cập nhật web: sửa xong, chạy `npm run deploy`. Lệnh này build và đẩy bản web lên nhánh `gh-pages`, khoảng 1 phút sau web đổi. (Code vẫn push lên `main` như bình thường để lưu lại.)
+
+Ghi chú: tài khoản GitHub hiện bị khóa GitHub Actions do vấn đề thanh toán, nên workflow `.github/workflows/deploy.yml` chỉ để chạy tay. Khi xử lý xong thanh toán ở github.com/settings/billing, có thể bật lại tự deploy khi push (hướng dẫn trong file workflow). Nội dung sửa qua trang quản trị cũng cần chạy `npm run deploy` (hoặc bật lại Actions) thì web mới cập nhật.
 
 Vì web nằm trong thư mục con `/lop-hoc-hong-nhung/`, workflow truyền `SITE_URL` và `BASE_PATH` khi build; `astro.config.mjs` tự gắn tiền tố này vào mọi đường dẫn. Khi chuyển sang tên miền riêng thì không cần làm gì thêm.
 

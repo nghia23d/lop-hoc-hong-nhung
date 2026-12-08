@@ -1,8 +1,8 @@
-# Tự build và đưa web lên GitHub Pages mỗi khi push lên nhánh main.
+# Build bằng GitHub Actions rồi đưa lên GitHub Pages. Hiện chỉ chạy tay (tab Actions → Run workflow),
+# vì tài khoản GitHub đang bị khóa Actions do vấn đề thanh toán. Đang deploy bằng: npm run deploy (nhánh gh-pages).
+# Khi Actions dùng lại được: thêm `push: { branches: [main] }` vào `on:` và đổi Pages → Source thành GitHub Actions.
 name: Deploy GitHub Pages
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
