@@ -30,7 +30,7 @@ export function initMedia() {
   var empty = function (cat, ar) { return '<div class="frame empty" style="--ar:' + (ar || '4/3') + '"><div>' + (cat === 'video' ? ICON.video : ICON.img) + '<span>' + (LABEL[cat] || 'Ảnh') + '</span><small>Sắp cập nhật</small></div></div>'; };
   var frame = function (it, ar) {
     var v = isVideo(it), t = thumbOf(it), n = M.items.indexOf(it);
-    return '<figure class="frame" style="--ar:' + (ar || '4/3') + '">' + (t ? '<img src="' + esc(t) + '" alt="' + esc(it.caption || LABEL[it.cat]) + '" loading="lazy">' : '<video src="' + esc(withBase(it.src)) + '#t=0.5" muted preload="metadata"></video>') +
+    return '<figure class="frame' + (it.demo ? ' is-demo' : '') + '" style="--ar:' + (ar || '4/3') + '">' + (t ? '<img src="' + esc(t) + '" alt="' + esc(it.caption || LABEL[it.cat]) + '" loading="lazy">' : '<video src="' + esc(withBase(it.src)) + '#t=0.5" muted preload="metadata"></video>') +
       (v ? '<span class="play" aria-hidden="true"></span>' : '') + (it.demo ? BADGE : '') + (it.caption ? '<figcaption>' + esc(it.caption) + '</figcaption>' : '') +
       '<button class="open" type="button" data-n="' + n + '" aria-label="' + (v ? 'Xem video: ' : 'Phóng to ảnh: ') + esc(it.caption || LABEL[it.cat]) + '"></button></figure>';
   };
@@ -39,9 +39,8 @@ export function initMedia() {
     var cat = box.dataset.media, n = +box.dataset.slots || 3, ar = box.dataset.ar;
     var list = M.items.filter(function (x) { return x.cat === cat; });
     if (box.dataset.pick) list = list.slice(+box.dataset.pick).concat(list.slice(0, +box.dataset.pick)); // chọn ảnh thứ mấy làm ảnh chính
-    if (box.dataset.pick) list = list.slice(+box.dataset.pick).concat(list.slice(0, +box.dataset.pick)); // ảnh thứ mấy làm ảnh chính
     var html = list.slice(0, Math.max(n, list.length && box.dataset.all ? list.length : n)).map(function (x) { return frame(x, ar); });
-    if (!list.length && box.dataset.fallback) html[0] = '<figure class="frame" style="--ar:' + (ar || '4/3') + '"><img src="' + withBase(box.dataset.fallback) + '" alt="' + esc(box.dataset.alt || '') + '"></figure>';
+    if (!list.length && box.dataset.fallback) html[0] = '<figure class="frame is-demo" style="--ar:' + (ar || '4/3') + '"><img src="' + withBase(box.dataset.fallback) + '" alt="' + esc(box.dataset.alt || '') + '"></figure>';
     while (html.length < n) html.push(empty(cat, ar));
     box.innerHTML = html.join('');
   });
