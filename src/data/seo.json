@@ -1,36 +1,36 @@
 {
   "siteName": "Lớp học luyện thi Hồng Nhung",
-  "titleSuffix": "Cô Hồng Nhung",
+  "titleSuffix": "Lớp luyện thi Hồng Nhung",
   "defaultImage": "/assets/og.jpg",
   "gscVerification": "",
   "pages": {
     "home": {
-      "title": "Học thêm Toán & KHTN Phú Nhuận, lớp tối đa 10 em | Cô Hồng Nhung",
-      "description": "Lớp Toán và KHTN của cô Hồng Nhung tại Phú Nhuận, TP.HCM: tối đa 10 học sinh, luyện thi vào 10 và tốt nghiệp THPT. Kiểm tra đầu vào, học thử miễn phí."
+      "title": "Lớp học luyện thi Hồng Nhung | Toán & KHTN, Phú Nhuận",
+      "description": "Lớp Toán và Khoa học tự nhiên của cô Hồng Nhung tại Phú Nhuận, TP.HCM. Lớp tối đa 10 em hoặc kèm 1-1 tận nhà, luyện thi vào 10 và THPT. Học thử miễn phí."
     },
     "gioi-thieu": {
       "title": "Về cô Hồng Nhung",
-      "description": "Cô Hồng Nhung dạy Toán và Khoa học tự nhiên tại Phú Nhuận: trực tiếp đứng lớp, mỗi lớp tối đa 10 học sinh, kèm sát từng em, bắt đầu từ chỗ em còn hổng."
+      "description": "Cô Lê Hồng Nhung, 8 năm dạy Toán và KHTN, trực tiếp đứng lớp mọi buổi. Gặp đội ngũ và cách cô kèm từng em học lại từ gốc, không ai bị bỏ lại."
     },
     "khoa-hoc": {
-      "title": "Khóa học Toán & KHTN lớp 6–12, luyện thi vào 10",
-      "description": "Lộ trình Học kỳ 2 cho từng khối lớp: Toán & KHTN lớp 6–8, luyện thi vào 10, ôn thi tốt nghiệp THPT. Lớp tối đa 10 học sinh tại Phú Nhuận."
+      "title": "Khóa học Toán & KHTN lớp 6–12",
+      "description": "Lộ trình Học kỳ 2 cho từng khối: Toán và KHTN lớp 6–9, luyện thi vào 10, ôn thi tốt nghiệp THPT. Lịch học, lớp nhóm tối đa 10 em và kèm 1-1 tận nhà."
     },
     "thanh-tich": {
       "title": "Thành tích & cảm nhận",
-      "description": "Bảng vàng điểm thi và cảm nhận của phụ huynh, học sinh lớp cô Hồng Nhung (Toán và KHTN, Phú Nhuận)."
+      "description": "Bảng vàng điểm thi và cảm nhận của ba mẹ, học sinh lớp cô Hồng Nhung. Chỉ đăng kết quả thật, khi có sự đồng ý của gia đình."
     },
     "thu-vien": {
       "title": "Thư viện ảnh & video",
-      "description": "Hình ảnh lớp học, cô Hồng Nhung, bảng điểm và video bài giảng của Lớp học luyện thi Hồng Nhung."
+      "description": "Hình ảnh lớp học, video bài giảng và bảng điểm của lớp luyện thi Toán, KHTN cô Hồng Nhung tại Phú Nhuận, TP.HCM."
     },
     "lien-he": {
       "title": "Liên hệ & đăng ký học thử",
-      "description": "Đăng ký kiểm tra đầu vào và học thử miễn phí lớp Toán, KHTN cô Hồng Nhung. Hotline & Zalo 0903.064.731 · 71 Trương Quốc Dung, Phú Nhuận."
+      "description": "Đăng ký kiểm tra đầu vào và học thử miễn phí. Gọi hoặc nhắn Zalo 0903.064.731, lớp học tại 71 Trương Quốc Dung, Phú Nhuận, TP.HCM."
     },
     "cam-nang": {
       "title": "Cẩm nang học tập",
-      "description": "Bài viết cho học sinh và ba mẹ: phương pháp học Toán, KHTN, ôn thi vào 10 và tốt nghiệp THPT, từ lớp cô Hồng Nhung."
+      "description": "Mẹo học Toán, KHTN, ôn thi vào 10 và tốt nghiệp THPT cho học sinh lớp 6–12 và ba mẹ, chia sẻ từ lớp cô Hồng Nhung."
     },
     "admin": {
       "title": "Quản trị website",
