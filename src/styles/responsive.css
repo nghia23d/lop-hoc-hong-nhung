@@ -49,7 +49,6 @@
   .chip-ai{left:-4px;top:auto;bottom:96px}
   .compare .col,.form,.quiz,.subj,.timeline,.ai-card{padding:22px}
   .m{padding-left:76px}
-  .person{grid-template-columns:1fr}
   .posts{grid-template-columns:1fr}
   .bars div{grid-template-columns:1fr 70px 38px}
   .topbar{font-size:13px;flex-wrap:nowrap;gap:8px;padding:8px 12px}

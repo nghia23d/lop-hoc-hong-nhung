@@ -1,74 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="118 108 164 164" role="img" aria-label="Hình minh họa chuyên gia công nghệ AI Lê Trọng Nghĩa">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="116 70 186 186" role="img" aria-label="Hình minh họa chuyên gia công nghệ AI Lê Trọng Nghĩa">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#2A3A8C"/><stop offset=".55" stop-color="#151C36"/><stop offset="1" stop-color="#0B0F22"/></radialGradient>
-    <radialGradient id="glow" r=".5"><stop offset="0" stop-color="#5BE0FF" stop-opacity=".55"/><stop offset="1" stop-color="#5BE0FF" stop-opacity="0"/></radialGradient>
-    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B2A8F"/><stop offset=".6" stop-color="#151C36"/><stop offset="1" stop-color="#E1272C"/></linearGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#5BE0FF" stroke-width="1" opacity=".12"/></pattern>
-    <clipPath id="face"><ellipse cx="200" cy="200" rx="54" ry="62"/></clipPath>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="7.5" fill="#FFF3C9"/></pattern>
   </defs>
+  <rect width="400" height="400" fill="#FFC21F"/>
+  <rect width="400" height="400" fill="url(#dots)"/>
 
-  <rect width="400" height="400" fill="url(#bg)"/>
-  <rect width="400" height="400" fill="url(#grid)"/>
-  <circle cx="200" cy="330" r="190" fill="url(#glow)"/>
-
-  <!-- mạng nơ-ron neon -->
-  <g stroke="#5BE0FF" stroke-width="2" opacity=".45" fill="none"><path d="M34 64L104 34 190 58 272 30 366 62M34 64l70 58 86-64 82 70 94-66M104 34v88M272 30v98"/></g>
-  <g fill="#5BE0FF"><circle cx="34" cy="64" r="6"/><circle cx="104" cy="34" r="5"/><circle cx="272" cy="30" r="5"/><circle cx="366" cy="62" r="6"/><circle cx="104" cy="122" r="5"/><circle cx="272" cy="128" r="5"/></g>
-  <circle cx="190" cy="58" r="8" fill="#FFC21F"/>
-
-  <!-- bảng hologram -->
-  <g transform="translate(52 168) rotate(-8)">
-    <rect x="-34" y="-40" width="76" height="70" rx="10" fill="#5BE0FF" fill-opacity=".12" stroke="#5BE0FF" stroke-width="2.5"/>
-    <path d="M-24 14l14-16 12 9 22-26" fill="none" stroke="#FFC21F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M-24 22h56" stroke="#5BE0FF" stroke-width="2" opacity=".7"/>
-    <circle cx="24" cy="-19" r="4" fill="#FFC21F"/>
+  <!-- áo len navy, họa tiết gạch trắng -->
+  <path d="M34 400c10-78 66-118 166-122 100 4 156 44 166 122z" fill="#1B2340"/>
+  <g stroke="#fff" stroke-width="3.5" stroke-linecap="round">
+    <path d="M70 352l8-5M104 326l3 8M92 384l9-2M128 362l-4 7M300 330l7 4M330 356l-3 8M318 388l8-3M276 364l5 6M150 318l-2 8M252 318l3 7"/>
   </g>
+  <!-- cổ + cổ áo -->
+  <path d="M176 238v40c14 10 34 10 48 0v-40z" fill="#fff" stroke="#1B2340" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M150 286c16 14 32 20 50 20s34-6 50-20" fill="none" stroke="#1B2340" stroke-width="10" stroke-linecap="round"/>
 
-  <!-- hoodie đen + dây mũ -->
-  <path d="M62 400c6-64 56-100 138-104 82 4 132 40 138 104z" fill="#0B0F22" stroke="#5BE0FF" stroke-opacity=".35" stroke-width="2"/>
-  <path d="M146 306c14 26 32 38 54 38s40-12 54-38" fill="none" stroke="#2A3A8C" stroke-width="10" stroke-linecap="round"/>
-  <path d="M182 344v30M218 344v30" stroke="#E1272C" stroke-width="4" stroke-linecap="round"/>
-
-  <!-- cổ, tai nghe đeo cổ -->
-  <rect x="186" y="252" width="28" height="44" rx="10" fill="#fff" stroke="#151C36" stroke-width="4"/>
-  <path d="M150 300c10 20 28 30 50 30s40-10 50-30" fill="none" stroke="#E1272C" stroke-width="7" stroke-linecap="round"/>
-  <rect x="136" y="286" width="24" height="30" rx="10" fill="#E1272C" stroke="#151C36" stroke-width="3.5"/>
-  <rect x="240" y="286" width="24" height="30" rx="10" fill="#E1272C" stroke="#151C36" stroke-width="3.5"/>
-
-  <!-- tóc phía sau (ngang tai) -->
-  <path d="M138 224C126 166 150 120 200 116c50 4 74 50 62 108-4-16-6-28-8-36H146c-2 8-4 20-8 36z" fill="#151C36"/>
   <!-- tai -->
-  <ellipse cx="148" cy="218" rx="9" ry="13" fill="#fff" stroke="#151C36" stroke-width="4"/>
-  <ellipse cx="252" cy="218" rx="9" ry="13" fill="#fff" stroke="#151C36" stroke-width="4"/>
-  <!-- mặt góc hàm -->
-  <path d="M150 196c0-36 22-56 50-56s50 20 50 56l-2 32c-2 24-22 42-48 44-26-2-46-20-48-44z" fill="#fff" stroke="#151C36" stroke-width="4" stroke-linejoin="round"/>
-  <!-- mái kiểu Hàn -->
-  <path d="M142 204c-6-48 22-80 60-80 40 0 64 28 58 78-8-22-24-36-44-40 2 16-6 28-20 34 4-14 2-24-6-30-18 6-34 20-48 38z" fill="#151C36"/>
-  <path d="M212 136c18 4 32 16 40 34" fill="none" stroke="#5BE0FF" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-  <!-- lông mày, mắt, mũi, cười -->
-  <path d="M166 208l22-3M212 205l22 3" stroke="#151C36" stroke-width="5" stroke-linecap="round"/>
-  <path d="M168 222c6-5 16-5 22 0M210 222c6-5 16-5 22 0" fill="none" stroke="#151C36" stroke-width="3.5" stroke-linecap="round"/>
-  <circle cx="179" cy="225" r="4.5" fill="#151C36"/><circle cx="221" cy="225" r="4.5" fill="#151C36"/>
-  <path d="M201 230l-5 13h8" fill="none" stroke="#151C36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M188 254c9 5 18 5 26-3" fill="none" stroke="#151C36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M146 176c-18-8-26 18-8 28 4 2 8 2 10 0" fill="#fff" stroke="#1B2340" stroke-width="4" stroke-linejoin="round"/>
+  <!-- mặt nghiêng nhẹ -->
+  <path d="M146 168c0-50 30-74 64-72 38 2 60 32 56 78-3 44-26 74-62 76-34 2-56-24-58-60z" fill="#fff" stroke="#1B2340" stroke-width="4" stroke-linejoin="round"/>
+  <!-- tóc có mái -->
+  <path d="M134 178c-14-58 16-104 74-106 58-2 86 40 74 98-6-20-16-34-30-42-2 18-14 30-32 34 6-12 6-24 0-32-20 16-48 26-74 30z" fill="#1B2340"/>
+  <path d="M262 150c8 14 10 30 6 46" fill="none" stroke="#1B2340" stroke-width="10" stroke-linecap="round"/>
+  <!-- lông mày, mắt, mũi, miệng -->
+  <path d="M176 172c6-4 14-5 20-2M222 170c6-3 14-2 20 3" fill="none" stroke="#1B2340" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="186" cy="188" rx="4.5" ry="5.5" fill="#1B2340"/>
+  <ellipse cx="232" cy="188" rx="4.5" ry="5.5" fill="#1B2340"/>
+  <path d="M212 190c8 12 8 20-2 22" fill="none" stroke="#1B2340" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M190 226c10 10 26 10 36-2" fill="none" stroke="#1B2340" stroke-width="4" stroke-linecap="round"/>
 
-  <!-- laptop phát sáng -->
-  <g transform="translate(200 354)">
-    <rect x="-88" y="-58" width="176" height="104" rx="12" fill="#151C36" stroke="#5BE0FF" stroke-width="3"/>
-    <circle r="34" cy="-8" fill="url(#glow)"/>
-    <path d="M0-30l8 16 16 8-16 8-8 16-8-16-16-8 16-8z" fill="#FFC21F"/>
-    <text x="0" y="32" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="900" font-size="18" fill="#5BE0FF" letter-spacing="2">AI</text>
-    <ellipse cx="-98" cy="16" rx="14" ry="17" fill="#fff" stroke="#151C36" stroke-width="4"/>
-    <ellipse cx="98" cy="16" rx="14" ry="17" fill="#fff" stroke="#151C36" stroke-width="4"/>
+  <!-- máy tính bảng cầm tay -->
+  <g transform="translate(206 352) rotate(-8)">
+    <rect x="-66" y="-46" width="132" height="92" rx="12" fill="#fff" stroke="#1B2340" stroke-width="4"/>
+    <rect x="-54" y="-34" width="108" height="68" rx="6" fill="#1B2340"/>
+    <path d="M-22 10l14-16 10 8 20-22" fill="none" stroke="#FFC21F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30-22l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff"/>
+    <path d="M-80 10c-4-14 4-26 16-26 8 0 12 8 10 16l-2 20c-2 10-20 10-24-10z" fill="#fff" stroke="#1B2340" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M80 6c4-14-4-26-16-26-8 0-12 8-10 16l2 20c2 10 20 10 24-10z" fill="#fff" stroke="#1B2340" stroke-width="4" stroke-linejoin="round"/>
   </g>
 
-  <!-- sticker -->
-  <g transform="translate(334 186) rotate(10)">
-    <rect x="-36" y="-20" width="72" height="40" rx="20" fill="#E1272C" stroke="#fff" stroke-width="3"/>
-    <text y="8" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="800" font-size="20" fill="#fff">&lt;/&gt;</text>
-  </g>
-  <g fill="#FFC21F">
-    <path d="M330 262l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
-    <path d="M86 270l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#5BE0FF"/>
+  <!-- bong bóng lời thoại -->
+  <g transform="translate(316 70)">
+    <path d="M-62-30h124a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16h-78l-22 18 4-18h-28a16 16 0 0 1-16-16v-28a16 16 0 0 1 16-16z" fill="#fff" stroke="#1B2340" stroke-width="4" stroke-linejoin="round"/>
+    <text y="8" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="900" font-size="22" fill="#E1272C">AI ✦ Data</text>
   </g>
 </svg>
