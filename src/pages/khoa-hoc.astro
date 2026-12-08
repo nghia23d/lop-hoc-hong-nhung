@@ -29,6 +29,42 @@ import SCHEDULE from '../data/schedule.json';
 
 <section class="sec pt-0">
   <div class="wrap">
+    <SectionHead tag="Bài tập ví dụ">Một bài học ở lớp cô <span class="red">trông thế nào?</span>
+      <Fragment slot="sub">Mỗi môn một bài toán gắn với đời sống, giải theo đúng các bước cô dạy trên lớp. Thử tự làm trước rồi mới mở lời giải nhé.</Fragment>
+    </SectionHead>
+    <div class="grid2 items-start ex">
+      <article class="card reveal">
+        <p class="ex-tag"><span class="pill pill-blue">Toán 9</span> Bài toán thực tế · hệ phương trình</p>
+        <h3>Mua bút và vở</h3>
+        <p>Nhà sách bán bút bi 5 000 đồng/cây, vở 12 000 đồng/quyển. An mua tổng cộng 10 món hết 78 000 đồng. Hỏi An mua bao nhiêu cây bút, bao nhiêu quyển vở?</p>
+        <details><summary>Xem lời giải từng bước</summary>
+          <ol>
+            <li><b>Đặt ẩn:</b> x là số bút, y là số vở (x, y nguyên dương).</li>
+            <li><b>Lập hệ:</b> x + y = 10 và 5x + 12y = 78 (đã chia hai vế cho 1 000).</li>
+            <li><b>Giải:</b> x = 10 − y ⇒ 50 + 7y = 78 ⇒ y = 4, x = 6.</li>
+            <li><b>Kết luận:</b> thử lại 30 000 + 48 000 = 78 000 đồng. An mua 6 cây bút và 4 quyển vở.</li>
+          </ol>
+        </details>
+      </article>
+      <article class="card reveal">
+        <p class="ex-tag"><span class="pill pill-green">KHTN 8</span> Vật lý · áp suất</p>
+        <h3>Đứng trên sàn nhà</h3>
+        <p>Một bạn học sinh nặng 45 kg đứng trên sàn, tổng diện tích hai bàn chân tiếp xúc với sàn là 0,03 m². Tính áp suất bạn đó tác dụng lên sàn.</p>
+        <details><summary>Xem lời giải từng bước</summary>
+          <ol>
+            <li><b>Tóm tắt:</b> m = 45 kg, S = 0,03 m². Tìm p.</li>
+            <li><b>Áp lực:</b> F = P = 10 · m = 10 · 45 = 450 N.</li>
+            <li><b>Áp suất:</b> p = F / S = 450 / 0,03 = 15 000 Pa.</li>
+            <li><b>Hiểu thêm:</b> đứng một chân thì S giảm một nửa, áp suất tăng gấp đôi. Vì vậy đứng trên nền bùn bằng một chân dễ lún hơn.</li>
+          </ol>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec pt-0">
+  <div class="wrap">
     <SectionHead tag="Hình thức học">Lớp nhóm nhỏ hay <span class="red">kèm 1-1 tận nhà?</span>
       <Fragment slot="sub">Cùng một phương pháp và lộ trình cá nhân hóa bằng AI, chỉ khác cách học. Chưa biết chọn gì, cô tư vấn sau buổi kiểm tra đầu vào.</Fragment>
     </SectionHead>
