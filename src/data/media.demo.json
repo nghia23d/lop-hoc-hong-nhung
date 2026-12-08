@@ -2,14 +2,14 @@
   "items": [
     {
       "cat": "co-giao",
-      "src": "/assets/co-nhung.webp",
+      "src": "/assets/co-nhung-buc.webp",
       "caption": "",
       "demo": true
     },
     {
       "cat": "co-giao",
       "src": "/assets/demo/co-va-lop.webp",
-      "caption": "Cô và các bạn trong giờ học",
+      "caption": "",
       "demo": true
     },
     {

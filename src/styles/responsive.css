@@ -91,3 +91,14 @@
 }
 @media (max-width:900px){ #scores{grid-template-columns:1fr 1fr} }
 @media (max-width:560px){ #scores{grid-template-columns:1fr} }
+@media (max-width:560px){ .seal{display:none} .teacher-card{padding:14px 14px 12px} }
+/* điện thoại: không ghim tiêu đề khi cuộn (tránh đè nội dung); bảng vàng 2 cột */
+@media (max-width:900px){ .faq-in .sec-head,.panel-meta{position:static} }
+@media (max-width:560px){
+  .sec-yellow::after{display:none}
+  .sec-yellow::before{top:18px;left:16px;width:90px}
+  #scores{grid-template-columns:1fr 1fr;gap:10px}
+  .score-card .meta{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px}
+  .score-card .pt{font-size:22px}
+  .score-card .meta small{font-size:12.5px}
+}
