@@ -1,6 +1,7 @@
 ---
 // Trang hướng dẫn quản trị. Nội dung được sửa qua Pages CMS (không cần server riêng).
 import Base from '../layouts/Base.astro';
+import { SITE } from '../config.mjs';
 ---
 <Base page="admin">
   <meta slot="head" name="robots" content="noindex, nofollow">
@@ -12,6 +13,13 @@ import Base from '../layouts/Base.astro';
       <div class="cta-row"><a class="btn btn-red btn-lg" href="https://app.pagescms.org" target="_blank" rel="noopener">Mở trang quản trị →</a></div>
     </div>
   </section>
+  <section class="sec pt-0" id="report" data-endpoint={SITE.sheetEndpoint}>
+    <div class="wrap">
+      <div class="sec-head"><p class="tag">Báo cáo</p><h2>Số liệu <span class="red">đăng ký & thi thử</span></h2>
+        <p class="sub">Lấy từ Google Sheet, chỉ có con số tổng hợp. Dữ liệu chi tiết (tên, SĐT) xem trực tiếp trong Sheet.</p></div>
+      <div id="rpBody"><p class="note">Đang tải báo cáo…</p></div>
+    </div>
+  </section>
   <section class="sec pt-0">
     <div class="wrap grid3">
       <article class="card"><h3>1. Đăng nhập</h3><p>Bấm “Mở trang quản trị”, đăng nhập bằng tài khoản GitHub có quyền với repo của web (lần đầu cần cài ứng dụng Pages CMS cho repo).</p></article>
@@ -19,4 +27,25 @@ import Base from '../layouts/Base.astro';
       <article class="card"><h3>3. Lưu</h3><p>Bấm nút Lưu (Save). Thay đổi được ghi lại và web tự cập nhật sau 1–2 phút.</p></article>
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      var box = document.getElementById('report'), out = document.getElementById('rpBody'), url = box.dataset.endpoint;
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      if (!url) { out.innerHTML = '<p class="note">Chưa kết nối Google Sheet nên chưa có báo cáo. Làm theo <b>integrations/google-sheets/HUONG-DAN.md</b> (khoảng 5 phút), dán link vào <b>sheetEndpoint</b> trong src/config.mjs, deploy lại là có số liệu.</p>'; return; }
+      var card = function (n, t) { return '<div class="rp-card"><b>' + n + '</b><span>' + t + '</span></div>'; };
+      var bars = function (title, obj) {
+        var ks = Object.keys(obj || {}), max = Math.max.apply(null, ks.map(function (k) { return obj[k]; }).concat(1));
+        if (!ks.length) return '';
+        return '<div class="rp-box"><h3>' + title + '</h3>' + ks.sort(function (a, b) { return obj[b] - obj[a]; }).map(function (k) {
+          return '<div class="rp-bar"><span>' + esc(k) + '</span><i style="--w:' + (obj[k] / max * 100) + '%"></i><b>' + obj[k] + '</b></div>'; }).join('') + '</div>';
+      };
+      fetch(url + (url.indexOf('?') > -1 ? '&' : '?') + 'report=1').then(function (r) { return r.json(); }).then(function (d) {
+        var tests = {}; (d.test.byTest || []).forEach(function (t) { tests[t.test + ' · TB ' + String(t.avg).replace('.', ',')] = t.n; });
+        out.innerHTML = '<div class="rp-cards">' + card(d.reg.total, 'lượt đăng ký') + card(d.reg.d7, 'đăng ký 7 ngày qua') + card(d.reg.d30, 'đăng ký 30 ngày qua') +
+          card(d.test.total, 'lượt thi thử') + card(d.test.d7, 'thi thử 7 ngày qua') + card(String(d.test.avg).replace('.', ','), 'điểm thi thử TB') + '</div>' +
+          '<div class="rp-grid">' + bars('Đăng ký theo lớp', d.reg.grade) + bars('Đăng ký theo môn', d.reg.subject) + bars('Hình thức học', d.reg.format) + bars('Đề thi thử (số lượt · điểm TB)', tests) + '</div>' +
+          '<p class="rp-upd">Cập nhật: ' + new Date(d.updated).toLocaleString('vi-VN') + '</p>';
+      }).catch(function () { out.innerHTML = '<p class="note">Không tải được báo cáo. Kiểm tra lại link Google Apps Script và quyền truy cập “Bất kỳ ai”.</p>'; });
+    })();
+  </script>
 </Base>

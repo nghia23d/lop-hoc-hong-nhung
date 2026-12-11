@@ -176,3 +176,17 @@ td b{display:block}
 .q-opts button.wrong{background:var(--red-50);border-color:var(--red);color:var(--red-d);animation:shake .4s}
 .q-opts button:disabled{cursor:default}
 .vf-sound{position:absolute;right:14px;bottom:14px;z-index:2;border:0;border-radius:999px;background:rgba(21,28,54,.85);color:#fff;font-weight:800;padding:10px 16px;min-height:44px;cursor:pointer}
+
+/* báo cáo trang quản trị */
+.rp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.rp-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh);display:grid;gap:2px}
+.rp-card b{font-size:34px;font-weight:900;color:var(--red);line-height:1.1}
+.rp-card span{font-size:14px;color:var(--ink2);font-weight:600}
+.rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.rp-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.rp-box h3{font-size:16px;margin-bottom:10px}
+.rp-bar{display:grid;grid-template-columns:minmax(90px,1.2fr) 2fr 36px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.rp-bar i{height:10px;border-radius:9px;background:#EEE6D8;position:relative;overflow:hidden}
+.rp-bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--blue);border-radius:9px}
+.rp-bar b{text-align:right}
+.rp-upd{margin-top:12px;font-size:13px;color:var(--ink2)}

@@ -19,6 +19,11 @@
 #menu a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:10px;color:var(--ink2);transition:color .2s,background .2s}
 #menu a:hover{color:var(--ink);background:rgba(21,28,54,.06)}
 #menu a[aria-current=page]{color:var(--red);background:var(--red-50)}
+#menu a.has-badge{position:relative}
+#menu a.btn-red{color:#fff;background:var(--red)} #menu a.btn-red:hover{background:var(--red-d)}
+.nav-badge{position:absolute;top:-14px;right:-14px;padding:2px 7px;border-radius:999px;background:#FEC329;color:#17203D;border:1.5px solid #17203D;font-size:10.5px;font-weight:800;line-height:1.3;letter-spacing:.02em;transform:rotate(6deg);box-shadow:0 2px 0 #17203D;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.nav-badge{animation:badge-bob 2.4s ease-in-out infinite}}
+@keyframes badge-bob{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-2px)}}
 .nav-cta{display:flex;align-items:center;gap:14px}
 .phone{display:flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;font-size:15px}
 .phone svg{width:17px;height:17px;color:var(--red)}

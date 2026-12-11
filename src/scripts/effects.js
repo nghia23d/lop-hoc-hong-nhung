@@ -1,17 +1,26 @@
 import { $ } from './dom.js';
 export function initEffects() {
-  /* video lớn: trình duyệt chỉ cho tự chạy khi tắt tiếng, nên có nút bật tiếng */
-  document.querySelectorAll('.vf-sound').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var v = b.parentElement.querySelector('video'); v.muted = !v.muted; if (!v.muted) v.play();
-      b.setAttribute('aria-pressed', !v.muted); b.textContent = v.muted ? '🔇 Bật tiếng' : '🔊 Tắt tiếng';
-    });
-  });
-  /* video tự chạy: chỉ phát khi đang thấy trên màn hình; tắt tự chạy nếu người dùng chọn giảm chuyển động */
+  /* video tự chạy: mặc định có tiếng. Trình duyệt chặn tiếng khi chưa tương tác thì phát không tiếng
+     và bật tiếng ở lần chạm/nhấn phím đầu tiên. Chỉ phát khi đang thấy; giảm chuyển động thì không tự chạy. */
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('video[autoplay]').forEach(function (v) {
+    var b = v.parentElement.querySelector('.vf-sound'), userOff = false;
+    var show = function () { if (b) { b.setAttribute('aria-pressed', !v.muted); b.textContent = v.muted ? '🔇 Bật tiếng' : '🔊 Tắt tiếng'; } };
+    if (b) b.addEventListener('click', function () { v.muted = !v.muted; userOff = v.muted; if (!v.muted) v.play().catch(function () {}); show(); });
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }, { threshold: .25 }).observe(v);
+    var unlock = function (e) {
+      if (b && b.contains(e.target)) return; // bấm thẳng nút tiếng thì để nút tự xử lý
+      ['pointerdown', 'keydown'].forEach(function (t) { removeEventListener(t, unlock, true); });
+      if (!userOff) { v.muted = false; show(); }
+    };
+    var start = function () {
+      v.muted = userOff;
+      v.play().then(show, function () {
+        v.muted = true; show(); v.play().catch(function () {});
+        ['pointerdown', 'keydown'].forEach(function (t) { addEventListener(t, unlock, true); });
+      });
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : v.pause(); }, { threshold: .25 }).observe(v);
   });
 
   /* mobile action bar: hide while the registration form is on screen */

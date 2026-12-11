@@ -1,6 +1,7 @@
 ---
-// Thi thử: chọn môn + lớp, làm 5 câu (câu hình học/hóa có mô hình 3D), nhận điểm, lời giải và ưu đãi.
+// Thi thử: chọn môn + lớp, bốc ngẫu nhiên 10 câu (câu hình học/hóa có mô hình 3D), gợi ý, điểm, lời giải từng bước, ưu đãi.
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { SITE } from '../config.mjs';
 import '../styles/thi-thu.css';
 ---
@@ -9,23 +10,35 @@ import '../styles/thi-thu.css';
     <div class="wrap">
       <p class="crumbs"><a href="/">Trang chủ</a> / Thi thử</p>
       <p class="tag">Kiểm tra năng lực miễn phí</p>
-      <h1>Thi thử 5 phút,<br><span class="red">biết ngay em đang ở đâu.</span></h1>
-      <p class="lead">Chọn môn và lớp, làm 5 câu ngắn. Có điểm, lời giải từng câu và ưu đãi khi đăng ký học với cô.</p>
+      <h1>Thi thử 10 phút,<br><span class="red">biết ngay em đang ở đâu.</span></h1>
+      <p class="lead">Chọn môn và lớp, làm 10 câu ngắn. Có gợi ý khi cần, điểm, lời giải từng bước và ưu đãi khi đăng ký học với cô.</p>
     </div>
   </section>
   <section class="sec pt-0">
-    <div class="wrap" id="thi-thu" data-offer={SITE.offer.text} data-code={SITE.offer.code}>
+    <div class="wrap" id="thi-thu" data-offer={SITE.offer.text} data-code={SITE.offer.code} data-endpoint={SITE.sheetEndpoint}>
       <div class="tt-pick" id="ttPick">
-        <div class="tt-row" role="group" aria-label="Chọn môn"><b>Môn</b>
-          <button type="button" data-subj="toan" aria-pressed="true">Toán</button>
-          <button type="button" data-subj="khtn" aria-pressed="false">KHTN / Lý · Hóa · Sinh</button>
+        <p class="tt-step"><span>1</span> Chọn môn</p>
+        <div class="tt-subjects" role="group" aria-label="Chọn môn">
+          <button type="button" class="tt-sub tt-math" data-subj="toan" aria-pressed="true">
+            <span class="ico"><Icon name="sigma" /></span><b>Toán</b><small>Đại số · Hình học · lớp 6–12</small>
+          </button>
+          <button type="button" class="tt-sub tt-sci" data-subj="khtn" aria-pressed="false">
+            <span class="ico"><Icon name="atom" /></span><b>Khoa học tự nhiên</b><small>KHTN 6–9 · Lý · Hóa · Sinh 10–12</small>
+          </button>
         </div>
-        <div class="tt-row" role="group" aria-label="Chọn lớp"><b>Lớp</b>
-          {[6, 7, 8, 9, 10, 11, 12].map((g) => <button type="button" data-grade={g} aria-pressed={g === 9 ? 'true' : 'false'}>Lớp {g}</button>)}
+        <p class="tt-step"><span>2</span> Chọn lớp</p>
+        <div class="tt-grades" role="group" aria-label="Chọn lớp">
+          {[6, 7, 8, 9, 10, 11, 12].map((g) => <button type="button" data-grade={g} aria-pressed={g === 9 ? 'true' : 'false'}><small>Lớp</small>{g}</button>)}
         </div>
-        <div><button class="btn btn-red btn-lg" type="button" id="ttStart">Bắt đầu làm bài →</button></div>
+        <p class="tt-step"><span>3</span> Tên em <em>(không bắt buộc)</em></p>
+        <input class="tt-name" id="ttName" type="text" maxlength="40" autocomplete="given-name" placeholder="VD: Minh Anh" aria-label="Tên em (không bắt buộc)">
+        <div class="tt-go">
+          <ul class="tt-facts"><li><Icon name="list-checks" size={18} /> 10 câu</li><li><Icon name="timer" size={18} /> khoảng 10 phút</li><li><Icon name="lightbulb" size={18} /> có gợi ý</li><li><Icon name="box" size={18} /> hình 3D</li></ul>
+          <button class="btn btn-red btn-lg" type="button" id="ttStart">Bắt đầu làm bài →</button>
+        </div>
       </div>
-      <div id="ttApp" aria-live="polite"></div>
+      <div id="ttApp"></div>
+      <p class="sr-only" id="ttSay" aria-live="polite"></p>
     </div>
   </section>
   <script>import '../scripts/thi-thu.js';</script>

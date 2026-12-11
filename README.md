@@ -66,6 +66,7 @@ npm run preview    # xem thử bản build
 | Bộ đề Thi thử (Toán, KHTN lớp 6–12; gợi ý, lời giải từng bước, mô hình 3D) | `src/data/thi-thu.js`; ưu đãi sau khi thi: `offer` trong `src/config.mjs` |
 | Viết bài Cẩm nang | Trang quản trị, hoặc thêm file `.md` vào `src/content/blog/` |
 | Thêm trang mới | Tạo `src/pages/ten-trang.astro`, thêm vào `NAV` trong `src/config.mjs` |
+| Nhãn nổi bật trên menu (vd “Miễn phí” ở Thi thử) | Trường `badge` của mục đó trong `NAV`, xóa đi để tắt |
 
 Nhóm ảnh/video/điểm thi/cảm nhận nào chưa có dữ liệu thật sẽ hiện **nội dung mẫu có nhãn “Mẫu minh họa”**; thêm dữ liệu thật vào nhóm nào thì mẫu của nhóm đó tự biến mất. Ảnh có thể là file tải lên, link Google Drive (dạng `drive:ID`, file phải bật “Bất kỳ ai có đường liên kết”) hoặc link YouTube.
 

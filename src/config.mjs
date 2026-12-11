@@ -30,7 +30,7 @@ export const NAV = [
   { id: 'home', href: '/', label: 'Trang chủ' },
   { id: 'gioi-thieu', href: '/gioi-thieu/', label: 'Về cô Nhung' },
   { id: 'khoa-hoc', href: '/khoa-hoc/', label: 'Khóa học' },
-  { id: 'thi-thu', href: '/thi-thu/', label: 'Thi thử' },
+  { id: 'thi-thu', href: '/thi-thu/', label: 'Thi thử', badge: 'Miễn phí' }, // badge: nhãn nổi bật, bỏ trống để tắt
   { id: 'goc-hoc-tap', href: '/goc-hoc-tap/', label: 'Góc học tập' },
   { id: 'lien-he', href: '/lien-he/', label: 'Liên hệ' },
 ];
