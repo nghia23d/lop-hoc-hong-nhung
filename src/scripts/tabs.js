@@ -6,11 +6,14 @@ export function initTabs() {
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         btns.forEach(function (x) { var on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+        if (box.hasAttribute('data-hash')) history.replaceState(null, '', '#' + b.getAttribute('aria-controls'));
       });
       b.addEventListener('keydown', function (e) {
         var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
         var n = btns[(btns.indexOf(b) + d + btns.length) % btns.length]; n.click(); n.focus();
       });
     });
+    var h = location.hash.slice(1), hit = h && btns.filter(function (x) { return x.getAttribute('aria-controls') === h; })[0];
+    if (hit) hit.click();
   });
 }

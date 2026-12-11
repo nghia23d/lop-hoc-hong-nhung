@@ -63,6 +63,7 @@ npm run preview    # xem thử bản build
 | Lịch khai giảng (trang Khóa học) | Trang quản trị, hoặc `src/data/schedule.json` |
 | Nội dung mẫu khi chưa có ảnh thật | `src/data/media.demo.json` (tắt bằng `showDemo: false` trong `media.json`) |
 | Ảnh, video, điểm thi, cảm nhận | Trang quản trị, hoặc `src/data/media.json` |
+| Bộ đề Thi thử (Toán, KHTN lớp 6–12; gợi ý, lời giải từng bước, mô hình 3D) | `src/data/thi-thu.js`; ưu đãi sau khi thi: `offer` trong `src/config.mjs` |
 | Viết bài Cẩm nang | Trang quản trị, hoặc thêm file `.md` vào `src/content/blog/` |
 | Thêm trang mới | Tạo `src/pages/ten-trang.astro`, thêm vào `NAV` trong `src/config.mjs` |
 

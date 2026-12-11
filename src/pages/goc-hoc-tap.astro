@@ -1,0 +1,80 @@
+---
+// Góc học tập: gộp Cẩm nang, Thành tích, Thư viện thành 3 tab. Mở thẳng tab bằng #cam-nang | #thanh-tich | #thu-vien
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date - a.data.date);
+const upcoming = []; // VD: { subject: 'Toán', color: 'green', big: '?', title: 'Bài sắp viết' }
+---
+<Base page="goc-hoc-tap">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Trang chủ</a> / Góc học tập</p>
+    <p class="tag">Góc học tập</p>
+    <h1>Mẹo học, kết quả<br><span class="red">và một góc lớp cô.</span></h1>
+    <p class="lead">Bài viết kinh nghiệm học Toán, KHTN, bảng vàng của học sinh và hình ảnh, video trên lớp, gom về một chỗ.</p>
+  </div>
+</section>
+<div class="wrap" data-tabs data-hash>
+  <div class="seg" role="tablist" aria-label="Chọn mục">
+    <button role="tab" id="tab-cam-nang" aria-controls="cam-nang" aria-selected="true">Cẩm nang</button>
+    <button role="tab" id="tab-thanh-tich" aria-controls="thanh-tich" aria-selected="false" tabindex="-1">Thành tích</button>
+    <button role="tab" id="tab-thu-vien" aria-controls="thu-vien" aria-selected="false" tabindex="-1">Thư viện</button>
+  </div>
+  <div role="tabpanel" id="cam-nang" aria-labelledby="tab-cam-nang">
+<section class="sec pt-0">
+    <div class="wrap posts">
+      {posts.map((p) => (
+        <a class="post-card reveal" href={`/cam-nang/${p.id}/`}>
+          {p.data.image
+            ? <img class="post-cover" src={p.data.image} alt="" loading="lazy" decoding="async">
+            : <span class={`post-cover cv-${p.data.cover.color}`} aria-hidden="true"><b>{p.data.cover.big}</b><i>{p.data.cover.text}</i></span>}
+          <span class="post-meta"><span class="pill pill-blue">{p.data.subject}</span> · {p.data.readTime}</span>
+          <h2>{p.data.title}</h2>
+          <p>{p.data.description}</p>
+        </a>
+      ))}
+      {upcoming.map((u) => (
+        <div class="post-card soon">
+          <span class={`post-cover cv-${u.color}`} aria-hidden="true"><b>{u.big}</b><i>Sắp ra mắt</i></span>
+          <span class="post-meta"><span class="pill pill-green">{u.subject}</span></span>
+          <h2>{u.title}</h2>
+          <p>Bài viết đang được cô chuẩn bị.</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  </div>
+  <div role="tabpanel" id="thanh-tich" aria-labelledby="tab-thanh-tich" hidden>
+<section class="sec pt-0">
+  <div class="wrap">
+    <p class="note reveal" data-empty-note>Các thẻ có nhãn “Mẫu minh họa” cho thấy cách kết quả sẽ hiển thị. Cô chỉ đăng kết quả thật khi học sinh và ba mẹ đồng ý, nên phần này sẽ đầy dần theo từng khóa.</p>
+    <div class="sec-head reveal mt-l"><p class="tag">Điểm thi</p><h2>Bảng vàng <span class="red">học sinh</span></h2></div>
+    <div class="gallery" id="scores" data-slots="6"></div>
+  </div>
+</section>
+<section class="sec pt-0">
+  <div class="wrap">
+    <SectionHead tag="Cảm nhận">Ba mẹ và học sinh <span class="red">nói gì?</span>
+    </SectionHead>
+    <div class="grid3" id="reviews"></div>
+  </div>
+</section>
+  </div>
+  <div role="tabpanel" id="thu-vien" aria-labelledby="tab-thu-vien" hidden>
+<section class="sec pt-0">
+  <div class="wrap">
+    <div class="tabs reveal" role="group" aria-label="Lọc theo nhóm">
+      <button type="button" data-cat="all" aria-pressed="true">Tất cả</button>
+      <button type="button" data-cat="co-giao" aria-pressed="false">Cô giáo</button>
+      <button type="button" data-cat="lop-hoc" aria-pressed="false">Lớp học</button>
+      <button type="button" data-cat="diem-thi" aria-pressed="false">Điểm thi</button>
+      <button type="button" data-cat="video" aria-pressed="false">Video</button>
+    </div>
+    <div class="gallery" id="gallery" aria-live="polite"></div>
+  </div>
+</section>
+  </div>
+</div>
+</Base>

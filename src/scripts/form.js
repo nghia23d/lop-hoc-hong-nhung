@@ -15,6 +15,8 @@ $$('[data-subject]').forEach(function (a) {
   /* registration form → prefilled Zalo / SMS message (no backend) */
   var form = $('#form');
   if (form) {
+    var qs = new URLSearchParams(location.search); // đến từ trang thi thử: điền sẵn kết quả + mã ưu đãi
+    if (qs.get('thi') && form.note) form.note.value = 'Em vừa thi thử ' + qs.get('thi') + ': ' + qs.get('diem') + '/10. Em muốn nhận ưu đãi ' + SITE.offer.code + '.';
     var err = $('#formErr'), okMsg = $('#formOk');
     form.addEventListener('submit', function (e) {
       e.preventDefault();

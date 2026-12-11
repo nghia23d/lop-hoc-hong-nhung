@@ -18,6 +18,8 @@ export const SITE = {
   fanpageUrl: '', // dán link fanpage Facebook vào đây
   mapEmbed: 'https://maps.google.com/maps?q=71%20Tr%C6%B0%C6%A1ng%20Qu%E1%BB%91c%20Dung%2C%20Ph%C3%BA%20Nhu%E1%BA%ADn%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh&z=16&output=embed',
   mapLink: 'https://maps.google.com/?q=71+Tr%C6%B0%C6%A1ng+Qu%E1%BB%91c+Dung,+Ph%C3%BA+Nhu%E1%BA%ADn,+H%E1%BB%93+Ch%C3%AD+Minh',
+  // Ưu đãi hiện sau khi thi thử (trang /thi-thu/). Cô xác nhận nội dung trước khi chạy thật.
+  offer: { text: 'Giảm 10% học phí tháng đầu khi đăng ký trong 7 ngày sau khi thi thử', code: 'THITHU10' },
   // Link Google Apps Script nhận đăng ký (xem integrations/google-sheets/HUONG-DAN.md).
   // Để trống: form sẽ soạn sẵn tin nhắn và mở Zalo.
   sheetEndpoint: '',
@@ -28,8 +30,7 @@ export const NAV = [
   { id: 'home', href: '/', label: 'Trang chủ' },
   { id: 'gioi-thieu', href: '/gioi-thieu/', label: 'Về cô Nhung' },
   { id: 'khoa-hoc', href: '/khoa-hoc/', label: 'Khóa học' },
-  { id: 'thanh-tich', href: '/thanh-tich/', label: 'Thành tích' },
-  { id: 'thu-vien', href: '/thu-vien/', label: 'Thư viện' },
-  { id: 'cam-nang', href: '/cam-nang/', label: 'Cẩm nang' },
+  { id: 'thi-thu', href: '/thi-thu/', label: 'Thi thử' },
+  { id: 'goc-hoc-tap', href: '/goc-hoc-tap/', label: 'Góc học tập' },
   { id: 'lien-he', href: '/lien-he/', label: 'Liên hệ' },
 ];

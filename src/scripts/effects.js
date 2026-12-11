@@ -1,5 +1,12 @@
 import { $ } from './dom.js';
 export function initEffects() {
+  /* video lớn: trình duyệt chỉ cho tự chạy khi tắt tiếng, nên có nút bật tiếng */
+  document.querySelectorAll('.vf-sound').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.parentElement.querySelector('video'); v.muted = !v.muted; if (!v.muted) v.play();
+      b.setAttribute('aria-pressed', !v.muted); b.textContent = v.muted ? '🔇 Bật tiếng' : '🔊 Tắt tiếng';
+    });
+  });
   /* video tự chạy: chỉ phát khi đang thấy trên màn hình; tắt tự chạy nếu người dùng chọn giảm chuyển động */
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('video[autoplay]').forEach(function (v) {

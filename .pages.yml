@@ -127,22 +127,15 @@ content:
               - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
               - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
               - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
-          - name: thanh-tich
-            label: Thành tích
+          - name: goc-hoc-tap
+            label: Góc học tập
             type: object
             fields:
               - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
               - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
               - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
-          - name: thu-vien
-            label: Thư viện
-            type: object
-            fields:
-              - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }
-              - { name: description, label: Mô tả (khoảng 150 ký tự), type: text, required: true }
-              - { name: image, label: Ảnh chia sẻ riêng (tùy chọn), type: image }
-          - name: cam-nang
-            label: Cẩm nang
+          - name: thi-thu
+            label: Thi thử
             type: object
             fields:
               - { name: title, label: Tiêu đề (dưới 60 ký tự), type: string, required: true }

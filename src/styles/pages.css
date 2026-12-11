@@ -165,3 +165,14 @@ td b{display:block}
 /* ảnh minh họa: hiện trọn, không cắt; nền vàng poster lấp khoảng trống */
 .frame.is-demo{background:#FEC329}
 .frame.is-demo img{object-fit:contain}
+
+/* nút đáp án + thanh tiến độ: dùng chung cho Đố vui (trang chủ) và Thi thử */
+.q-bar{height:8px;border-radius:9px;background:#F1ECE2;margin:12px 0 18px;overflow:hidden}
+.q-bar i{display:block;height:100%;width:25%;background:var(--red);border-radius:9px;transition:width .5s var(--ease)}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-opts button{text-align:left;background:#FBF7EF;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.q-opts button:hover:not(:disabled){border-color:var(--ink);transform:translateY(-2px)}
+.q-opts button.right{background:var(--green-50);border-color:var(--green);color:#0E5C3A}
+.q-opts button.wrong{background:var(--red-50);border-color:var(--red);color:var(--red-d);animation:shake .4s}
+.q-opts button:disabled{cursor:default}
+.vf-sound{position:absolute;right:14px;bottom:14px;z-index:2;border:0;border-radius:999px;background:rgba(21,28,54,.85);color:#fff;font-weight:800;padding:10px 16px;min-height:44px;cursor:pointer}

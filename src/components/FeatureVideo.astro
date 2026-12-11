@@ -18,5 +18,6 @@ const { label = 'Video giới thiệu lớp cô Hồng Nhung' } = Astro.props;
       ? <iframe src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&controls=0&rel=0&playsinline=1`} title={label} allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>
       : <video src={v.src} poster={v.poster} autoplay muted loop playsinline preload="metadata" aria-label={label}></video>}
     {!real && <span class="demo-badge">Video mẫu</span>}
+    {!yt && <button class="vf-sound" type="button" aria-pressed="false">🔇 Bật tiếng</button>}
   </div>
 )}
