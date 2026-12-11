@@ -5,7 +5,7 @@ export function initEffects() {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('video[autoplay]').forEach(function (v) {
     var b = v.parentElement.querySelector('.vf-sound'), userOff = false;
-    var show = function () { if (b) { b.setAttribute('aria-pressed', !v.muted); b.textContent = v.muted ? '🔇 Bật tiếng' : '🔊 Tắt tiếng'; } };
+    var show = function () { if (b) { b.setAttribute('aria-pressed', !v.muted); b.setAttribute('aria-label', v.muted ? 'Bật tiếng' : 'Tắt tiếng'); } };
     if (b) b.addEventListener('click', function () { v.muted = !v.muted; userOff = v.muted; if (!v.muted) v.play().catch(function () {}); show(); });
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
     var unlock = function (e) {

@@ -32,8 +32,9 @@
   .chat{transform:none}
   .cta-band::after{font-size:200px}
   .sec-head[data-num]::before{display:none}
-  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:rgba(21,28,54,.94);backdrop-filter:blur(10px);padding:8px;border-radius:18px;box-shadow:0 16px 40px -10px rgba(0,0,0,.5)}
-  .mbar a{display:grid;place-items:center;min-height:46px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;background:rgba(255,255,255,.1)}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;position:fixed;left:12px;right:12px;bottom:10px;z-index:60;background:rgba(21,28,54,.94);backdrop-filter:blur(10px);padding:5px;border-radius:16px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.1)}
+  .mbar a svg{width:16px;height:16px;margin:0}
   .mbar a.go{background:var(--red)}
   .mbar{bottom:calc(10px + env(safe-area-inset-bottom));transition:transform .35s var(--ease),opacity .35s}
   .form-in-view .mbar{transform:translateY(140%);opacity:0;pointer-events:none}
@@ -54,7 +55,7 @@
   .m{padding-left:76px}
   .posts{grid-template-columns:1fr}
   .bars div{grid-template-columns:1fr 70px 38px}
-  .topbar{font-size:13px;flex-wrap:nowrap;gap:8px;padding:8px 12px}
+  .topbar{font-size:12px;flex-wrap:nowrap;gap:6px;padding:0 12px;position:relative}
   .topbar .long{display:none}
   .topbar a{padding:4px 0}
   .hero-copy{display:contents}
@@ -89,7 +90,9 @@
 }
 @media (max-width:560px){
   .chip-seats{justify-content:center}
-  .foot-links a,.contact a,.fmt-link,.crumbs a,.topbar a{display:inline-flex;align-items:center;min-height:44px}
+  .foot-links a,.contact a,.fmt-link,.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .topbar a{display:inline-flex;align-items:center;min-height:34px}
+  .topbar a::after{content:"";position:absolute;inset:0}
   .foot-links{gap:0 18px}
 }
 @media (max-width:900px){ #scores{grid-template-columns:1fr 1fr} }
