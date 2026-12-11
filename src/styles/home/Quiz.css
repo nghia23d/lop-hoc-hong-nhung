@@ -16,7 +16,7 @@
 .q-done .score{font-size:64px;font-weight:900;color:var(--red);line-height:1}
 .q-done p{color:var(--ink2);margin:8px 0 16px}
 .q-grades{display:flex;gap:6px;background:#F6F0E4;padding:5px;border-radius:999px;margin-bottom:18px}
-.q-grades button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 6px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink2);transition:background .2s,color .2s}
+.q-grades button{flex:1;min-height:44px;border:0;background:transparent;border-radius:999px;padding:9px 6px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink2);transition:background .2s,color .2s}
 .q-grades button[aria-pressed=true]{background:var(--ink);color:#fff}
 .q-grades button:hover:not([aria-pressed=true]){color:var(--ink);background:#fff}
 .q-again{display:flex;gap:8px;justify-content:center;margin-top:12px}
