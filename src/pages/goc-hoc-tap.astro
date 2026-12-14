@@ -5,6 +5,9 @@ import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date - a.data.date);
+// Chủ đề để lọc bài (thứ tự hiển thị); bài có chủ đề khác vẫn hiện ở "Tất cả"
+const CATS = ['Toán', 'KHTN', 'Thi vào 10', 'THPT', 'Ba mẹ hỏi'].filter((c) => posts.some((p) => p.data.subject === c));
+const catCss = CATS.map((c, i) => `#cam-nang:has(#cat${i + 1}:checked) .post-card:not([data-cat="${i + 1}"]){display:none}`).join('');
 const upcoming = []; // VD: { subject: 'Toán', color: 'green', big: '?', title: 'Bài sắp viết' }
 ---
 <Base page="goc-hoc-tap">
@@ -24,9 +27,16 @@ const upcoming = []; // VD: { subject: 'Toán', color: 'green', big: '?', title:
   </div>
   <div role="tabpanel" id="cam-nang" aria-labelledby="tab-cam-nang">
 <section class="sec pt-0">
+    <div class="wrap">
+      <div class="pills post-filter" role="radiogroup" aria-label="Lọc bài viết theo chủ đề">
+        <label><input type="radio" name="cat" id="cat0" checked><span>Tất cả</span></label>
+        {CATS.map((c, i) => <label><input type="radio" name="cat" id={`cat${i + 1}`}><span>{c}</span></label>)}
+      </div>
+      <style set:html={catCss}></style>
+    </div>
     <div class="wrap posts">
       {posts.map((p) => (
-        <a class="post-card reveal" href={`/cam-nang/${p.id}/`}>
+        <a class="post-card reveal" data-cat={CATS.indexOf(p.data.subject) + 1} href={`/cam-nang/${p.id}/`}>
           {p.data.image
             ? <img class="post-cover" src={p.data.image} alt="" width="1200" height="630" loading="lazy" decoding="async">
             : <span class={`post-cover cv-${p.data.cover.color}`} aria-hidden="true"><b>{p.data.cover.big}</b><i>{p.data.cover.text}</i></span>}
