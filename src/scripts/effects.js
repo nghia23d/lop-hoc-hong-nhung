@@ -26,6 +26,9 @@ export function initEffects() {
   /* mobile action bar: hide while the registration form is on screen */
   var reg = $('#dang-ky');
   if (reg && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { document.body.classList.toggle('form-in-view', es[0].isIntersecting); }).observe(reg);
+  /* ...and only show it once the footer comes into view */
+  var foot = $('.foot');
+  if (foot && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { document.body.classList.toggle('at-end', es[0].isIntersecting); }).observe(foot);
 
   /* hero card: gentle 3D tilt following the pointer (mouse only, respects reduced motion) */
   var hv = $('.hero-visual');

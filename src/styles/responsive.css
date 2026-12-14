@@ -37,7 +37,8 @@
   .mbar a svg{width:16px;height:16px;margin:0}
   .mbar a.go{background:var(--red)}
   .mbar{bottom:calc(10px + env(safe-area-inset-bottom));transition:transform .35s var(--ease),opacity .35s}
-  .form-in-view .mbar{transform:translateY(140%);opacity:0;pointer-events:none}
+  body:not(.at-end) .mbar,.form-in-view .mbar{transform:translateY(140%);opacity:0;pointer-events:none;visibility:hidden}
+  .mbar{transition:transform .35s var(--ease),opacity .35s,visibility .35s}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 @media (max-width:560px){

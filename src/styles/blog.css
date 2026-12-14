@@ -1,7 +1,7 @@
 /* Cẩm nang: danh sách bài và trang bài viết */
 /* blog */
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.post-card{display:grid;gap:10px;align-content:start;background:#fff;border-radius:24px;padding:14px 14px 22px;box-shadow:var(--sh);border:1px solid var(--line);text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s}
+.post-card{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:10px;align-content:start;background:#fff;border-radius:24px;padding:14px 14px 22px;box-shadow:var(--sh);border:1px solid var(--line);text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s}
 a.post-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
 .post-card h2{font-size:21px;letter-spacing:-.02em;padding:0 6px}
 .post-card p,.post-meta{color:var(--ink2);font-size:15px;padding:0 6px}
@@ -22,7 +22,7 @@ a.post-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
 .tip{background:var(--ink);color:#fff;border-radius:20px;padding:22px 24px;margin:32px 0}
 .tip b{color:var(--yellow);font-size:18px}
 .tip p{color:#D6DAEC!important;margin:6px 0 0!important}
-img.post-cover{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+img.post-cover{width:100%;min-width:0;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
 .art-cover{width:100%;border-radius:22px;margin-top:22px;aspect-ratio:1200/630;object-fit:cover}
 /* lọc bài theo chủ đề: radio + :has(), không cần JS */
 .post-filter{flex-wrap:wrap;gap:8px;margin-bottom:26px}
