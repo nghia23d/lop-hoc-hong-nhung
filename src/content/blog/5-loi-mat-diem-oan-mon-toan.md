@@ -8,7 +8,7 @@ image: /assets/blog/5-loi-mat-diem-oan-mon-toan.jpg
 cover: { big: "5", text: "lỗi mất điểm oan", color: red }
 ---
 
-Rất nhiều em biết cách làm nhưng điểm vẫn thấp hơn mong đợi. Phần lớn số điểm bị mất không nằm ở câu khó, mà ở những lỗi nhỏ lặp đi lặp lại. Dưới đây là 5 lỗi cô gặp nhiều nhất sau 8 năm đứng lớp.
+Rất nhiều em biết cách làm nhưng điểm vẫn thấp hơn mong đợi. Phần lớn số điểm bị mất không nằm ở câu khó, mà ở những lỗi nhỏ lặp đi lặp lại. Dưới đây là 5 lỗi cô gặp nhiều nhất trong những năm đứng lớp.
 
 ## 1. Đọc đề vội, bỏ sót điều kiện
 

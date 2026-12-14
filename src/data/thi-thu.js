@@ -129,8 +129,8 @@ export const TESTS = {
           "10"
         ],
         "a": 2,
-        "e": "Bội của 4: 4, 8, 12... Bội của 6: 6, 12... Số chung nhỏ nhất là 12.",
-        "h": "Liệt kê vài bội đầu tiên của mỗi số và tìm số chung nhỏ nhất.",
+        "e": "Bội khác 0 của 4: 4, 8, 12... Bội khác 0 của 6: 6, 12... Bội chung nhỏ nhất khác 0 là 12.",
+        "h": "Liệt kê vài bội khác 0 đầu tiên của mỗi số và tìm số chung nhỏ nhất.",
         "s": [
           "Bội của 4: 4, 8, 12, 16.",
           "Bội của 6: 6, 12, 18.",
@@ -187,7 +187,7 @@ export const TESTS = {
         ]
       },
       {
-        "q": "Hình nào có bốn cạnh bằng nhau và bốn góc vuông?",
+        "q": "Tứ giác có bốn cạnh bằng nhau và bốn góc vuông gọi là hình gì?",
         "o": [
           "Hình chữ nhật",
           "Hình thoi",
@@ -195,8 +195,8 @@ export const TESTS = {
           "Hình bình hành"
         ],
         "a": 2,
-        "e": "Chỉ hình vuông vừa có 4 cạnh bằng nhau vừa có 4 góc vuông.",
-        "h": "Hình chữ nhật chỉ có góc vuông, hình thoi chỉ có cạnh bằng nhau. Hình nào có cả hai?",
+        "e": "Tứ giác vừa có 4 cạnh bằng nhau vừa có 4 góc vuông là hình vuông.",
+        "h": "Hình chữ nhật chỉ cần 4 góc vuông, hình thoi chỉ cần 4 cạnh bằng nhau. Hình nào có cả hai?",
         "s": [
           "Cần cả hai điều kiện: 4 cạnh bằng nhau và 4 góc vuông.",
           "Hình chữ nhật và hình thoi mỗi hình chỉ thỏa một điều kiện.",
@@ -348,7 +348,7 @@ export const TESTS = {
         ]
       },
       {
-        "q": "Hình hộp chữ nhật có ba kích thước 5 cm, 3 cm, 2 cm. Diện tích xung quanh là",
+        "q": "Hình hộp chữ nhật có đáy 5 cm × 3 cm, chiều cao 2 cm. Diện tích xung quanh là",
         "o": [
           "30 cm²",
           "32 cm²",
@@ -3065,7 +3065,7 @@ export const TESTS = {
         "viz": "co2",
         "h": "Viết công thức cấu tạo của CO₂.",
         "s": [
-          "C có 4 electron hóa trị, O có 2.",
+          "C có 4 electron hóa trị, mỗi O có 6 và cần thêm 2 để đủ 8.",
           "Mỗi O liên kết đôi với C.",
           "Vậy 2 cặp electron chung."
         ]

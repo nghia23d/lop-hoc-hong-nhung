@@ -1,5 +1,6 @@
 import { TESTS } from '../data/thi-thu.js';
 import { viz3d } from './viz-html.js';
+const SMOOTH = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; // tôn trọng giảm chuyển động
 
 const N = 10; // số câu mỗi lượt, bốc ngẫu nhiên từ kho của đề
 const root = document.getElementById('thi-thu');
@@ -69,7 +70,7 @@ if (root) {
     app.querySelector('#ttAgain').addEventListener('click', () => { app.innerHTML = ''; $('#ttPick').hidden = false; $('#ttStart').focus(); });
     say(`Hoàn thành. Em được ${score} trên 10 điểm.`);
     const h2 = app.querySelector('.tt-sum h2'); h2.setAttribute('tabindex', '-1'); h2.focus({ preventScroll: true });
-    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    root.scrollIntoView({ behavior: SMOOTH, block: 'start' });
   };
 
   $('#ttStart').addEventListener('click', () => {
@@ -77,7 +78,7 @@ if (root) {
     who = $('#ttName').value.trim();
     Q = shuffle(T.questions).slice(0, N); i = 0; picks = []; t0 = Date.now();
     clearInterval(timer); timer = setInterval(() => { const c = document.getElementById('ttClock'); if (c) c.textContent = mmss(elapsed()); }, 1000);
-    $('#ttPick').hidden = true; document.body.classList.add('in-test'); show(); root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#ttPick').hidden = true; document.body.classList.add('in-test'); show(); root.scrollIntoView({ behavior: SMOOTH, block: 'start' });
   });
   app.addEventListener('click', (e) => {
     const h = e.target.closest('.tt-hint-btn');

@@ -108,3 +108,5 @@
   .score-card .pt{font-size:22px}
   .score-card .meta small{font-size:12.5px}
 }
+/* vùng chạm ≥44px cho nút mở lời giải trên mobile */
+@media (max-width:640px){.ex summary,.tt-review summary{display:flex;align-items:center;min-height:44px}}

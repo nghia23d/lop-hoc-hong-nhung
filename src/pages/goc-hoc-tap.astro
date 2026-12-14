@@ -28,7 +28,7 @@ const upcoming = []; // VD: { subject: 'Toán', color: 'green', big: '?', title:
       {posts.map((p) => (
         <a class="post-card reveal" href={`/cam-nang/${p.id}/`}>
           {p.data.image
-            ? <img class="post-cover" src={p.data.image} alt="" loading="lazy" decoding="async">
+            ? <img class="post-cover" src={p.data.image} alt="" width="1200" height="630" loading="lazy" decoding="async">
             : <span class={`post-cover cv-${p.data.cover.color}`} aria-hidden="true"><b>{p.data.cover.big}</b><i>{p.data.cover.text}</i></span>}
           <span class="post-meta"><span class="pill pill-blue">{p.data.subject}</span> · {p.data.readTime}</span>
           <h2>{p.data.title}</h2>

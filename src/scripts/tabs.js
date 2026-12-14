@@ -13,7 +13,8 @@ export function initTabs() {
         var n = btns[(btns.indexOf(b) + d + btns.length) % btns.length]; n.click(); n.focus();
       });
     });
-    var h = location.hash.slice(1), hit = h && btns.filter(function (x) { return x.getAttribute('aria-controls') === h; })[0];
-    if (hit) hit.click();
+    // mở đúng tab theo #hash, cả khi bấm link #hash lúc đang ở trang
+    var sync = function () { var h = location.hash.slice(1), hit = h && btns.filter(function (x) { return x.getAttribute('aria-controls') === h; })[0]; if (hit && hit.getAttribute('aria-selected') !== 'true') hit.click(); };
+    sync(); addEventListener('hashchange', sync);
   });
 }

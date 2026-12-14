@@ -9,7 +9,7 @@ export function initForm() {
     a.addEventListener('click', function () { var r = $('input[name=format][value="' + a.dataset.format + '"]'); if (r) r.checked = true; });
   });
 $$('[data-subject]').forEach(function (a) {
-    a.addEventListener('click', function () { var r = $('input[name=subject][value="' + a.dataset.subject + '"]'); if (r) r.checked = true; });
+    a.addEventListener('click', function () { var r = $('input[name=subject][value^="' + a.dataset.subject + '"]'); if (r) r.checked = true; });
   });
 
   /* registration form → prefilled Zalo / SMS message (no backend) */

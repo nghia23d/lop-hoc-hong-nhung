@@ -1,4 +1,5 @@
 ---
+import { SITE } from '../config.mjs';
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import FeatureVideo from '../components/FeatureVideo.astro';
@@ -10,7 +11,7 @@ import SectionHead from '../components/SectionHead.astro';
     <p class="crumbs"><a href="/">Trang chủ</a> / Về cô Nhung</p>
     <p class="tag">Về cô Hồng Nhung</p>
     <h1>Cô kèm từng em<br><span class="red">học lại từ gốc.</span></h1>
-    <p class="lead">Cô Nhung có 8 năm kinh nghiệm dạy Toán và Khoa học tự nhiên, đến giờ vẫn trực tiếp đứng lớp mọi buổi. Lớp nhỏ, nên cô nhớ tên, nhớ điểm mạnh và nhớ cả lỗi sai quen thuộc của từng em.</p>
+    <p class="lead">Cô Nhung có {SITE.years} năm kinh nghiệm dạy Toán và Khoa học tự nhiên, đến giờ vẫn trực tiếp đứng lớp mọi buổi. Lớp nhỏ, nên cô nhớ tên, nhớ điểm mạnh và nhớ cả lỗi sai quen thuộc của từng em.</p>
   </div>
 </section>
 <section class="sec pt-m">
@@ -19,7 +20,7 @@ import SectionHead from '../components/SectionHead.astro';
     <div class="prose reveal">
       <p class="tag">Câu chuyện lớp học</p>
       <h2 class="mb-m">Vì sao cô chỉ nhận <span class="red nowrap">10 em</span> một lớp?</h2>
-      <p>Suốt 8 năm đứng lớp, cô đã gặp rất nhiều em ngồi cuối lớp gật gù “dạ hiểu”, nhưng về nhà mở vở ra lại không biết bắt đầu từ đâu. Các em không lười, chỉ là <strong>chưa ai kịp nhìn thấy chỗ các em đang kẹt</strong>.</p>
+      <p>Suốt {SITE.years} năm đứng lớp, cô đã gặp rất nhiều em ngồi cuối lớp gật gù “dạ hiểu”, nhưng về nhà mở vở ra lại không biết bắt đầu từ đâu. Các em không lười, chỉ là <strong>chưa ai kịp nhìn thấy chỗ các em đang kẹt</strong>.</p>
       <p>Vì vậy lớp của cô luôn nhỏ. Tối đa 10 em, để buổi nào cô cũng xem được vở từng em, hỏi được từng em và giảng lại theo cách khác khi em chưa hiểu.</p>
       <p class="quote">“Em nào cũng có lúc kẹt. Việc của cô là tìm ra em kẹt ở đâu, rồi giảng lại bằng cách khác.”</p>
       <p>Ngoài giờ học, cô vẫn trả lời câu hỏi qua Zalo và gửi ba mẹ báo cáo tiến độ, để việc học của con không bị đứt quãng giữa các buổi.</p>

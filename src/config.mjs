@@ -7,6 +7,7 @@ export const SITE = {
   teacher: 'Lê Hồng Nhung',
   // Giao diện: 'xanh' (học thuật xanh) | 'co-dien' (cổ điển, chữ có chân) | 'vui' (phong cách poster)
   theme: 'vui',
+  term: 'Học kỳ 2', termFull: 'Học kỳ 2 · Khóa 2027', // đợt khai giảng đang nhận: đổi ở đây, thanh trên cùng, form và trang Khóa học tự cập nhật
   years: 8, // số năm kinh nghiệm giảng dạy của cô Nhung
   expert: 'Lê Trọng Nghĩa',
   expertYears: 10, // số năm kinh nghiệm AI của chuyên gia công nghệ
