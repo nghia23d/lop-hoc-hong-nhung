@@ -5,7 +5,7 @@ import DEMO from '../data/media.demo.json';
 // Đường dẫn bắt đầu bằng / được gắn thêm base (khi web chạy trong thư mục con, VD GitHub Pages)
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Giao diện 'sang' dùng bộ ảnh minh họa mới trong /assets/v2/ (cùng tên file)
-const V2 = ['nghia', 'lop-hoc', 'demo/co-va-lop', 'demo/hoc-vui', 'demo/tuong-lai'].map((n) => '/assets/' + n + '.webp');
+const V2 = ['co-nhung', 'co-nhung-dung', 'nghia', 'lop-hoc', 'demo/co-va-lop', 'demo/hoc-vui', 'demo/tuong-lai'].map((n) => '/assets/' + n + '.webp');
 const v2 = (u) => (document.documentElement.dataset.theme === 'sang' && V2.includes(u) ? u.replace('/assets/', '/assets/v2/').replace('demo/', '') : u);
 const withBase = (u) => { u = v2(u); return u && u[0] === '/' && u[1] !== '/' ? BASE + u : u; };
 export function initMedia() {
