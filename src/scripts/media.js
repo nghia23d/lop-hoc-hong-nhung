@@ -4,7 +4,10 @@ import DEMO from '../data/media.demo.json';
 
 // Đường dẫn bắt đầu bằng / được gắn thêm base (khi web chạy trong thư mục con, VD GitHub Pages)
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-const withBase = (u) => (u && u[0] === '/' && u[1] !== '/' ? BASE + u : u);
+// Giao diện 'sang' dùng bộ ảnh minh họa mới trong /assets/v2/ (cùng tên file)
+const V2 = ['co-nhung', 'co-nhung-dung', 'nghia', 'lop-hoc', 'demo/co-va-lop', 'demo/hoc-vui', 'demo/tuong-lai'].map((n) => '/assets/' + n + '.webp');
+const v2 = (u) => (document.documentElement.dataset.theme === 'sang' && V2.includes(u) ? u.replace('/assets/', '/assets/v2/').replace('demo/', '') : u);
+const withBase = (u) => { u = v2(u); return u && u[0] === '/' && u[1] !== '/' ? BASE + u : u; };
 export function initMedia() {
   /* Ảnh, video, điểm thi, cảm nhận từ src/data/media.json.
      Nhóm nào chưa có dữ liệu thật thì hiện nội dung mẫu (media.demo.json, có nhãn “Mẫu minh họa”),

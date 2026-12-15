@@ -21,6 +21,11 @@
 - Menu: Trang chủ, Về cô Nhung, Khóa học, Thi thử (`/thi-thu/`), Góc học tập (`/goc-hoc-tap/`, 3 tab: #cam-nang, #thanh-tich, #thu-vien), Liên hệ. Bài viết vẫn ở `/cam-nang/<slug>/`.
 - Thi thử: đề ở `src/data/thi-thu.js` (q, o, a, e, h = gợi ý, s = các bước, viz = mô hình 3D CSS trong `src/scripts/viz3d.js`).
 
+## Hai giao diện (chưa chốt)
+- `SITE.theme = 'sang'` là bản mới (trắng sáng, bảng phấn, bạn Bot), CSS ở `src/styles/sang.css`; bản cũ `'vui'` là các file CSS gốc. Nút “Xem giao diện cũ/mới” trong `Base.astro` đổi qua lại (nhớ ở localStorage `gd`).
+- Phần tử chỉ của một bản gắn class `.v1` (cũ) hoặc `.v2` (mới). Ảnh bản mới ở `public/assets/v2/` (Codex tạo, phong cách 3D, nhân vật minh họa chứ không phải ảnh thật); `media.js` tự đổi ảnh mẫu sang thư mục này khi theme là `sang`.
+- Sửa giao diện thì kiểm tra cả hai bản.
+
 ## Hình ảnh nhân vật
 - Hình cô Nhung trên poster và ảnh poster: `co-nhung.webp`, `lop-hoc.webp`, `co-nhung-avatar.webp` (cắt từ poster gốc).
 - Nhân vật thêm (cô đứng toàn thân `co-nhung-dung.webp`, anh Nghĩa `nghia.webp`, `nghia-avatar.webp`) ghép từ bộ **Open Peeps** (CC0) qua `react-peeps`, script ở `tools/nhan-vat/tao-nhan-vat.js`. Muốn thêm dáng mới thì dùng lại script này, đừng tự vẽ SVG tay (người dùng chê xấu) và không có khóa API tạo ảnh AI.

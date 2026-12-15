@@ -59,7 +59,7 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   {page !== '404' && <link rel="canonical" href={canonical}>}
   <meta name="theme-color" content="#E1272C">
   {[f900la, f900vi, f400la, f400vi].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
-  <link rel="icon" id="favicon" href={SITE.theme === 'vui' ? '/assets/logo.svg' : `/assets/logo-${SITE.theme}.svg`} type="image/svg+xml">
+  <link rel="icon" id="favicon" href={['vui', 'sang'].includes(SITE.theme) ? '/assets/logo.svg' : `/assets/logo-${SITE.theme}.svg`} type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo-1024.png">
   <link rel="sitemap" href="/sitemap-index.xml">
   <meta property="og:type" content={type}>
@@ -80,11 +80,11 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
   <script is:inline>
-    // Xem thử giao diện: thêm ?theme=xanh | co-dien | vui vào link. Chỉ nhớ trong phiên (đóng tab là về mặc định).
+    // Giao diện: nút đổi bản mới/cũ nhớ trong localStorage ('gd'); ?theme=sang | vui | xanh | co-dien chỉ nhớ trong phiên.
     (function (d) { d.classList.add('js'); try { localStorage.removeItem('theme');
-      var q = new URLSearchParams(location.search).get('theme'), ok = ['xanh', 'co-dien', 'vui'];
-      if (ok.indexOf(q) > -1) sessionStorage.setItem('theme', q); var t = sessionStorage.getItem('theme');
-      if (ok.indexOf(t) > -1) { d.dataset.theme = t; var f = document.getElementById('favicon'); if (f) f.href = f.href.replace(/logo(-[a-z-]+)?\.svg/, t === 'vui' ? 'logo.svg' : 'logo-' + t + '.svg'); } } catch (e) {} })(document.documentElement);
+      var q = new URLSearchParams(location.search).get('theme'), ok = ['sang', 'xanh', 'co-dien', 'vui'];
+      if (ok.indexOf(q) > -1) sessionStorage.setItem('theme', q); var t = sessionStorage.getItem('theme') || localStorage.getItem('gd');
+      if (ok.indexOf(t) > -1) { d.dataset.theme = t; var f = document.getElementById('favicon'); if (f) f.href = f.href.replace(/logo(-[a-z-]+)?\.svg/, t === 'vui' || t === 'sang' ? 'logo.svg' : 'logo-' + t + '.svg'); } } catch (e) {} })(document.documentElement);
   </script>
   <slot name="head" />
 </head>
@@ -92,6 +92,10 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   <Header page={page} />
   <main id="main"><slot /></main>
   <Footer page={page} />
+  <button class="gd-switch" type="button" id="gdSwitch"><span class="v2">Xem giao diện cũ</span><span class="v1">Xem giao diện mới</span></button>
+  <script is:inline>
+    document.getElementById('gdSwitch').onclick = function () { try { sessionStorage.removeItem('theme'); localStorage.setItem('gd', document.documentElement.dataset.theme === 'sang' ? 'vui' : 'sang'); } catch (e) {} location.replace(location.pathname + location.hash); };
+  </script>
   <script>import '../scripts/main.js';</script>
 </body>
 </html>
