@@ -4,6 +4,7 @@ description: Bảng đạo hàm các hàm số thường gặp, quy tắc tính 
 date: 2026-12-12
 subject: THPT
 readTime: 6 phút đọc
+image: /assets/blog/bang-dao-ham-va-loi-hay-sai.jpg
 cover: { big: "f′", text: "bảng đạo hàm", color: red }
 seoTitle: Bảng công thức đạo hàm lớp 11, 12 và lỗi hay sai
 ---

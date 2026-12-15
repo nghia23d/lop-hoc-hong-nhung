@@ -4,6 +4,7 @@ description: Bảng 7 hằng đẳng thức đáng nhớ, cách nhớ không c�
 date: 2026-12-09
 subject: Toán
 readTime: 5 phút đọc
+image: /assets/blog/7-hang-dang-thuc-dang-nho-lop-8.jpg
 cover: { big: "7", text: "hằng đẳng thức", color: blue }
 seoTitle: 7 hằng đẳng thức đáng nhớ lớp 8, cách nhớ và lỗi hay gặp
 ---

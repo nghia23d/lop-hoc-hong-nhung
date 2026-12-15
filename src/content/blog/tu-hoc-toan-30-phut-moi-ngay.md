@@ -4,6 +4,7 @@ description: Một khung tự học Toán 30 phút ở nhà cho học sinh lớp
 date: 2026-12-14
 subject: Toán
 readTime: 4 phút đọc
+image: /assets/blog/tu-hoc-toan-30-phut-moi-ngay.jpg
 cover: { big: "30'", text: "tự học mỗi ngày", color: blue }
 seoTitle: Cách tự học Toán 30 phút mỗi ngày cho học sinh lớp 6–9
 ---

@@ -4,6 +4,7 @@ description: Ba bước lập phương trình hóa học, mẹo bắt đầu t�
 date: 2026-12-04
 subject: KHTN
 readTime: 5 phút đọc
+image: /assets/blog/can-bang-phuong-trinh-hoa-hoc-lop-8.jpg
 cover: { big: "→", text: "cân bằng phương trình", color: red }
 seoTitle: Cách cân bằng phương trình hóa học lớp 8 từng bước
 ---

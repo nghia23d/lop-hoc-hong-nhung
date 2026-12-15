@@ -4,6 +4,7 @@ description: Cách đọc đề, chọn ẩn, lập bảng và viết phương t
 date: 2026-12-07
 subject: Thi vào 10
 readTime: 6 phút đọc
+image: /assets/blog/giai-bai-toan-bang-cach-lap-phuong-trinh.jpg
 cover: { big: "5", text: "bước lập phương trình", color: blue }
 seoTitle: Giải bài toán bằng cách lập phương trình lớp 8, lớp 9
 ---

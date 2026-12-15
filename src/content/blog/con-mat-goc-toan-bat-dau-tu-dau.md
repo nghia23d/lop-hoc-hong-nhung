@@ -4,6 +4,7 @@ description: Dấu hiệu con hổng kiến thức Toán, cách tìm đúng ch�
 date: 2026-12-13
 subject: Ba mẹ hỏi
 readTime: 5 phút đọc
+image: /assets/blog/con-mat-goc-toan-bat-dau-tu-dau.jpg
 cover: { big: "?", text: "mất gốc Toán", color: green }
 seoTitle: Con mất gốc Toán nên bắt đầu từ đâu? Hướng dẫn cho ba mẹ
 ---

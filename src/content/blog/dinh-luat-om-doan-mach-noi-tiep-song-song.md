@@ -4,6 +4,7 @@ description: Công thức định luật Ôm, quy tắc cho đoạn mạch nối
 date: 2026-12-08
 subject: KHTN
 readTime: 5 phút đọc
+image: /assets/blog/dinh-luat-om-doan-mach-noi-tiep-song-song.jpg
 cover: { big: "Ω", text: "định luật Ôm", color: blue }
 seoTitle: Định luật Ôm, mạch nối tiếp và song song lớp 9 dễ hiểu
 ---

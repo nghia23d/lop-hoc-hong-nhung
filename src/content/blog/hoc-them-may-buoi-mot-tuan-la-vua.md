@@ -4,6 +4,7 @@ description: Cách ba mẹ cân nhắc số buổi học thêm theo mục tiêu,
 date: 2026-12-02
 subject: Ba mẹ hỏi
 readTime: 4 phút đọc
+image: /assets/blog/hoc-them-may-buoi-mot-tuan-la-vua.jpg
 cover: { big: "2–3", text: "buổi mỗi tuần?", color: blue }
 seoTitle: Học thêm mấy buổi một tuần là vừa cho con?
 ---

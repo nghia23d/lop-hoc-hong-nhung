@@ -4,6 +4,7 @@ description: Cách rút gọn, quy đồng mẫu và cộng trừ nhân chia ph�
 date: 2026-12-03
 subject: Toán
 readTime: 5 phút đọc
+image: /assets/blog/phan-so-lop-6-quy-dong-rut-gon.jpg
 cover: { big: "a/b", text: "phân số lớp 6", color: green }
 seoTitle: Phân số lớp 6, cách quy đồng, rút gọn và lỗi hay gặp
 ---

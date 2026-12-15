@@ -4,6 +4,7 @@ description: Hệ thức Vi-ét cho phương trình bậc hai, bốn biểu th�
 date: 2026-12-11
 subject: Thi vào 10
 readTime: 6 phút đọc
+image: /assets/blog/he-thuc-vi-et-lop-9.jpg
 cover: { big: "S·P", text: "hệ thức Vi-ét", color: red }
 seoTitle: Hệ thức Vi-ét lớp 9, công thức và các dạng bài hay gặp
 ---

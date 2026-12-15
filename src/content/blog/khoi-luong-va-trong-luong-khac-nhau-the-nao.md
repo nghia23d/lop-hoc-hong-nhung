@@ -4,6 +4,7 @@ description: Phân biệt khối lượng và trọng lượng trong KHTN lớp 
 date: 2026-12-01
 subject: KHTN
 readTime: 4 phút đọc
+image: /assets/blog/khoi-luong-va-trong-luong-khac-nhau-the-nao.jpg
 cover: { big: "kg·N", text: "khối lượng, trọng lượng", color: green }
 seoTitle: Phân biệt khối lượng và trọng lượng (KHTN lớp 6)
 ---

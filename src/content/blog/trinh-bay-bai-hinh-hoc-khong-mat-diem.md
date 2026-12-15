@@ -4,6 +4,7 @@ description: Vẽ hình, ghi giả thiết kết luận, viết lập luận có
 date: 2026-12-10
 subject: Thi vào 10
 readTime: 5 phút đọc
+image: /assets/blog/trinh-bay-bai-hinh-hoc-khong-mat-diem.jpg
 cover: { big: "△", text: "trình bày hình học", color: green }
 seoTitle: Cách trình bày bài hình học lớp 8, lớp 9 không mất điểm
 ---

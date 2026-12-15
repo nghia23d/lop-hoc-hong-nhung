@@ -4,6 +4,7 @@ description: Bốn bước giải phương trình bậc nhất một ẩn lớp 
 date: 2026-12-05
 subject: Toán
 readTime: 5 phút đọc
+image: /assets/blog/giai-phuong-trinh-bac-nhat-lop-8.jpg
 cover: { big: "x = ?", text: "phương trình bậc nhất", color: red }
 seoTitle: Cách giải phương trình bậc nhất một ẩn lớp 8 từng bước
 ---
