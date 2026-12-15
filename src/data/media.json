@@ -1,6 +1,17 @@
 {
   "showDemo": true,
-  "items": [],
+  "items": [
+    {
+      "cat": "co-giao",
+      "src": "/assets/media/co-nhung-lop.webp",
+      "caption": "Cô Hồng Nhung trong giờ học"
+    },
+    {
+      "cat": "co-giao",
+      "src": "/assets/media/co-nhung-doc.webp",
+      "caption": "Cô Hồng Nhung"
+    }
+  ],
   "scores": [],
   "reviews": [],
   "featureVideo": {

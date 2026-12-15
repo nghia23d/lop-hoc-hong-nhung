@@ -69,7 +69,7 @@
 [data-theme="sang"] :is(.ai-label,.exam-meta span,.legend,.exam-head small){font-size:14px}
 [data-theme="sang"] .form :is(input:not([type=radio]),select,textarea),[data-theme="sang"] .pills span{border-color:#74839E}
 [data-theme="sang"] .teacher-card{background:#fff;padding:12px 12px 14px;border-radius:30px;box-shadow:var(--sh-lg)}
-[data-theme="sang"] .teacher-card img{border-radius:20px;width:100%;max-height:none;aspect-ratio:4/3;object-fit:cover;object-position:30% 50%}
+[data-theme="sang"] .teacher-card img{border-radius:20px;width:100%;max-height:none;aspect-ratio:4/3;object-fit:cover}
 [data-theme="sang"] .teacher-card figcaption{border:0;background:var(--yellow);padding:7px 18px}
 [data-theme="sang"] .teacher-card figcaption em{color:var(--ink)}
 [data-theme="sang"] .chip-ai{top:6px;left:-18px;animation:none}

@@ -193,3 +193,5 @@ td b{display:block}
 .rp-bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--blue);border-radius:9px}
 .rp-bar b{text-align:right}
 .rp-upd{margin-top:12px;font-size:13px;color:var(--ink2)}
+/* ảnh chân dung chính ở trang Về cô Nhung: không phóng quá to khi ảnh gốc nhỏ */
+[data-pick] .frame{max-width:420px;margin-inline:auto}
