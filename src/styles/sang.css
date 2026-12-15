@@ -68,11 +68,18 @@
 [data-theme="sang"] :is(.weeks li,.errs li,.exam-rows li){padding-block:10px}
 [data-theme="sang"] :is(.ai-label,.exam-meta span,.legend,.exam-head small){font-size:14px}
 [data-theme="sang"] .form :is(input:not([type=radio]),select,textarea),[data-theme="sang"] .pills span{border-color:#74839E}
-[data-theme="sang"] .teacher-card{background:#fff;padding:12px 12px 14px;border-radius:30px;box-shadow:var(--sh-lg)}
-[data-theme="sang"] .teacher-card img{border-radius:20px;width:100%;max-height:none;aspect-ratio:4/3;object-fit:cover;object-position:20% 50%}
-[data-theme="sang"] .teacher-card figcaption{border:0;background:var(--yellow);padding:7px 18px}
-[data-theme="sang"] .teacher-card figcaption em{color:var(--ink)}
-[data-theme="sang"] .chip-ai{top:6px;left:-18px;animation:none}
+/* màn hình đầu kiểu poster: trời xanh, hình cắt nền thật to, tiêu đề chữ bo tròn hai màu */
+[data-theme="sang"]{--round:"Baloo 2",var(--f)}
+[data-theme="sang"] :is(h1,h2,.subj h3){font-family:var(--round);font-weight:800;letter-spacing:-.01em;line-height:1.12}
+[data-theme="sang"] .hero{background:radial-gradient(50px 20px at 40% 6%,#fff 98%,transparent),radial-gradient(80px 28px at 44% 8.5%,#fff 98%,transparent),radial-gradient(70px 28px at 58% 9%,#fff 98%,transparent),radial-gradient(110px 36px at 63% 12%,#fff 98%,transparent),radial-gradient(60px 24px at 93% 30%,#fff 98%,transparent),linear-gradient(180deg,#BFE2FF 0%,#DDF0FF 62%,#fff 100%);padding-top:44px}
+[data-theme="sang"] .hero h1{font-size:clamp(44px,5.5vw,76px);line-height:1.04;margin:26px 0 18px}
+[data-theme="sang"] .hero h1 .mark{background:none;color:var(--logo);padding:0}
+[data-theme="sang"] .hero-in{grid-template-columns:1fr 1fr;gap:24px}
+[data-theme="sang"] .teacher-card{display:none}
+[data-theme="sang"] .hero-visual{padding:0}
+[data-theme="sang"] .hero-art{width:118%;max-width:none;height:auto;margin:-10px -12% -18px -6%;filter:drop-shadow(0 26px 24px rgba(23,60,120,.22))}
+[data-theme="sang"] .chip-ai{top:4%;left:-6%;animation:none}
+[data-theme="sang"] .chip-seats{display:none}
 [data-theme="sang"] .chip-ai span,[data-theme="sang"] .chip-ai b{color:var(--red)}
 [data-theme="sang"] .chip-seats .hand{color:var(--red)}
 [data-theme="sang"] .checks li::before{background-color:var(--yellow);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317203D' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E")}
@@ -155,6 +162,8 @@
 
 @media (max-width:900px){
   [data-theme="sang"] #menu{background:#fff}
+  [data-theme="sang"] .hero-art{width:100%;margin:0}
+  [data-theme="sang"] .hero-in{grid-template-columns:1fr}
   [data-theme="sang"] .ai-bot{right:14px;width:84px}
   [data-theme="sang"] .ai-card{margin-top:84px}
   [data-theme="sang"] .sec-dark>.wrap{border-width:6px;border-radius:22px}
@@ -167,11 +176,9 @@
   [data-theme="sang"] .sec-dark>.wrap{width:calc(100% - 20px);padding:22px 16px 30px}
   [data-theme="sang"] .final-in{width:calc(100% - 20px);padding:22px 14px}
   [data-theme="sang"] .banner img{aspect-ratio:16/9}
-  [data-theme="sang"] .hero-visual{max-width:236px;padding:6px 0 0;margin-bottom:12px}
-  [data-theme="sang"] .teacher-card{padding:8px 8px 10px;border-radius:22px}
-  [data-theme="sang"] .teacher-card img{border-radius:15px}
-  [data-theme="sang"] .teacher-card figcaption{margin-top:8px;font-size:14px;padding:5px 14px}
-  [data-theme="sang"] .chip-seats{display:none}
+  [data-theme="sang"] .hero-visual{max-width:330px;padding:0;margin-bottom:6px}
+  [data-theme="sang"] .hero-art{width:108%;margin:-6px -4% -8px}
+  [data-theme="sang"] .hero h1{font-size:46px}
   [data-theme="sang"] .pillars{display:grid;grid-template-columns:1fr 1fr;overflow:visible;-webkit-mask-image:none;mask-image:none;margin-inline:auto;padding:0;gap:10px;margin-top:20px}
   [data-theme="sang"] .pillar{flex-direction:column;gap:8px;padding:12px}
   [data-theme="sang"] .pillar p{font-size:14px;line-height:1.45}
@@ -182,3 +189,4 @@
 [data-theme="sang"] :is(.ai-badge,.tl-title span){font-size:14px;line-height:1.45}
 @media (max-width:560px){ [data-theme="sang"] .pillar{padding:14px 12px} }
 @media (max-width:359px){ [data-theme="sang"] .pillars{grid-template-columns:1fr} }
+@media (max-width:900px){ [data-theme="sang"] .hero{background:linear-gradient(180deg,#BFE2FF 0%,#DDF0FF 62%,#fff 100%)} }
