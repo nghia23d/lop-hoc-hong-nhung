@@ -236,6 +236,9 @@
 [data-theme="sang"] .frame.is-demo img{object-fit:cover}
 [data-theme="sang"] .faq-in .sec-head{margin-bottom:0}
 [data-theme="sang"] .lead{text-wrap:pretty}
+[data-theme="sang"] :is(.form h3,#blNoi p){text-wrap:balance}
+[data-theme="sang"] .form .opt{white-space:nowrap}
+@media (min-width:901px){[data-theme="sang"] .chat{justify-self:start}[data-theme="sang"] .hero .lead{max-width:28em}}
 [data-theme="sang"] .faq summary{text-wrap:pretty}
 [data-theme="sang"] .prose .quote{font-size:23px;color:var(--ink)}
 [data-theme="sang"] :is(.sub,.card p,.m p,.prose p){text-wrap:pretty}
