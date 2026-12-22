@@ -16,3 +16,36 @@
 .timeline time{width:44px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--yellow)}
 .timeline b{font-size:16.5px}
 .timeline p{color:#AEB4CF;font-size:15px}
+
+/* ---------- Bản 'sang': ba ý xếp hàng ngang, buổi học là cây thước 90 phút ---------- */
+[data-theme="sang"] .method{grid-template-columns:1fr;gap:clamp(36px,4.4vw,60px)}
+[data-theme="sang"] .m{padding:0;background:none;box-shadow:none;border:0}
+[data-theme="sang"] .m .n{display:none}
+[data-theme="sang"] .timeline{background:none;color:var(--ink);padding:0;border-radius:0;box-shadow:none}
+[data-theme="sang"] .timeline p{color:var(--ink2)}
+[data-theme="sang"] .timeline time{color:#8A5A1C;background:none;width:auto;height:auto;display:block;font-size:15px}
+[data-theme="sang"] .timeline li::after{display:none!important}
+.tl-thuoc{position:relative;height:74px;border-radius:6px;color:#6B4516;
+  background:repeating-linear-gradient(90deg,rgba(107,69,22,.75) 0 1.5px,transparent 1.5px calc(100%/9)) 0 0/100% 26px no-repeat,repeating-linear-gradient(90deg,rgba(107,69,22,.6) 0 1.5px,transparent 1.5px calc(100%/18)) 0 0/100% 18px no-repeat,repeating-linear-gradient(90deg,rgba(107,69,22,.5) 0 1px,transparent 1px calc(100%/90)) 0 0/100% 10px no-repeat,linear-gradient(#F6DEAE,#EBC886);
+  box-shadow:0 1px 0 #C99E57,0 16px 24px -20px rgba(107,69,22,.9)}
+.tl-thuoc i{position:absolute;bottom:10px;transform:translateX(-50%);font:700 17px/1 var(--f)}
+.tl-thuoc i:first-child{transform:translateX(6px)}
+.tl-thuoc i:last-child{transform:translateX(calc(-100% - 6px))}
+@media (min-width:901px){
+  [data-theme="sang"] .steps3{grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+  [data-theme="sang"] .timeline{display:grid;grid-template-columns:repeat(90,minmax(0,1fr));grid-template-rows:auto auto 74px auto}
+  [data-theme="sang"] .tl-title{grid-column:1/-1;justify-content:flex-start;gap:12px;font-size:21px}
+  .tl-thuoc{grid-area:3/1/4/-1}
+  [data-theme="sang"] .timeline ol{display:contents}
+  [data-theme="sang"] .timeline li{display:block;padding:14px 0 0 12px;border-left:2px solid #C99E57}
+  /* mỗi phần đứng đúng số phút bắt đầu trên thước (cột 1 = phút 0), xen kẽ trên và dưới cho đủ chỗ */
+  [data-theme="sang"] .timeline li:nth-child(1){grid-area:4/1/5/44;border-color:transparent;padding-left:0}
+  [data-theme="sang"] .timeline li:nth-child(2){grid-area:2/11/3/72;padding:0 0 14px 12px}
+  [data-theme="sang"] .timeline li:nth-child(3){grid-area:4/46/5/70}
+  [data-theme="sang"] .timeline li:nth-child(4){grid-area:2/76/3/-1;padding:0 0 14px 12px}
+  [data-theme="sang"] .timeline li:nth-child(5){grid-area:4/79/5/87;border-left:0;border-right:2px solid #C99E57;padding:14px 12px 0 0;margin-left:-90px;text-align:right}
+}
+@media (max-width:900px){
+  .tl-thuoc{display:none}
+  [data-theme="sang"] .timeline ol{padding-left:44px;background:repeating-linear-gradient(rgba(107,69,22,.6) 0 1.5px,transparent 1.5px 24px) 0 0/16px 100% no-repeat,repeating-linear-gradient(rgba(107,69,22,.5) 0 1px,transparent 1px 8px) 0 0/9px 100% no-repeat,linear-gradient(90deg,#F6DEAE,#EBC886) 0 0/28px 100% no-repeat;border-radius:5px}
+}

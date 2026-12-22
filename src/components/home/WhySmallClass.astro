@@ -1,15 +1,40 @@
 ---
 import Logo from '../Logo.astro';
 import '../../styles/home/WhySmallClass.css';
-// So sánh lớp đông và lớp nhỏ
+// So sánh lớp đông và lớp nhỏ. Bản 'sang' (.v2): hai trang vở cùng một bài làm sai, một trang chỉ có chữ S, một trang cô sửa từng dòng. Bản cũ (.v1): hai cột gạch đầu dòng.
 import SectionHead from '../SectionHead.astro';
 ---
 <section class="sec" id="vi-sao">
   <div class="wrap">
-    <SectionHead>Lớp chỉ nhận 10 em,<br>nên cô thấy <span class="red">dòng sai đó.</span>
+    <SectionHead>Lớp chỉ nhận 10 em,<br>nên cô thấy <span class="red khoanh">dòng sai đó.<svg class="v2" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M28 40C2 22 70 5 196 4s196 12 198 28-96 26-206 25S8 46 12 28 92 6 190 7" /></svg></span>
       <Fragment slot="sub">Ở lớp 30–40 học sinh, một dòng sai lẫn vào chồng vở, lâu dần thành mất gốc. Lớp cô đủ nhỏ để buổi nào cô cũng xem vở từng em.</Fragment>
     </SectionHead>
-    <div class="compare reveal" data-anim="compare">
+    <div class="vo v2">
+      <figure class="vo-trang">
+        <div class="vo-giay">
+          <p class="vo-de">Rút gọn A = (x − 3)² − x²</p>
+          <p>A = x² − 9 − x²</p>
+          <p>A = −9</p>
+          <span class="vo-s" aria-hidden="true">S</span>
+        </div>
+        <figcaption><b>Lớp 30–40 bạn</b>Vở trả về một chữ S. Em biết mình sai, nhưng không biết sai từ đâu.</figcaption>
+      </figure>
+      <figure class="vo-trang vo-co">
+        <div class="vo-giay">
+          <p class="vo-de">Rút gọn A = (x − 3)² − x²</p>
+          <p>A = <span class="khoanh">x² − 9<svg class="v2" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M28 40C2 22 70 5 196 4s196 12 198 28-96 26-206 25S8 46 12 28 92 6 190 7" /></svg></span> − x² <span class="vo-do vo-nhac">(a − b)² = a² − 2ab + b²</span></p>
+          <p><s>A = −9</s></p>
+          <p class="vo-do">A = x² − 6x + 9 − x² = −6x + 9</p>
+          <p class="vo-do vo-loi">Hằng đẳng thức số 2 em còn lẫn.<br>Về làm thêm bài 4, 5, 6 nha.<br>Cô Nhung</p>
+        </div>
+        <figcaption><b>Lớp cô Nhung, tối đa 10 em</b>Vở nào cô cũng sửa từng dòng. Bài về nhà theo đúng chỗ em vướng. <span class="muted">Bài minh họa</span></figcaption>
+      </figure>
+      <ul class="vo-them">
+        <li>Chưa hiểu thì hỏi ngay tại chỗ, cô giảng lại theo cách khác.</li>
+        <li>Mỗi tháng ba mẹ nhận báo cáo tiến độ của con.</li>
+      </ul>
+    </div>
+    <div class="compare v1 reveal" data-anim="compare">
       <div class="col col-old">
         <h3>Lớp đông thông thường</h3>
         <ul>

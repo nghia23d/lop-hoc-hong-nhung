@@ -1,6 +1,6 @@
 ---
 import '../../styles/home/Method.css';
-// Phương pháp + một buổi học 90 phút
+// Phương pháp + một buổi học 90 phút (bản 'sang': cây thước 90 phút, mỗi phần dài đúng theo số phút)
 import SectionHead from '../SectionHead.astro';
 ---
 <section class="sec" id="phuong-phap">
@@ -19,6 +19,7 @@ import SectionHead from '../SectionHead.astro';
       </div>
       <div class="timeline reveal" aria-label="Một buổi học điển hình">
         <p class="tl-title">Một buổi học điển hình <span>90 phút</span></p>
+        <div class="tl-thuoc v2" aria-hidden="true">{[0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((n) => <i style={`left:${n / 0.9}%`}>{n}</i>)}</div>
         <ol>
           <li><time>0′</time><div><b>Chữa bài về nhà</b><p>Tập trung vào những câu cả lớp hay sai.</p></div></li>
           <li><time>10′</time><div><b>Bài mới</b><p>Hiểu bản chất qua ví dụ, cô hỏi, em trả lời.</p></div></li>

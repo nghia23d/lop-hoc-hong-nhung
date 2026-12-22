@@ -36,3 +36,39 @@
 .js [data-anim=compare] .col-new li:nth-child(4),.js [data-anim=compare] .col-new li:nth-child(4)::before{transition-delay:2.23s}
 .js [data-anim=compare] .col-old li:nth-child(5),.js [data-anim=compare] .col-old li:nth-child(5) span.t{transition-delay:0.90s}
 .js [data-anim=compare] .col-new li:nth-child(5),.js [data-anim=compare] .col-new li:nth-child(5)::before{transition-delay:2.45s}
+
+/* ---------- Bản 'sang': hai trang vở ô ly, bút đỏ của cô ---------- */
+.khoanh{position:relative;white-space:nowrap}
+.khoanh svg{position:absolute;left:-.34em;top:-.12em;width:calc(100% + .68em);height:calc(100% + .24em);overflow:visible;pointer-events:none}
+.vo-giay .khoanh{margin:0 .34em}
+.khoanh path{fill:none;stroke:#D4271C;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.vo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px clamp(24px,4vw,56px);align-items:start}
+.vo-trang{margin:0}
+.vo-giay{--o:22px;position:relative;min-height:calc(var(--o)*16);padding:calc(var(--o)*2) 18px var(--o) calc(var(--o)*4 + 12px);border-radius:4px 12px 12px 4px;color:#26408F;
+  background:linear-gradient(90deg,transparent calc(var(--o)*4 - 1px),#F2A0A0 0 calc(var(--o)*4 + .5px),transparent 0),linear-gradient(#BDB6EA 1px,transparent 1px) 0 -10px/100% calc(var(--o)*4),linear-gradient(90deg,#E3E0F8 1px,transparent 1px) 0 0/var(--o) 100%,linear-gradient(#E3E0F8 1px,transparent 1px) 0 -10px/100% var(--o),#FFFEFB;
+  box-shadow:0 1px 0 #DAD6EC,0 24px 40px -30px rgba(23,32,61,.55)}
+.vo-giay p{margin:0;font-family:var(--hand);font-size:clamp(20px,2vw,27px);line-height:calc(var(--o)*2)}
+.vo-trang:not(.vo-co) .vo-giay{transform:rotate(-1.6deg)}
+.vo-co .vo-giay{transform:rotate(.5deg)}
+.vo-de{color:#17203D}
+.vo-s{position:absolute;right:16%;bottom:12%;font:400 108px/1 var(--hand);color:#D4271C;transform:rotate(-9deg)}
+.vo-do{color:#C7241A}
+.vo-nhac{display:inline-block;margin-left:26px;font-size:.84em;transform:rotate(-2deg)}
+.vo-giay s{text-decoration-color:#D4271C;text-decoration-thickness:2.5px}
+.vo-loi{font-size:clamp(18px,1.7vw,22px)!important;padding-top:calc(var(--o)*2)}
+.vo figcaption{margin-top:22px;font-size:17px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
+.vo figcaption b{display:block;color:var(--ink);font-size:20px;line-height:1.35;margin-bottom:4px}
+.vo figcaption .muted{white-space:nowrap}
+.vo-them{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px);list-style:none;margin:0;padding:22px 0 0;border-top:2px solid var(--line);font-size:17px;line-height:1.55}
+@media (max-width:900px){
+  .vo{grid-template-columns:1fr;gap:30px}
+  .vo-trang:not(.vo-co) .vo-giay{min-height:0;padding-bottom:calc(var(--o)*2)}
+  .vo-s{font-size:76px;bottom:6%}
+  .vo-them{grid-template-columns:1fr;gap:10px}
+}
+@media (max-width:560px){
+  .vo-giay{--o:19px;padding-left:calc(var(--o)*2 + 10px);padding-right:10px;background:linear-gradient(90deg,transparent calc(var(--o)*2 - 1px),#F2A0A0 0 calc(var(--o)*2 + .5px),transparent 0),linear-gradient(#BDB6EA 1px,transparent 1px) 0 -9px/100% calc(var(--o)*4),linear-gradient(90deg,#E3E0F8 1px,transparent 1px) 0 0/var(--o) 100%,linear-gradient(#E3E0F8 1px,transparent 1px) 0 -9px/100% var(--o),#FFFEFB}
+  .vo-nhac{display:block;margin:0}
+  .vo-giay p{font-size:clamp(16.5px,5.1vw,20px)}
+  .vo-loi{font-size:clamp(15.5px,4.7vw,18px)!important}
+}

@@ -1,6 +1,7 @@
 ---
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
+import { SITE } from '../config.mjs';
 import PageHero from '../components/PageHero.astro';
 import RegisterSection from '../components/RegisterSection.astro';
 ---
@@ -11,9 +12,9 @@ import RegisterSection from '../components/RegisterSection.astro';
 </PageHero>
 <section class="sec pt-s">
   <div class="wrap grid3 contact-cards">
-    <a class="card reveal" href="tel:0903064731"><span class="ic ic-red"><Icon name="phone" /></span><h3>Gọi cô</h3><p class="big">0903.064.731</p><p>Bấm để gọi trực tiếp.</p></a>
-    <a class="card reveal" href="https://zalo.me/0903064731" target="_blank" rel="noopener"><span class="ic ic-blue"><Icon name="message-circle" /></span><h3>Nhắn Zalo</h3><p class="big">0903.064.731</p><p>Gửi ảnh bài làm, hỏi lịch học, học phí.</p></a>
-    <a class="card reveal" href="https://maps.google.com/?q=71+Trương+Quốc+Dung,+Phú+Nhuận,+Hồ+Chí+Minh" target="_blank" rel="noopener"><span class="ic ic-green"><Icon name="map-pin" /></span><h3>Đến lớp</h3><p class="big">71 Trương Quốc Dung</p><p>Phường Phú Nhuận, TP.HCM · Mở Google Maps.</p></a>
+    <a class="card reveal" href={`tel:${SITE.phone}`}><span class="ic ic-red"><Icon name="phone" /></span><h3>Gọi cô</h3><p class="big">{SITE.phoneText}</p><p>Bấm để gọi trực tiếp.</p></a>
+    <a class="card reveal" href={SITE.zalo} target="_blank" rel="noopener"><span class="ic ic-blue"><Icon name="message-circle" /></span><h3>Nhắn Zalo</h3><p class="big">{SITE.phoneText}</p><p>Gửi ảnh bài làm, hỏi lịch học, học phí.</p></a>
+    <a class="card reveal" href={SITE.mapLink} target="_blank" rel="noopener"><span class="ic ic-green"><Icon name="map-pin" /></span><h3>Đến lớp</h3><p class="big">{SITE.street}</p><p>Phường Phú Nhuận, TP.HCM · Mở Google Maps.</p></a>
   </div>
 </section>
 

@@ -20,3 +20,8 @@
 .care-list b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:3px}
 .road-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
 .chat-head img{border-radius:50%;background:#FFC21F}
+
+/* ---------- Bản 'sang': danh sách chữ thường, không khung thẻ ---------- */
+[data-theme="sang"] .care-list{gap:22px 32px}
+[data-theme="sang"] .care-list li{padding:0;background:none;border:0;border-radius:0;box-shadow:none;font-size:16px;line-height:1.5}
+[data-theme="sang"] .care-list b{font-size:18px}

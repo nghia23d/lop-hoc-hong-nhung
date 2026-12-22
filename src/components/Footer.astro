@@ -29,15 +29,15 @@ const band = !['home', 'lien-he', 'admin', '404'].includes(page);
       <ul class="contact">
         <li><span>Điện thoại & Zalo</span><a href={`tel:${SITE.phone}`}>{SITE.phoneText}</a></li>
         {SITE.fanpageUrl && <li><span>Trang Facebook</span><a href={SITE.fanpageUrl} target="_blank" rel="noopener">{SITE.fanpageName}</a></li>}
-        <li><span>Địa chỉ</span><a href={SITE.mapLink} target="_blank" rel="noopener">{SITE.address}</a></li>
+        <li><span>Địa chỉ</span><a class="u" href={SITE.mapLink} target="_blank" rel="noopener">{SITE.address}</a></li>
       </ul>
       <nav class="foot-links" aria-label="Liên kết cuối trang">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
     </div>
     <div class="map">
-      <iframe title="Bản đồ đường đến lớp: 71 Trương Quốc Dung, Phú Nhuận" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={SITE.mapEmbed}></iframe>
+      <iframe title={`Bản đồ đường đến lớp: ${SITE.address}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={SITE.mapEmbed}></iframe>
     </div>
   </div>
-  <p class="copy"><a class="map-link" href={SITE.mapLink} target="_blank" rel="noopener">Mở chỉ đường trên Google Maps</a><br>© {new Date().getFullYear()} {SITE.name} · Toán & Khoa học tự nhiên · Phú Nhuận, TP.HCM</p>
+  <p class="copy">© {new Date().getFullYear()} {SITE.name}</p>
 </footer>
 <div class="mbar" aria-label="Liên hệ nhanh">
   <a href={`tel:${SITE.phone}`}><Icon name="phone" />Gọi cô</a>

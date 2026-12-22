@@ -6,3 +6,12 @@
 .road h3{font-size:19px;margin-bottom:8px}
 .road em{display:inline-block;font-style:normal;background:var(--green-50);color:var(--green);font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:4px}
 .road p{color:var(--ink2);font-size:15.5px}
+
+/* ---------- Bản 'sang', máy tính: bốn bước viết tay trên một nét đứt, không khung thẻ ---------- */
+@media (min-width:901px){
+  [data-theme="sang"] .road{gap:clamp(24px,3vw,44px)}
+  [data-theme="sang"] .road li{padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+  [data-theme="sang"] .road li:not(:last-child)::after{content:"";top:38px;left:62px;right:-28px;width:auto;height:0;border-radius:0;background:none;border-top:3px dashed #B9C6E4}
+  [data-theme="sang"] .road span{display:block;width:auto;height:76px;margin:0 0 10px;border-radius:0;background:none;color:var(--red);font:400 68px/76px var(--hand)}
+  [data-theme="sang"] .road-cta{justify-content:flex-start}
+}

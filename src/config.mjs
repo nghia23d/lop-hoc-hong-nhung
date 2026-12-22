@@ -1,12 +1,13 @@
 // Thông tin chung của lớp — sửa ở đây, cả web tự cập nhật.
+const STREET = '71 Trương Quốc Dung';
 export const SITE = {
   name: 'Lớp học luyện thi Hồng Nhung',
   description: 'Lớp Toán và Khoa học tự nhiên, tối đa 10 học sinh mỗi lớp, kèm 1-1 tận nhà. Luyện thi vào lớp 10 và tốt nghiệp THPT.',
-  // Đổi thành tên miền thật khi mua (dùng cho canonical, sitemap, ảnh chia sẻ).
+  // Đổi thành tên miền thật khi mua. Bản đang chạy trên GitHub Pages không dùng dòng này: scripts/deploy.sh truyền SITE_URL.
   url: 'https://lop-hoc-hong-nhung.pages.dev',
   teacher: 'Lê Hồng Nhung',
   // Giao diện: 'sang' (bản mới: trắng sáng, bảng phấn, bạn Bot) | 'vui' (bản cũ: poster vàng đỏ) | 'xanh' | 'co-dien'
-  // Nút “Xem giao diện cũ/mới” ở góc trái dưới đổi qua lại giữa 'sang' và 'vui'. Chốt bản nào thì đặt ở đây rồi bỏ nút trong Footer.astro.
+  // Mở web với ?theme=vui hoặc ?theme=sang thì có nút đổi qua lại (src/layouts/Base.astro), khách bình thường không thấy.
   theme: 'sang',
   term: 'Học kỳ 2', termFull: 'Học kỳ 2 · Khóa 2027', // đợt khai giảng đang nhận: đổi ở đây, thanh trên cùng, form và trang Khóa học tự cập nhật
   years: 8, // số năm kinh nghiệm giảng dạy của cô Nhung
@@ -15,7 +16,8 @@ export const SITE = {
   phone: '0903064731',
   phoneText: '0903.064.731',
   zalo: 'https://zalo.me/0903064731',
-  address: '71 Trương Quốc Dung, P. Phú Nhuận, TP.HCM',
+  street: STREET,
+  address: `${STREET}, P. Phú Nhuận, TP.HCM`, // đổi địa chỉ thì đổi cả mapEmbed, mapLink bên dưới và mô tả trong src/data/seo.json
   fanpageName: 'Lê Hồng Nhung',
   fanpageUrl: '', // dán link fanpage Facebook vào đây
   mapEmbed: 'https://maps.google.com/maps?q=71%20Tr%C6%B0%C6%A1ng%20Qu%E1%BB%91c%20Dung%2C%20Ph%C3%BA%20Nhu%E1%BA%ADn%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh&z=16&output=embed',

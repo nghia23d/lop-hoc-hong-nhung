@@ -1,4 +1,5 @@
 ---
+import { SITE } from '../../config.mjs';
 import Icon from '../Icon.astro';
 import '../../styles/home/Subjects.css';
 // Môn Toán và KHTN
@@ -40,7 +41,7 @@ import SectionHead from '../SectionHead.astro';
     <div class="formats">
       <article class="fmt reveal">
         <span class="fmt-ic" aria-hidden="true"><Icon name="users" /></span>
-        <div><h3>Lớp nhóm nhỏ</h3><p>Học cùng các bạn ngang trình độ, tại 71 Trương Quốc Dung, Phú Nhuận.</p></div>
+        <div><h3>Lớp nhóm nhỏ</h3><p>Học cùng các bạn ngang trình độ, tại {SITE.street}, Phú Nhuận.</p></div>
       </article>
       <article class="fmt fmt-hl reveal">
         <span class="fmt-ic" aria-hidden="true"><Icon name="house" /></span>
