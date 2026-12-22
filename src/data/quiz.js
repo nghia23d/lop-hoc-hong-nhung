@@ -1,4 +1,4 @@
-// Câu hỏi “Thử sức 30 giây” ở trang chủ, chia theo lớp.
+// Câu hỏi “Thử sức 30 giây” ở trang Thi thử, chia theo lớp.
 // Mỗi câu: s = nhãn môn, q = câu hỏi, o = 4 lựa chọn, a = vị trí đáp án đúng (0 = A), e = lời giải.
 // Mỗi lớp nên có 4 câu: 3 câu kiến thức + 1 câu đố mẹo.
 export const QUIZ = {

@@ -2,7 +2,9 @@
 
 File này gom ý tưởng để làm dần. Mục nào xong thì đánh dấu `[x]`.
 
-## 1. Cần cô Nhung cung cấp (thay nội dung mẫu)
+## 1. Cần cô Nhung cung cấp
+
+Chưa có thì web ẩn mục đó, không dùng nội dung mẫu.
 
 - [ ] **Ảnh thật**: chân dung cô, lớp học, cô chữa bài trên bảng, bàn học 10 chỗ. Ảnh ngang, sáng, rõ mặt (nếu có học sinh thì xin phép ba mẹ).
 - [ ] **Video**: 30–60 giây cô tự giới thiệu; 1–2 video chữa bài ngắn (quay điện thoại dọc cũng được, đăng YouTube rồi dán link).
@@ -22,17 +24,14 @@ File này gom ý tưởng để làm dần. Mục nào xong thì đánh dấu `[
 - **Quà tặng tải về** (không cần server): đề thi thử Toán vào 10 có đáp án (PDF cô soạn), checklist “10 lỗi mất điểm”, bài kiểm tra đầu vào mini in được.
 - **Đố vui lớp 10–12** cho phần Thử sức (hiện có lớp 6–9) → thêm vào `src/data/quiz.js`.
 
-## 3. Chủ đề Cẩm nang (đã có 3 bài)
+## 3. Chủ đề Cẩm nang chưa viết
+
+Bài đã có: `ls src/content/blog/`.
 
 | Chủ đề | Từ khóa mục tiêu |
 |---|---|
 | Phân bổ 120 phút làm bài Toán vào 10 | cách làm bài thi toán vào 10 |
-| Lộ trình ôn thi vào 10 từ lớp 8 | lộ trình ôn thi vào lớp 10 tphcm |
 | Bài toán thực tế vào 10: các dạng hay ra | toán thực tế lớp 9 thi vào 10 |
-| Bài hình câu 7 (3 điểm): trình bày không mất điểm | bài hình thi vào 10 |
-| Mất gốc Toán lớp 6–7 có cứu được không? | học sinh mất gốc toán |
-| Học KHTN lớp 6–9 không học vẹt | học khoa học tự nhiên lớp 7 |
-| Kế hoạch 100 ngày ôn thi tốt nghiệp THPT môn Toán | ôn thi tốt nghiệp thpt toán |
 
 ## 4. Giọng văn
 

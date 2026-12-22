@@ -8,7 +8,7 @@ REPO=lop-hoc-hong-nhung
 URL="https://github.com/$OWNER/$REPO.git"
 
 SITE_URL="https://$OWNER.github.io" BASE_PATH="/$REPO" npx astro build
-OUT=$(mktemp -d)
+OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT # xoá bản sao web tạm sau mỗi lần deploy
 if git clone -q --depth 1 --branch gh-pages "$URL" "$OUT" 2>/dev/null; then :; else
   git -C "$OUT" init -q -b gh-pages
 fi
