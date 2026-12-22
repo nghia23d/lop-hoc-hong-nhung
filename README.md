@@ -69,7 +69,7 @@ src/data/                 nội dung dạng danh sách
 src/scripts/              main.js gọi từng module: nav, form, media, tabs, quiz, bat-loi…; trang Thi thử tự nạp thi-thu, viz3d (Three.js)
 src/styles/               sang.css ghi đè bản gốc; home/<Tên>.css theo từng mục; responsive.css là breakpoint chung
 public/assets/            v2/ ảnh bản đang chạy · blog/ ảnh bìa · media/ ảnh thật tải lên qua CMS
-tools/                    bia-blog/ tạo ảnh bìa · nhan-vat/ ghép nhân vật bản cũ
+tools/                    bia-blog/ tạo ảnh bìa · to-roi/ tờ rơi in A5 hai mặt · nhan-vat/ ghép nhân vật bản cũ
 scripts/deploy.sh         lệnh deploy
 ```
 

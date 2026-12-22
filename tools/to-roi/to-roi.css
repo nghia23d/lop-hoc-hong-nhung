@@ -1,0 +1,68 @@
+/* Khổ A5 148 × 210 mm, chừa xén 3 mm mỗi cạnh: trang 154 × 216. Chữ cách mép xén ít nhất 7 mm. */
+@page{size:154mm 216mm;margin:0}
+:root{--ink:#17203D;--ink2:#46506F;--blue:#2563EB;--blue-d:#1D4FCC;--yellow:#FFC21F;--red:#E1272C;--sky:#E4EDFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 10.4pt/1.42 "Be Vietnam Pro",sans-serif;color:var(--ink);background:#fff}
+.mat{position:relative;width:154.5mm;height:216mm;padding:10.5mm 12mm 0 11.5mm;overflow:hidden;break-after:page;background:#fff}
+.mat:last-of-type{break-after:auto}
+.mat>*{position:relative}
+.oly{position:absolute!important;inset:0;width:100%;height:100%;fill:none;stroke:#DAE5FA;stroke-width:.22}
+h1,h2,header b,footer b,.phi b{font-family:"Baloo 2",sans-serif;font-weight:800;letter-spacing:-.02em}
+.but{font-family:Pangolin,cursive;color:var(--red)}
+.mh{font:600 8.4pt/1 "Be Vietnam Pro";color:var(--ink2);font-style:normal}
+/* đầu trang */
+header{display:flex;align-items:center;gap:3mm}
+header img{width:14.5mm}
+header p{font-size:9.6pt;font-weight:600;line-height:1.2}header b{display:block;color:var(--red);font-size:19pt;line-height:1.05}
+.khai{margin-left:auto;background:var(--yellow);font-weight:700;font-size:11pt;padding:2.1mm 4.2mm;border-radius:99mm}
+/* ô điểm, lời phê như giấy kiểm tra */
+.phach{display:grid;grid-template-columns:31mm 1fr;margin-top:5mm;border:.45mm solid var(--ink);background:#fff}
+.phach small{display:block;font-weight:700;font-size:8.4pt}
+.phach>div{padding:1.8mm 3mm;height:20.4mm}
+.diem{border-right:.45mm solid var(--ink);position:relative}
+.diem b{display:block;text-align:center;font-size:30pt;line-height:1;font-weight:400;margin-top:.5mm}
+.diem svg{position:absolute;left:4mm;top:5.4mm;width:23mm;height:14.6mm;overflow:visible}
+.mat svg path{fill:none}.diem path,.sai path{stroke:var(--red);stroke-width:.5mm;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.phe p{font-size:15.4pt;line-height:1.2;margin-top:.8mm}
+.mui,.mui2{position:absolute!important;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.mui{left:108mm;top:46.6mm;width:32mm;height:34mm;stroke-width:.85}
+.phach .mh{position:absolute;right:2mm;top:2.4mm}
+.truoc h1{font-size:37.5pt;line-height:1;margin-top:5.4mm}
+.truoc h1 span{position:relative;isolation:isolate;display:inline-block;color:var(--blue)}.truoc h1 svg{position:absolute;z-index:-1;left:0;bottom:-.7mm;width:100%;height:2.6mm;stroke:var(--yellow);stroke-width:5;stroke-linecap:round}
+.giua{width:84mm;margin-top:1.8mm}
+.kem{background:var(--yellow);width:63.5mm;margin-top:2.6mm;padding:2.1mm 3.4mm 2.4mm;font-size:9.8pt;line-height:1.36}.kem b{display:block;font-size:11.4pt;margin-bottom:.4mm}
+.mon{font-weight:700;font-size:12.6pt;line-height:1.3}
+.tich{list-style:none;margin-top:2.4mm;display:grid;gap:1.1mm}
+.tich li{position:relative;padding-left:6mm}
+.tich li::before{content:"";position:absolute;left:0;top:.6mm;width:3.8mm;height:2.1mm;border:solid var(--red);border-width:0 0 .7mm .7mm;transform:rotate(-48deg)}
+.co{position:absolute!important;right:12mm;top:86.5mm;width:50mm}
+/* học phí, lịch */
+.tin{display:grid;grid-template-columns:1fr 1fr;gap:4mm;position:absolute!important;left:11.5mm;right:12mm;bottom:45.4mm}
+.tin>div{background:#fff;border:.45mm solid var(--ink);padding:2.4mm 3.4mm 1.8mm;display:flex;flex-direction:column}.tin small{margin-top:auto}
+.tin h2{font:700 9.6pt/1.2 "Be Vietnam Pro";letter-spacing:0;margin-bottom:1.4mm}
+.phi p{display:flex;justify-content:space-between;align-items:baseline;border-top:.2mm solid #C9D5EC;padding:.9mm 0;font-size:9.4pt}.phi b{font-size:15pt;line-height:1.1;color:var(--blue-d)}
+table{width:100%;border-collapse:collapse;font-size:9.4pt}td,th{border-top:.2mm solid #C9D5EC;padding:.85mm 0;text-align:left;font-weight:600}tr:first-child>*{border:0;padding:0;font-weight:400;font-size:8.8pt;color:var(--ink2)}tr th:first-child{font-weight:400}
+.tin small{display:block;border-top:.2mm solid #C9D5EC;padding-top:1.1mm;font-size:8.7pt;color:var(--ink2)}
+/* chân trang */
+footer{position:absolute!important;left:0;right:0;bottom:0;height:42.5mm;background:var(--blue-d);color:#fff;padding:4.5mm 12mm 9.5mm 11.5mm;display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:9.8pt;line-height:1.35}footer b{display:block;font-size:33pt;line-height:1.08;color:var(--yellow)}
+footer figure{background:#fff;color:var(--ink);padding:3mm 0 0;text-align:center;width:27mm;height:28.5mm}footer figure img{width:19.6mm;display:block;margin:0 auto 1.7mm}figcaption{font-size:7.7pt;line-height:1;font-weight:600;white-space:nowrap}
+/* mặt sau */
+.sau{background:var(--sky)}
+.sau h1{font-size:28pt;line-height:1}
+.logo{position:absolute!important;right:12mm;top:11mm;width:14mm}
+/* tờ vở xé ra, có lề đỏ */
+.bai{margin:5mm -2mm 0;background:#fff;padding:3.8mm 5mm 0 14mm;height:49mm;transform:rotate(-1.1deg);box-shadow:.9mm .9mm 0 #C6D7F8}
+.bai>:not(.oly){position:relative}.bai::after{content:"";position:absolute;left:10mm;top:0;bottom:0;border-left:.3mm solid #F0A3A5}
+.de .mh{float:right;margin-top:1mm}
+.viet{list-style:none;font-family:Pangolin;font-size:17pt;line-height:1.34;color:#2347A8;margin-top:1.5mm}
+.viet li{width:max-content;position:relative}.viet u{text-decoration:none;color:inherit}
+.sai svg{position:absolute;left:-4.2mm;top:-1mm;width:calc(100% + 8.8mm);height:calc(100% + 2mm);overflow:visible}
+.bai .mui2{left:60.2mm;top:15.5mm;width:9mm;height:5mm}
+.bai .sua{position:absolute;left:69.5mm;top:13mm;font-size:13.5pt;line-height:1.3}
+.bai .goc{position:absolute;left:46mm;bottom:5.6mm;font-size:11.4pt;font-weight:700!important;background:var(--yellow);padding:1.2mm 2.4mm;font-weight:600}
+.loi{margin-top:4.6mm;font-size:10.8pt}
+.sau h2{font-size:17.5pt;margin-top:4mm;color:var(--blue-d)}
+.cach{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 6mm;margin-top:1.4mm;font-size:9.6pt;line-height:1.4}.cach b{display:block;font-size:11pt}
+.kn{margin-top:3.6mm;padding-top:3mm;border-top:.3mm solid #B9CCF2;width:112mm;font-size:9.8pt}
+.bot{position:absolute!important;right:11.5mm;bottom:43.6mm;width:15.5mm}

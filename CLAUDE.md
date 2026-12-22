@@ -19,6 +19,7 @@ Web lớp học thêm của cô Lê Hồng Nhung (Astro 7, tĩnh). `README.md` c
 | Đề thi thử, lời giải, mô hình 3D | `src/data/thi-thu.js` |
 | Hỏi đáp, SEO, lịch khai giảng, ảnh thật | `src/data/faq.json`, `seo.json`, `schedule.json`, `media.json` (CMS đang dùng: giữ đúng tên trường) |
 | Bài Cẩm nang | `src/content/blog/<slug>.md`, xem README mục "Viết bài Cẩm nang" |
+| Tờ rơi in giấy (học phí, giờ học, chữ hai mặt) | `tools/to-roi/to-roi.html`, xong chạy lệnh ở đầu `tao-pdf.cjs`; số điện thoại đổi thì tạo lại `qr-zalo.svg` |
 | Menu điện thoại | `src/components/Header.astro`, `src/scripts/nav.js`, khối `#menu` trong `responsive.css`, phần ghi đè trong `sang.css` |
 
 ## Nội dung
