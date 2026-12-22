@@ -24,6 +24,7 @@
 .bl-noi{position:relative;width:100%;min-height:168px;display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:20px 22px}
 .bl-noi::after{content:"";position:absolute;left:54%;bottom:-13px;width:22px;height:22px;background:#fff;border:solid var(--ink);border-width:0 2px 2px 0;rotate:45deg}
 .bl-noi p{font-size:18px;line-height:1.5}
+.bl-noi b{white-space:nowrap}
 .bl-noi .bl-goc{margin-top:8px;font-weight:800}
 .bl-nut{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:auto;padding-top:12px}
 .bl-link{min-height:44px;padding:0;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
