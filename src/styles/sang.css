@@ -326,3 +326,7 @@
   [data-theme="sang"] #cam-nang:has(#cat0:checked) .post-card:first-child .post-meta{align-self:end}
   [data-theme="sang"] #cam-nang:has(#cat0:checked) .post-card:first-child h2{font-size:32px}
 }
+@media (max-width:350px){
+  [data-theme="sang"] .tt-grades{grid-template-columns:repeat(4,1fr)}
+  [data-theme="sang"] .tt-subjects{grid-template-columns:1fr}
+}
