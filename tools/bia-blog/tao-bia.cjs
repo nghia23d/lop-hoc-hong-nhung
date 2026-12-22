@@ -26,7 +26,7 @@ h1{font-family:'Baloo 2';font-size:${d.title.length > 60 ? 44 : 52}px;line-heigh
   const files = fs.readdirSync(BLOG).filter((f) => f.endsWith('.md')).sort();
   for (const [i, f] of files.entries()) { const slug = f.slice(0, -3); if (only.length && !only.includes(slug)) continue;
     let md = fs.readFileSync(path.join(BLOG, f), 'utf8'); const g = (k) => (md.match(new RegExp('^' + k + ':\\s*(.+)$', 'm')) || [])[1] || '';
-    const cv = g('cover'), d = { title: g('title').replace(/^["']|["']$/g, ''), subject: g('subject'), big: (cv.match(/big:\s*"([^"]*)"/) || [])[1] || '', color: (cv.match(/color:\s*(\w+)/) || [])[1] };
+    const fm = md.split('---')[1], cv = (fm.match(/^cover:[\s\S]*/m) || [''])[0], d = { title: g('title').replace(/^["']|["']$/g, ''), subject: g('subject'), big: ((m) => (m[1] ?? m[2] ?? '').trim())(cv.match(/\bbig:\s*(?:"([^"]*)"|([^\n]*))/) || []), color: (cv.match(/\bcolor:\s*["']?(\w+)/) || [])[1] };
     const tmp = path.join(OUT, '.bia.html'); fs.writeFileSync(tmp, html(d, i)); await p.goto('file://' + tmp); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150);
     await p.screenshot({ path: path.join(OUT, slug + '.jpg'), type: 'jpeg', quality: 84 }); fs.unlinkSync(tmp);
     if (!/^image:/m.test(md)) fs.writeFileSync(path.join(BLOG, f), md.replace(/^cover:/m, `image: /assets/blog/${slug}.jpg\ncover:`));

@@ -41,7 +41,7 @@ content:
     path: src/data/media.json
     format: json
     fields:
-      - { name: showDemo, label: Hiện nội dung mẫu ở nhóm chưa có dữ liệu thật, type: boolean, default: true }
+      - { name: showDemo, label: Hiện nội dung mẫu ở nhóm chưa có dữ liệu thật, type: boolean, default: false }
       - name: featureVideo
         label: Video lớn tự chạy (trang Về cô Nhung)
         type: object

@@ -17,7 +17,7 @@ Web giới thiệu lớp Toán và Khoa học tự nhiên của cô Lê Hồng N
 ## Chạy và đưa lên web
 
 ```bash
-npm install        # lần đầu, cần Node 20 trở lên
+npm install        # lần đầu, cần Node 22.22 trở lên
 npm run dev        # http://localhost:4321
 npm run build      # ra dist/
 npm run preview    # xem bản vừa build
@@ -31,14 +31,16 @@ git pull && npm run deploy   # build + đẩy lên nhánh gh-pages, khoảng 1 p
 | Muốn sửa | File |
 |---|---|
 | Số điện thoại, Zalo, địa chỉ, fanpage, tên miền, menu, nhãn menu (`badge`), đợt khai giảng, ưu đãi | `src/config.mjs` |
-| Màu, bo góc, font | `src/styles/sang.css` (bản đang chạy), `tokens.css` (bản `vui`), `themes.css` (`xanh`, `co-dien`) |
+| Địa chỉ | `src/config.mjs`: `STREET`, `address`, `mapEmbed`, `mapLink`; rồi `seo.json`. Đổi phường, quận thì `grep -rn "Phú Nhuận" src` và sửa từng chỗ |
+| Màu, bo góc, font | `src/styles/sang.css` (bản đang chạy), `tokens.css` (bản `vui`), `themes.css` (`xanh`, `co-dien`). Màu chủ đạo còn viết thẳng ở vài chỗ: `grep -rnE "2563EB|37, ?99, ?235" src tools` |
+| Thêm một mục ở trang chủ | Tạo `src/components/home/<Tên>.astro` và `src/styles/home/<Tên>.css` (component tự import CSS của nó), chèn vào `src/pages/index.astro`. Mục chỉ dành cho bản mới thì gắn class `v2` |
 | Giao diện mặc định | `theme` trong `src/config.mjs`; xem thử bằng `?theme=vui` |
 | Bảng "tìm dòng sai" ở trang chủ | `src/data/bat-loi.js` |
 | Đề thi thử | `src/data/thi-thu.js` |
 | Câu đố nhanh lớp 6–9 (trang Thi thử) | `src/data/quiz.js` |
 | Hỏi đáp | CMS hoặc `src/data/faq.json` |
 | Tiêu đề, mô tả trên Google | CMS hoặc `src/data/seo.json` |
-| Lịch khai giảng (trang Khóa học) | CMS hoặc `src/data/schedule.json` |
+| Lịch khai giảng (trang Khóa học) | CMS hoặc `src/data/schedule.json`. `isSample: true` là lịch dự kiến, cột "Tình trạng" (`seats`) bị ẩn; cô chốt lịch thì đổi thành `false` |
 | Ảnh, video, điểm thi, cảm nhận thật | CMS hoặc `src/data/media.json` |
 | Bài Cẩm nang | CMS hoặc `src/content/blog/`, xem dưới |
 | Thêm trang mới | `src/pages/<ten>.astro` với `<Base page="<id>">`, thêm mục cùng `id` vào `seo.json` và `.pages.yml`, thêm vào `NAV` trong `config.mjs` |
@@ -64,7 +66,7 @@ src/content.config.js     các trường của bài Cẩm nang
 src/layouts/Base.astro    <head>, SEO, đổi giao diện (?theme=)
 src/components/           Header, Footer, PageHero, Icon (Lucide), Logo; home/ là các mục
 src/data/                 nội dung dạng danh sách
-src/scripts/              main.js gọi từng module: nav, form, media, tabs, quiz, bat-loi, thi-thu, viz3d (Three.js)…
+src/scripts/              main.js gọi từng module: nav, form, media, tabs, quiz, bat-loi…; trang Thi thử tự nạp thi-thu, viz3d (Three.js)
 src/styles/               sang.css ghi đè bản gốc; home/<Tên>.css theo từng mục; responsive.css là breakpoint chung
 public/assets/            v2/ ảnh bản đang chạy · blog/ ảnh bìa · media/ ảnh thật tải lên qua CMS
 tools/                    bia-blog/ tạo ảnh bìa · nhan-vat/ ghép nhân vật bản cũ
@@ -72,7 +74,7 @@ scripts/deploy.sh         lệnh deploy
 ```
 
 ## Viết bài Cẩm nang
-1. Tạo `src/content/blog/<slug>.md`. Bắt buộc: `title`, `description`, `date`, `subject` (Toán, KHTN, Thi vào 10, THPT, Ba mẹ hỏi), `readTime`, `cover` gồm `big`, `text`, `color` (red, green, blue). Tùy chọn: `seoTitle`, `seoDescription`, `image`, `draft`.
+1. Tạo `src/content/blog/<slug>.md`. Bắt buộc: `title`, `description`, `date`, `subject` (Toán, KHTN, Thi vào 10, THPT, Ba mẹ hỏi), `readTime`, `cover` gồm `big`, `text`, `color` (red, green, blue; ảnh bìa lấy màu theo `subject`, không theo `color`). Tùy chọn: `seoTitle`, `seoDescription`, `image`, `draft`.
 2. Ảnh bìa: `PW=<đường dẫn playwright-core> CHROME=<đường dẫn Chrome> node tools/bia-blog/tao-bia.cjs <slug>` (tự điền `image`), rồi `node tools/bia-blog/anh-nho.mjs` tạo bản nhỏ cho danh sách. Playwright cài riêng, không có trong `package.json`.
 3. `npm run build`, xem thử, deploy.
 

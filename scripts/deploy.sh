@@ -12,6 +12,7 @@ OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT # xoá bản sao web tạm sau mỗi
 if git clone -q --depth 1 --branch gh-pages "$URL" "$OUT" 2>/dev/null; then :; else
   git -C "$OUT" init -q -b gh-pages
 fi
+find "$OUT" -mindepth 1 -maxdepth 1 ! -name .git ! -name _astro -exec rm -rf {} + # bài đã xoá hoặc chuyển nháp thì biến khỏi web
 cp -R dist/. "$OUT"
 touch "$OUT/.nojekyll"
 cd "$OUT"
