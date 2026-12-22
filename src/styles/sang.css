@@ -215,7 +215,7 @@
 [data-theme="sang"] :is(.role,.ph-when,.contact span,.muted){font-size:14px}
 [data-theme="sang"] :is(.brand small,.road em,.demo-badge,.zalo,.tt-grades small){font-size:13px}
 [data-theme="sang"] .nav-badge{font-size:13px;font-weight:700}
-[data-theme="sang"] .msg>span:not(.paper){font-size:13px;opacity:1;color:var(--ink2)}
+[data-theme="sang"] .msg>span{font-size:13px;opacity:1;color:var(--ink2)}
 [data-theme="sang"] .msg{padding-bottom:26px}
 [data-theme="sang"] .msg.photo{padding-bottom:8px}
 /* icon tròn một màu; xanh lá chỉ dành cho KHTN và câu đúng */
