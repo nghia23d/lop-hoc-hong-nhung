@@ -41,7 +41,7 @@
 :is([data-theme="xanh"],[data-theme="co-dien"]) .topbar{background:var(--deep)}
 :is([data-theme="xanh"],[data-theme="co-dien"]) :is(.final,.cta-band){background:var(--deep)}
 :is([data-theme="xanh"]) :is(.final,.cta-band){background:linear-gradient(135deg,#1E4FD8,#14329A)}
-:is([data-theme="xanh"],[data-theme="co-dien"]) .nav{background:rgba(255,255,255,.96)}
+:is([data-theme="xanh"],[data-theme="co-dien"]) .nav{background:#fff}
 :is([data-theme="xanh"],[data-theme="co-dien"]) .ribbon{transform:none;margin:0;background:var(--deep);box-shadow:none;padding:12px 0}
 :is([data-theme="xanh"],[data-theme="co-dien"]) .track span{font-size:16px;letter-spacing:.04em;font-weight:700}
 

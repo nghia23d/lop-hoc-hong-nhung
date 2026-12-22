@@ -47,7 +47,7 @@
 /* ---------- Khung chung ---------- */
 [data-theme="sang"] .topbar{background:var(--yellow);color:var(--ink)}
 [data-theme="sang"] .topbar a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-[data-theme="sang"] .nav{background:rgba(255,255,255,.96)}
+[data-theme="sang"] .nav{background:#fff}
 [data-theme="sang"] .nav-badge{background:var(--yellow);color:var(--ink);box-shadow:none}
 [data-theme="sang"] .phone svg{color:var(--red)}
 [data-theme="sang"] .sec-tint{background:var(--sky)}
@@ -185,7 +185,7 @@
   [data-theme="sang"] .band-bot{display:none}
 }
 @media (max-width:560px){
-  [data-theme="sang"] .final-in{width:calc(100% - 20px);padding:22px 14px}
+  [data-theme="sang"] .final-in{width:calc(100% - 32px);padding:22px 14px}
   [data-theme="sang"] .hero{padding:16px 0 22px}
   [data-theme="sang"] .hero h1{margin:12px 0 8px}
   [data-theme="sang"] .hero-in .lead{order:3;font-size:16.5px;line-height:1.5}
@@ -236,7 +236,7 @@
 [data-theme="sang"] .frame.is-demo img{object-fit:cover}
 [data-theme="sang"] .faq-in .sec-head{margin-bottom:0}
 [data-theme="sang"] .lead{text-wrap:pretty}
-[data-theme="sang"] .faq summary{text-wrap:balance}
+[data-theme="sang"] .faq summary{text-wrap:pretty}
 [data-theme="sang"] .prose .quote{font-size:23px;color:var(--ink)}
 [data-theme="sang"] :is(.sub,.card p,.m p,.prose p){text-wrap:pretty}
 [data-theme="sang"] .grid2{gap:clamp(24px,4vw,48px)}
