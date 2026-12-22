@@ -52,8 +52,8 @@ if (root) {
     const score = Math.round((right / Q.length) * 100) / 10;
     track(right, score, secs);
     const [badge, msg] = score >= 8 ? ['Giỏi', 'Nền tảng rất chắc! Học với cô, em sẽ chinh phục được câu vận dụng cao.']
-      : score >= 5 ? ['Khá', 'Khá ổn, nhưng còn vài chỗ hổng. Lộ trình riêng sẽ giúp em lấp nhanh.']
-      : ['Cần củng cố', 'Đừng lo, đây đúng là lúc nên học lại từ gốc. Cô giúp em lấp từng lỗ hổng.'];
+      : score >= 5 ? ['Khá', 'Khá ổn, nhưng còn vài phần chưa chắc. Lộ trình riêng sẽ giúp em theo kịp nhanh.']
+      : ['Cần củng cố', 'Đừng lo, đây đúng là lúc nên học lại từ gốc. Cô giúp em học lại từng phần.'];
     const reg = `${base}/lien-he/?thi=${encodeURIComponent(name())}&diem=${score}${who ? '&ten=' + encodeURIComponent(who) : ''}#dang-ky`;
     app.innerHTML = `<div class="tt-res tt-enter">
       <div class="tt-card tt-sum">

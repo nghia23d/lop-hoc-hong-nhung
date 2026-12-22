@@ -9,7 +9,7 @@ cover: { big: "4", text: "giai đoạn về đích", color: red }
 seoTitle: Lộ trình ôn thi vào 10 môn Toán từ lớp 8 (TP.HCM)
 ---
 
-Nhiều gia đình đợi đến lớp 9 mới bắt đầu ôn thi vào 10. Lúc đó em vừa phải học kiến thức mới, vừa lấp lỗ hổng cũ, vừa luyện đề, áp lực dồn vào một năm. Nếu bắt đầu từ lớp 8, em có **2 năm, chia 4 giai đoạn** để đi từng bước, chắc chắn hơn nhiều. (Thứ tự chương có thể khác nhau tùy bộ sách giáo khoa, cô luôn bám theo sách em đang học.)
+Nhiều gia đình đợi đến lớp 9 mới bắt đầu ôn thi vào 10. Lúc đó em vừa phải học kiến thức mới, vừa học lại phần cũ còn yếu, vừa luyện đề, áp lực dồn vào một năm. Nếu bắt đầu từ lớp 8, em có **2 năm, chia 4 giai đoạn** để đi từng bước, chắc chắn hơn nhiều. (Thứ tự chương có thể khác nhau tùy bộ sách giáo khoa, cô luôn bám theo sách em đang học.)
 
 ## Giai đoạn 1 (lớp 8): xây nền đại số
 
@@ -39,9 +39,9 @@ Nhiều gia đình đợi đến lớp 9 mới bắt đầu ôn thi vào 10. Lú
 ## Vì sao bắt đầu sớm lại hiệu quả hơn?
 
 - **Không bị dồn**: mỗi giai đoạn chỉ một mục tiêu rõ ràng.
-- **Có thời gian lấp lỗ hổng**: phát hiện em yếu phần nào từ lớp 8 thì còn cả năm để sửa.
+- **Có thời gian học lại phần yếu**: phát hiện em yếu phần nào từ lớp 8 thì còn cả năm để sửa.
 - **Tâm lý vững**: đến lớp 9, em đã quen làm đề, không còn sợ phòng thi.
 
-<div class="tip"><b>Ở lớp cô</b><p>Mỗi em bắt đầu bằng bài kiểm tra đầu vào. Lộ trình 4 giai đoạn ở trên được điều chỉnh theo kết quả thật của em: phần nào vững thì đi nhanh, phần nào hổng thì cô kèm kỹ hơn.</p></div>
+<div class="tip"><b>Ở lớp cô</b><p>Mỗi em bắt đầu bằng bài kiểm tra đầu vào. Lộ trình 4 giai đoạn ở trên được điều chỉnh theo kết quả thật của em: phần nào vững thì đi nhanh, phần nào yếu thì cô kèm kỹ hơn.</p></div>
 
 <p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

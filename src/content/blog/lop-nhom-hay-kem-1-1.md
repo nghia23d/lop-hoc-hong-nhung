@@ -19,13 +19,13 @@ Câu ba mẹ hỏi cô nhiều nhất khi đăng ký là: “Con nhà em nên h�
 
 ## Kèm 1-1 tận nhà hợp với em nào?
 
-- Em **hổng kiến thức nhiều**, cần lấp lại từ lớp dưới với tốc độ riêng.
+- Em **mất gốc nhiều**, cần lấp lại từ lớp dưới với tốc độ riêng.
 - Em **cần bứt tốc** trong thời gian ngắn, ví dụ còn vài tháng là thi vào 10.
 - Em **ngại hỏi trước đông người**, hoặc lịch học thêm khó trùng với lớp nhóm.
 
 ## Ba câu hỏi giúp ba mẹ chọn nhanh
 
-1. **Con đang hổng nhiều hay ít?** Hổng nhiều, nên bắt đầu bằng 1-1 một thời gian rồi chuyển sang nhóm.
+1. **Con mất gốc nhiều hay ít?** Mất nhiều thì nên bắt đầu bằng 1-1 một thời gian rồi chuyển sang nhóm.
 2. **Con có chủ động hỏi bài không?** Con ít hỏi, lớp nhỏ 10 em vẫn ổn vì cô gọi tên từng em, nhưng 1-1 sẽ nhanh hơn.
 3. **Còn bao lâu đến kỳ thi?** Càng gần ngày thi, càng cần lộ trình riêng sát với lỗi của con.
 

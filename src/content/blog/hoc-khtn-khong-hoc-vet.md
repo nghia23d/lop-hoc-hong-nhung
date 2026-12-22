@@ -41,6 +41,6 @@ Học dồn một tối trước ngày kiểm tra thì nhanh quên. Em ôn lại
 
 ## Em đang học KHTN chưa vững?
 
-Buổi kiểm tra đầu vào miễn phí giúp cô biết em vững phần nào trong Lý, Hóa, Sinh, hổng phần nào, rồi lên lộ trình riêng cho em.
+Buổi kiểm tra đầu vào miễn phí giúp cô biết em vững phần nào trong Lý, Hóa, Sinh, yếu phần nào, rồi lên lộ trình riêng cho em.
 
 <p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

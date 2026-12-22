@@ -1,6 +1,6 @@
 import { $, $$ } from './dom.js';
 
-/** "Tìm dòng sai": bấm trước dòng sai thì đi tiếp, sau dòng sai thì lùi lại, đúng dòng thì khoanh đỏ, viết lại và nói chỗ hổng. */
+/** "Tìm dòng sai": bấm trước dòng sai thì đi tiếp, sau dòng sai thì lùi lại, đúng dòng thì khoanh đỏ, viết lại và nói chỗ mất gốc. */
 export function initBatLoi() {
   const root = $('#batLoi');
   if (!root) return;

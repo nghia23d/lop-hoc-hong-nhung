@@ -48,7 +48,7 @@ export function initQuiz() {
       var n = Q.length;
       var msg = score === n ? 'Xuất sắc! Nền tảng của em rất chắc. Lên lớp cô, mình chinh phục câu vận dụng cao nhé!'
         : score >= n / 2 ? 'Khá lắm! Vài chỗ còn lấn cấn, học hiểu bản chất thì sẽ bớt sai nhiều.'
-        : 'Không sao cả! Đây đúng là lý do nên học lại từ gốc. Cô giúp em lấp từng lỗ hổng.';
+        : 'Không sao cả! Đây đúng là lý do nên học lại từ gốc. Cô giúp em học lại từng phần.';
       var next = GRADES[(GRADES.indexOf(grade) + 1) % GRADES.length];
       quiz.innerHTML = '<div class="q-done"><p class="muted">Kết quả lớp ' + grade + ' của em</p><div class="score">' + score + '/' + n + '</div><p>' + msg + '</p>' +
         '<a class="btn btn-red btn-lg" href="' + BASE + '/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí</a>' +

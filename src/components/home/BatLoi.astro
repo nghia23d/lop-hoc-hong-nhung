@@ -1,5 +1,5 @@
 ---
-// Tìm dòng sai trên bảng: bấm đúng thì cô khoanh bút đỏ và chỉ ra chỗ hổng. Bài ở src/data/bat-loi.js, logic ở src/scripts/bat-loi.js
+// Tìm dòng sai trên bảng: bấm đúng thì cô khoanh bút đỏ và chỉ ra chỗ mất gốc. Bài ở src/data/bat-loi.js, logic ở src/scripts/bat-loi.js
 import '../../styles/home/BatLoi.css';
 import { BAI } from '../../data/bat-loi.js';
 ---
@@ -35,7 +35,7 @@ import { BAI } from '../../data/bat-loi.js';
           {BAI.map((b) => <template><p><b>Đúng rồi, ngay dòng này!</b> {b.giai}</p><p class="bl-goc">{b.goc}</p></template>)}
           <div class="bl-nut">
             <button type="button" class="bl-link" id="blChi">Cô chỉ giúp em</button>
-            <a class="btn btn-red" id="blDk" href="#dang-ky" hidden>Tìm chỗ hổng của em</a>
+            <a class="btn btn-red" id="blDk" href="#dang-ky" hidden>Tìm chỗ em mất gốc</a>
             <button type="button" class="bl-link" id="blKe" hidden>Bài khác</button>
           </div>
         </div>

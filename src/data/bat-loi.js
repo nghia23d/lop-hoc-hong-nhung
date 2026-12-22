@@ -1,5 +1,5 @@
 // "Tìm dòng sai" ở trang chủ: mỗi bài là một lời giải có lỗi hay gặp.
-// de = đề, dong = các dòng trên bảng, sai = dòng sai đầu tiên (đếm từ 0), dap = đáp số đúng, sua = dòng cô viết lại, tiep = các dòng sau đó viết lại cho đúng (nếu có), giai = cô giải thích, goc = chỗ hổng nằm ở đâu
+// de = đề, dong = các dòng trên bảng, sai = dòng sai đầu tiên (đếm từ 0), dap = đáp số đúng, sua = dòng cô viết lại, tiep = các dòng sau đó viết lại cho đúng (nếu có), giai = cô giải thích, goc = mất gốc từ đâu
 export const BAI = [
   {
     ten: 'Toán 8',
@@ -10,7 +10,7 @@ export const BAI = [
     sua: '2x − 5x = −9 − 6',
     tiep: ['−3x = −15', 'x = 5'],
     giai: 'Chuyển số 6 sang vế kia mà quên đổi dấu. Hai dòng sau tính không sai, mà đáp số vẫn sai theo.',
-    goc: 'Bài lớp 8, chỗ hổng nằm ở lớp 7: quy tắc chuyển vế.',
+    goc: 'Bài lớp 8, mất gốc từ lớp 7: quy tắc chuyển vế.',
   },
   {
     ten: 'Toán 9',
@@ -20,7 +20,7 @@ export const BAI = [
     dap: 'x < −4',
     sua: 'x < −4',
     giai: 'Chia hai vế cho số âm thì dấu lớn phải đổi thành dấu bé.',
-    goc: 'Bài lớp 9, chỗ hổng nằm ở lớp 6: 2 < 3 nhưng −2 > −3.',
+    goc: 'Bài lớp 9, mất gốc từ lớp 6: 2 < 3 nhưng −2 > −3.',
   },
   {
     ten: 'KHTN 7',
@@ -30,6 +30,6 @@ export const BAI = [
     dap: '72 km/h',
     sua: 'v = 18 : 0,25 = 72 km/h',
     giai: 'Công thức đúng, nhưng 15 phút phải đổi ra 0,25 giờ. Xe mà chạy 1,2 km/h thì đi bộ còn nhanh hơn.',
-    goc: 'Bài lớp 7, chỗ hổng nằm ở tiểu học: đổi đơn vị thời gian.',
+    goc: 'Bài lớp 7, mất gốc từ tiểu học: đổi đơn vị thời gian.',
   },
 ];

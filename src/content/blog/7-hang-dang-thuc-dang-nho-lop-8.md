@@ -45,6 +45,6 @@ Ví dụ: x² − 6x + 9 = (x − 3)², hay 4x² − 25 = (2x − 5)(2x + 5).
 
 Mỗi ngày em làm 5 câu khai triển và 5 câu phân tích ngược lại, khoảng hai tuần là phản xạ nhận dạng sẽ khác hẳn.
 
-Em muốn biết mình đang chắc phần nào, hổng phần nào thì làm thử bài thi thử lớp 8, có lời giải từng bước sau khi nộp.
+Em muốn biết mình đang chắc phần nào, yếu phần nào thì làm thử bài thi thử lớp 8, có lời giải từng bước sau khi nộp.
 
 <p><a class="btn btn-red btn-lg" href="/thi-thu/">Làm bài thi thử miễn phí →</a></p>

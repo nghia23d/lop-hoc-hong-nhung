@@ -14,7 +14,7 @@ Không có con số chung cho mọi em. Cùng một lịch, có em học rất v
 ## Mục tiêu của con là gì?
 
 - **Theo kịp bài trên lớp**: lịch nhẹ, đều đặn, kèm thời gian tự làm bài ở nhà.
-- **Lấp lại kiến thức đã hổng**: giai đoạn đầu cần dày hơn một chút, khi con bắt nhịp được thì giãn ra.
+- **Lấy lại kiến thức đã mất**: giai đoạn đầu cần dày hơn một chút, khi con bắt nhịp được thì giãn ra.
 - **Ôn thi chuyển cấp, thi tốt nghiệp**: lịch tăng dần theo từng giai đoạn, gần ngày thi mới dồn nhiều.
 
 ## Con còn thời gian tự học không?

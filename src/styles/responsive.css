@@ -60,7 +60,7 @@
   .hero-copy{display:contents}
   .hero-in{gap:0}
   .hero-in .eyebrow{order:1;justify-self:start}
-  .hero-in h1{order:2;margin-bottom:14px}
+  .hero-in h1{order:2;margin-bottom:14px;font-size:clamp(28px,9.4vw,46px)}
   .hero-visual{order:3;max-width:300px;margin:0 auto 18px;padding:18px 8px 26px}
   .hero-in .lead{order:4}
   .hero-in .cta-row{order:5}
