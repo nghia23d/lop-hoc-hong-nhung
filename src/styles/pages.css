@@ -64,7 +64,7 @@ th{background:var(--ink);color:#fff;font-size:14px;text-transform:uppercase;lett
 tr:last-child td{border-bottom:0}
 td b{display:block}
 .pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}
-.pill-blue{background:var(--blue-50);color:var(--blue)}.pill-green{background:var(--green-50);color:var(--green)}
+.pill-blue{background:var(--blue-50);color:var(--blue)}.pill-green{background:var(--green-50);color:#0B6B45}
 .pill-red{background:var(--red-50);color:var(--red-d)}
 
 /* media frames (placeholders until real photos/videos are added in src/data/media.json) */
@@ -193,3 +193,21 @@ td b{display:block}
 .rp-bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--blue);border-radius:9px}
 .rp-bar b{text-align:right}
 .rp-upd{margin-top:12px;font-size:13px;color:var(--ink2)}
+
+/* bốn điều cô luôn giữ */
+.giu{list-style:none;margin:0;padding:0;counter-reset:g;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.giu li{counter-increment:g;position:relative;padding:20px 0 20px 64px;border-top:2px solid var(--line)}
+.giu li::before{content:counter(g);position:absolute;left:0;top:14px;font-size:42px;line-height:1.2;font-weight:900;color:var(--red)}
+.giu b{font-size:20px}
+.giu p{color:var(--ink2)}
+@media (max-width:700px){
+  .giu{grid-template-columns:1fr}
+  /* lịch học: mỗi lớp một khối, không phải vuốt ngang */
+  .schedule{min-width:0}
+  .schedule thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .schedule tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .schedule tr:last-child{border-bottom:0}
+  .schedule td{display:block;padding:0;border:0;white-space:normal}
+  .schedule td:nth-child(even){text-align:right}
+  .schedule td:nth-child(n+3){color:var(--ink2);font-size:15px}
+}

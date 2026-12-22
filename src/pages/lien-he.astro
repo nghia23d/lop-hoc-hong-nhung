@@ -1,17 +1,14 @@
 ---
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import RegisterSection from '../components/RegisterSection.astro';
 ---
 <Base page="lien-he">
-<section class="page-hero">
-  <div class="wrap">
-    <p class="crumbs"><a href="/">Trang chủ</a> / Liên hệ</p>
-    <p class="tag">Liên hệ</p>
-    <h1>Nhắn cô một tin,<br><span class="red">cô hẹn lịch cho em.</span></h1>
-    <p class="lead">Kiểm tra đầu vào và học thử 1 buổi đều miễn phí. Chọn cách liên hệ thuận tiện nhất với ba mẹ.</p>
-  </div>
-</section>
+<PageHero crumb="Liên hệ" art="bot-chao">
+  Nhắn cô một tin,<br><span class="red">cô hẹn lịch cho em.</span>
+  <Fragment slot="lead">Kiểm tra đầu vào và học thử 1 buổi đều miễn phí. Chọn cách liên hệ thuận tiện nhất với ba mẹ.</Fragment>
+</PageHero>
 <section class="sec pt-s">
   <div class="wrap grid3 contact-cards">
     <a class="card reveal" href="tel:0903064731"><span class="ic ic-red"><Icon name="phone" /></span><h3>Gọi cô</h3><p class="big">0903.064.731</p><p>Bấm để gọi trực tiếp.</p></a>

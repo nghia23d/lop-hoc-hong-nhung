@@ -1,24 +1,22 @@
 ---
 import { SITE } from '../config.mjs';
-import Icon from '../components/Icon.astro';
+import MEDIA from '../data/media.json';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import FeatureVideo from '../components/FeatureVideo.astro';
 import SectionHead from '../components/SectionHead.astro';
+// Mục ảnh, video trên lớp chỉ hiện khi đã có ảnh/video thật (hoặc bật showDemo trong media.json)
+const coAnh = MEDIA.showDemo || MEDIA.items.length > 0 || !!MEDIA.featureVideo?.src;
 ---
 <Base page="gioi-thieu">
-<section class="page-hero">
-  <div class="wrap">
-    <p class="crumbs"><a href="/">Trang chủ</a> / Về cô Nhung</p>
-    <p class="tag">Về cô Hồng Nhung</p>
-    <h1>Cô kèm từng em<br><span class="red">học lại từ gốc.</span></h1>
-    <p class="lead">Cô Nhung có {SITE.years} năm kinh nghiệm dạy Toán và Khoa học tự nhiên, đến giờ vẫn trực tiếp đứng lớp mọi buổi. Lớp nhỏ, nên cô nhớ tên, nhớ điểm mạnh và nhớ cả lỗi sai quen thuộc của từng em.</p>
-  </div>
-</section>
-<section class="sec pt-m">
-  <div class="wrap grid2">
-    <div class="reveal" data-media="co-giao" data-slots="1" data-ar="3/4" data-fallback="/assets/co-nhung-dung.webp" data-pick="1" data-alt="Hình minh họa cô Hồng Nhung đứng lớp"></div>
+<PageHero crumb="Về cô Nhung" art="co-like" dk>
+  Cô kèm từng em<br><span class="red">học lại từ gốc.</span>
+  <Fragment slot="lead">Cô Nhung có {SITE.years} năm dạy Toán và Khoa học tự nhiên, đến giờ vẫn trực tiếp đứng lớp mọi buổi. Lớp nhỏ nên cô nhớ tên, nhớ điểm mạnh và nhớ cả lỗi sai quen thuộc của từng em.</Fragment>
+</PageHero>
+<section class="sec">
+  <div class="wrap grid2 items-start">
+    <div class="reveal" data-media="co-giao" data-slots="1" data-ar="4/3" data-fallback="/assets/demo/hoc-vui.webp" data-alt="Hình minh họa hai bạn học sinh cùng làm bài"></div>
     <div class="prose reveal">
-      <p class="tag">Câu chuyện lớp học</p>
       <h2 class="mb-m">Vì sao cô chỉ nhận <span class="red nowrap">10 em</span> một lớp?</h2>
       <p>Suốt {SITE.years} năm đứng lớp, cô đã gặp rất nhiều em ngồi cuối lớp gật gù “dạ hiểu”, nhưng về nhà mở vở ra lại không biết bắt đầu từ đâu. Các em không lười, chỉ là <strong>chưa ai kịp nhìn thấy chỗ các em đang kẹt</strong>.</p>
       <p>Vì vậy lớp của cô luôn nhỏ. Tối đa 10 em, để buổi nào cô cũng xem được vở từng em, hỏi được từng em và giảng lại theo cách khác khi em chưa hiểu.</p>
@@ -30,17 +28,16 @@ import SectionHead from '../components/SectionHead.astro';
 
 <section class="sec sec-tint" id="doi-ngu">
   <div class="wrap">
-    <SectionHead tag="Đội ngũ">Người dạy và người <span class="red">đứng sau công nghệ</span>
-      <Fragment slot="sub">Cô Nhung lo phần quan trọng nhất là dạy và kèm từng em. Phần công nghệ AI được xây dựng và vận hành bởi chuyên gia công nghệ, để mọi lộ trình cá nhân đều được kiểm tra kỹ và dữ liệu học tập của em được giữ riêng tư.</Fragment>
+    <SectionHead>Người dạy và người <span class="red">đứng sau công nghệ</span>
     </SectionHead>
     <div class="team">
       <article class="person reveal">
-        <div data-media="co-giao" data-slots="1" data-ar="4/3" data-fallback="/assets/co-nhung.webp" data-alt="Cô Hồng Nhung"></div>
-        <div class="person-body"><p class="role">Giáo viên Toán & KHTN</p><h3>Cô Lê Hồng Nhung</h3><p>Trực tiếp đứng lớp mọi buổi. Xây dựng giáo án, chữa bài, kèm từng em và duyệt mọi lộ trình học trước khi gửi đến học sinh.</p><ul class="ptags"><li>8 năm giảng dạy</li><li>Toán 6–12</li><li>KHTN · Lý · Hóa · Sinh</li><li>Luyện thi vào 10 & THPT</li></ul></div>
+        <div data-media="co-giao" data-slots="1" data-ar="4/3" data-fallback="/assets/co-nhung.webp" data-alt="Hình minh họa cô Hồng Nhung"></div>
+        <div class="person-body"><p class="role">Giáo viên Toán & KHTN</p><h3>Cô Lê Hồng Nhung</h3><p>Trực tiếp đứng lớp mọi buổi. Xây dựng giáo án, chữa bài, kèm từng em và duyệt mọi lộ trình học trước khi gửi đến học sinh.</p><ul class="ptags"><li>{SITE.years} năm giảng dạy</li><li>Toán 6–12</li><li>KHTN · Lý · Hóa · Sinh</li><li>Luyện thi vào 10 & THPT</li></ul></div>
       </article>
       <article class="person reveal">
-        <div data-media="chuyen-gia" data-slots="1" data-ar="4/3"></div>
-        <div class="person-body"><p class="role role-blue">Chuyên gia công nghệ & AI</p><h3>Lê Trọng Nghĩa</h3><p>Hơn 10 năm làm AI và công nghệ. Anh xây dựng bản đồ kiến thức, hệ thống phân tích lỗi sai và lộ trình cá nhân cho lớp. Dữ liệu học tập chỉ dùng cho việc học.</p><ul class="ptags"><li>10+ năm về AI</li><li>Lộ trình cá nhân hóa</li><li>Phân tích lỗi sai</li><li>Bảo mật dữ liệu học sinh</li></ul></div>
+        <div data-media="chuyen-gia" data-slots="1" data-ar="4/3" data-fallback="/assets/nghia.webp" data-alt="Hình minh họa Lê Trọng Nghĩa"></div>
+        <div class="person-body"><p class="role role-blue">Chuyên gia công nghệ & AI</p><h3>Lê Trọng Nghĩa</h3><p>Hơn {SITE.expertYears} năm làm AI và công nghệ. Anh xây dựng bản đồ kiến thức, hệ thống phân tích lỗi sai và lộ trình cá nhân cho lớp. Dữ liệu học tập chỉ dùng cho việc học.</p><ul class="ptags"><li>{SITE.expertYears}+ năm về AI</li><li>Lộ trình cá nhân hóa</li><li>Phân tích lỗi sai</li><li>Bảo mật dữ liệu học sinh</li></ul></div>
       </article>
     </div>
   </div>
@@ -48,36 +45,24 @@ import SectionHead from '../components/SectionHead.astro';
 
 <section class="sec">
   <div class="wrap">
-    <SectionHead tag="Điều cô tin">Ba nguyên tắc <span class="red">trong mỗi buổi học</span>
+    <SectionHead>Bốn điều cô <span class="red">luôn giữ</span>
     </SectionHead>
-    <div class="grid3">
-      <article class="card reveal"><span class="ic ic-blue"><Icon name="lightbulb" /></span><h3>Hiểu trước, nhớ sau</h3><p>Công thức nào cũng được giải thích “vì sao”. Hiểu rồi thì nhớ lâu, gặp đề lạ vẫn biết cách nghĩ.</p></article>
-      <article class="card reveal"><span class="ic ic-green"><Icon name="gauge" /></span><h3>Mỗi em một tốc độ</h3><p>Em nhanh được bài nâng cao, em chậm được kèm thêm. Không em nào bị bỏ lại phía sau.</p></article>
-      <article class="card reveal"><span class="ic ic-red"><Icon name="heart-handshake" /></span><h3>Khen đúng lúc, sửa đúng chỗ</h3><p>Cô sửa đúng lỗi em sai và nói rõ em làm tốt chỗ nào, không nhận xét chung chung.</p></article>
-    </div>
+    <ol class="giu">
+      <li><b>Cô trực tiếp dạy</b><p>Mọi buổi học do cô Nhung đứng lớp, không thay bằng trợ giảng.</p></li>
+      <li><b>Tối đa 10 em</b><p>Lớp đủ 10, cô mở lớp mới thay vì nhận thêm.</p></li>
+      <li><b>Báo cáo hằng tháng</b><p>Cô nhắn nhận xét cho ba mẹ qua Zalo, kể cả khi con đang chững lại.</p></li>
+      <li><b>Hỏi bài ngoài giờ</b><p>Kẹt bài ở nhà, em chụp gửi Zalo, cô gợi ý từng bước.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="sec sec-tint">
+{coAnh && <section class="sec sec-tint">
   <div class="wrap">
-    <SectionHead tag="Cam kết với ba mẹ">Bốn điều cô <span class="red">luôn giữ</span>
-    </SectionHead>
-    <div class="pillars mt-0">
-      <div class="pillar reveal"><span class="ic ic-red">1</span><div><b>Cô trực tiếp dạy</b><p>Mọi buổi học do cô Nhung đứng lớp, không thay bằng trợ giảng.</p></div></div>
-      <div class="pillar reveal"><span class="ic ic-blue">2</span><div><b>Tối đa 10 em</b><p>Lớp đủ 10, cô mở lớp mới thay vì nhận thêm.</p></div></div>
-      <div class="pillar reveal"><span class="ic ic-green">3</span><div><b>Báo cáo đều đặn</b><p>Ba mẹ nhận báo cáo tiến độ hằng tháng qua Zalo.</p></div></div>
-      <div class="pillar reveal"><span class="ic ic-orange">4</span><div><b>Hỏi bài ngoài giờ</b><p>Kẹt bài ở nhà, em chụp gửi Zalo, cô gợi ý từng bước.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <SectionHead tag="Hình ảnh & video">Cô Nhung <span class="red">trên lớp</span>
+    <SectionHead>Cô Nhung <span class="red">trên lớp</span>
       <Fragment slot="sub">Xem thêm tại <a href="/goc-hoc-tap/#thu-vien">Thư viện ảnh & video</a>.</Fragment>
     </SectionHead>
     <FeatureVideo />
     <div class="gallery reveal mt-m" data-media="lop-hoc" data-slots="3" data-ar="4/3"></div>
   </div>
-</section>
+</section>}
 </Base>

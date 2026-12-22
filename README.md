@@ -29,8 +29,8 @@ npm run preview    # xem thử bản build
     ├── config.mjs          ★ Thông tin chung: tên miền, SĐT, Zalo, địa chỉ, menu, số năm kinh nghiệm
     ├── layouts/Base.astro  Khung HTML chung: <head>, SEO, header, footer
     ├── components/
-    │   ├── Header.astro, Footer.astro, SectionHead.astro, RegisterSection.astro
-    │   └── home/           Từng section của trang chủ (Hero, Method, AiRoadmap, Quiz, Faq…)
+    │   ├── Header.astro, Footer.astro, SectionHead.astro, PageHero.astro, RegisterSection.astro
+    │   └── home/           Từng section của trang chủ (Hero, BatLoi, Method, AiRoadmap, Faq…)
     ├── pages/              Mỗi file = một trang (gioi-thieu.astro → /gioi-thieu/)
     │   ├── cam-nang/       Danh sách bài viết + trang chi tiết bài
     │   └── admin.astro     Hướng dẫn vào trang quản trị (/admin/)
@@ -41,7 +41,8 @@ npm run preview    # xem thử bản build
     │   ├── media.json      ★ Ảnh, video, bảng vàng điểm thi, cảm nhận
     │   ├── schedule.json   ★ Lịch khai giảng
     │   ├── media.demo.json Nội dung mẫu (có nhãn “Mẫu minh họa”) khi chưa có ảnh thật
-    │   └── quiz.js         Câu đố “Thử sức 30 giây” theo lớp 6–9
+    │   ├── bat-loi.js      ★ Bảng “tìm dòng sai” ở trang chủ
+    │   └── quiz.js         Câu đố nhanh theo lớp 6–9 (trang Thi thử)
     ├── scripts/            JS chia theo chức năng: menu, quiz, form, ảnh/video, tab, hiệu ứng
     └── styles/             CSS chia theo khu vực: tokens (màu), base, layout, home, pages, blog, responsive
 ```
@@ -53,22 +54,23 @@ npm run preview    # xem thử bản build
 | Muốn sửa | File |
 |---|---|
 | Số điện thoại, Zalo, địa chỉ, link fanpage, tên miền, menu | `src/config.mjs` |
-| Giao diện (Vui nhộn là mặc định / Xanh học thuật / Cổ điển) | `theme` trong `src/config.mjs`; xem thử bằng `?theme=xanh`, `?theme=co-dien`, `?theme=vui` (chỉ trong phiên đang mở) |
-| Màu thương hiệu, bo góc, font | `src/styles/tokens.css` (bản Vui nhộn), `src/styles/themes.css` (2 bản học thuật) |
+| Giao diện (`sang` là mặc định; `vui` là bản cũ; `xanh`, `co-dien` là hai bản học thuật) | `theme` trong `src/config.mjs`; xem thử bằng `?theme=vui`. Mở bằng link này thì nút đổi giao diện mới hiện, khách vào bình thường không thấy |
+| Màu thương hiệu, bo góc, font | `src/styles/sang.css` (bản đang dùng), `src/styles/tokens.css` (bản `vui`), `src/styles/themes.css` (2 bản học thuật) |
 | Nội dung một section trang chủ | `src/components/home/<Tên>.astro` |
 | Câu hỏi thường gặp | Trang quản trị, hoặc `src/data/faq.json` |
 | Tiêu đề, mô tả trên Google (SEO) | Trang quản trị, hoặc `src/data/seo.json` |
 | SEO riêng cho bài viết | Trường `seoTitle`, `seoDescription`, `image` trong bài |
-| Câu đố thử sức lớp 6–9 | `src/data/quiz.js` |
+| Bảng “tìm dòng sai” ở trang chủ | `src/data/bat-loi.js` (đề, các dòng, dòng sai, cách sửa, chỗ hổng) |
+| Câu đố nhanh lớp 6–9 ở trang Thi thử | `src/data/quiz.js` |
 | Lịch khai giảng (trang Khóa học) | Trang quản trị, hoặc `src/data/schedule.json` |
-| Nội dung mẫu khi chưa có ảnh thật | `src/data/media.demo.json` (tắt bằng `showDemo: false` trong `media.json`) |
+| Nội dung mẫu khi chưa có ảnh thật | `src/data/media.demo.json` (đang tắt; bật bằng `showDemo: true` trong `media.json`) |
 | Ảnh, video, điểm thi, cảm nhận | Trang quản trị, hoặc `src/data/media.json` |
 | Bộ đề Thi thử (Toán, KHTN lớp 6–12; gợi ý, lời giải từng bước, mô hình 3D) | `src/data/thi-thu.js`; ưu đãi sau khi thi: `offer` trong `src/config.mjs` |
-| Viết bài Cẩm nang | Trang quản trị, hoặc thêm file `.md` vào `src/content/blog/` |
+| Viết bài Cẩm nang | Trang quản trị, hoặc thêm file `.md` vào `src/content/blog/`; thêm ảnh bìa xong chạy `node tools/bia-blog/anh-nho.mjs` để có bản nhỏ cho danh sách bài |
 | Thêm trang mới | Tạo `src/pages/ten-trang.astro`, thêm vào `NAV` trong `src/config.mjs` |
 | Nhãn nổi bật trên menu (vd “Miễn phí” ở Thi thử) | Trường `badge` của mục đó trong `NAV`, xóa đi để tắt |
 
-Nhóm ảnh/video/điểm thi/cảm nhận nào chưa có dữ liệu thật sẽ hiện **nội dung mẫu có nhãn “Mẫu minh họa”**; thêm dữ liệu thật vào nhóm nào thì mẫu của nhóm đó tự biến mất. Ảnh có thể là file tải lên, link Google Drive (dạng `drive:ID`, file phải bật “Bất kỳ ai có đường liên kết”) hoặc link YouTube.
+Nhóm ảnh/video/điểm thi/cảm nhận nào chưa có dữ liệu thật thì **ẩn hẳn** (kể cả tab Thành tích, Thư viện ở Góc học tập); thêm dữ liệu thật vào là nhóm đó tự hiện. Nội dung mẫu chỉ để xem thử bố cục, đừng bật trên web thật vì ba mẹ dễ tưởng là điểm thật. Ảnh có thể là file tải lên, link Google Drive (dạng `drive:ID`, file phải bật “Bất kỳ ai có đường liên kết”) hoặc link YouTube.
 
 ## 4. Trang quản trị (không cần code)
 
@@ -124,9 +126,9 @@ Sau này nếu cần quản lý học sinh, tiến độ học tập: Cloudflare
 |---|---|---|
 | Khung web | [Astro](https://astro.build) 7 | Build ra HTML tĩnh, tải nhanh, tốt cho SEO |
 | Giao diện | HTML + CSS thuần, chia file theo khu vực | Không dùng framework CSS, không phụ thuộc thư viện ngoài |
-| Tương tác | JavaScript thuần (ES modules) | Menu, câu đố theo lớp, form, thư viện ảnh, lightbox, hiệu ứng |
+| Tương tác | JavaScript thuần (ES modules) | Menu, bảng tìm dòng sai, câu đố, form, thư viện ảnh, lightbox, hiệu ứng |
 | Nhận đăng ký | Google Sheets + Apps Script | Miễn phí, có email báo, dự phòng mở Zalo |
-| Font | Be Vietnam Pro, Pangolin (tự host qua Fontsource) | Hỗ trợ tiếng Việt đầy đủ, không phụ thuộc Google Fonts |
+| Font | Be Vietnam Pro, Baloo 2, Pangolin (tự host qua Fontsource) | Hỗ trợ tiếng Việt đầy đủ, không phụ thuộc Google Fonts |
 | Bài viết | Astro Content Collections (Markdown) | Mỗi bài 1 file `.md`, có kiểm tra dữ liệu |
 | Quản trị nội dung | Pages CMS | Sửa trên web, lưu thẳng vào GitHub |
 | SEO | @astrojs/sitemap, robots.txt, canonical, Open Graph, JSON-LD (tổ chức giáo dục, hỏi đáp, breadcrumb, bài viết) | Chỉnh trong trang quản trị, sẵn sàng cho Google Search Console |

@@ -16,6 +16,8 @@ import '../styles/global.css';
 // Tải trước font của tiêu đề và chữ thường để màn hình đầu không bị nháy font
 import f900vi from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-900-normal.woff2?url';
 import f900la from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-900-normal.woff2?url';
+import b800vi from '@fontsource/baloo-2/files/baloo-2-vietnamese-800-normal.woff2?url';
+import b800la from '@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2?url';
 import f400vi from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url';
 import f400la from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url';
 
@@ -58,8 +60,8 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   {page !== '404' && <link rel="canonical" href={canonical}>}
-  <meta name="theme-color" content="#E1272C">
-  {[f900la, f900vi, f400la, f400vi].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
+  <meta name="theme-color" content={SITE.theme === 'sang' ? '#FFC21F' : '#E1272C'}>
+  {[...(SITE.theme === 'sang' ? [b800la, b800vi] : [f900la, f900vi]), f400la, f400vi].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
   <link rel="icon" id="favicon" href={['vui', 'sang'].includes(SITE.theme) ? '/assets/logo.svg' : `/assets/logo-${SITE.theme}.svg`} type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo-1024.png">
   <link rel="sitemap" href="/sitemap-index.xml">
@@ -81,11 +83,11 @@ const breadcrumb = trail && { '@context': 'https://schema.org', '@type': 'Breadc
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
   <script is:inline>
-    // Giao diện: nút đổi bản mới/cũ nhớ trong localStorage ('gd'); ?theme=sang | vui | xanh | co-dien chỉ nhớ trong phiên.
+    // Giao diện: ?theme=sang | vui | xanh | co-dien để xem thử, nhớ trong phiên. Nút đổi bản mới/cũ (nhớ ở localStorage 'gd') chỉ hiện với người đã mở link ?theme=, khách bình thường không thấy.
     (function (d) { d.classList.add('js'); try { localStorage.removeItem('theme');
       var q = new URLSearchParams(location.search).get('theme'), ok = ['sang', 'xanh', 'co-dien', 'vui'];
       if (ok.indexOf(q) > -1) sessionStorage.setItem('theme', q); var t = sessionStorage.getItem('theme') || localStorage.getItem('gd');
-      if (ok.indexOf(t) > -1) { d.dataset.theme = t; var f = document.getElementById('favicon'); if (f) f.href = f.href.replace(/logo(-[a-z-]+)?\.svg/, t === 'vui' || t === 'sang' ? 'logo.svg' : 'logo-' + t + '.svg'); } } catch (e) {} })(document.documentElement);
+      if (ok.indexOf(t) > -1) { d.classList.add('xem-thu'); d.dataset.theme = t; var f = document.getElementById('favicon'); if (f) f.href = f.href.replace(/logo(-[a-z-]+)?\.svg/, t === 'vui' || t === 'sang' ? 'logo.svg' : 'logo-' + t + '.svg'); } } catch (e) {} })(document.documentElement);
   </script>
   <slot name="head" />
 </head>

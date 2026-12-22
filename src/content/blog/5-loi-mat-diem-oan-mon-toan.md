@@ -46,4 +46,4 @@ Sa vào câu khó quá lâu, đến cuối giờ phải bỏ trống hoặc làm
 
 Mỗi em có một lỗi hay lặp lại riêng. Buổi kiểm tra đầu vào miễn phí ở lớp cô giúp tìm đúng những lỗi đó và lên lộ trình sửa riêng cho em.
 
-<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a></p>
+<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

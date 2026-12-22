@@ -43,4 +43,4 @@ Học dồn một tối trước ngày kiểm tra thì nhanh quên. Em ôn lại
 
 Buổi kiểm tra đầu vào miễn phí giúp cô biết em vững phần nào trong Lý, Hóa, Sinh, hổng phần nào, rồi lên lộ trình riêng cho em.
 
-<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a></p>
+<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

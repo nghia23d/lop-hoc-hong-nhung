@@ -40,4 +40,4 @@ Gặp các dấu hiệu này, ba mẹ nên giảm lịch trước, rồi trao đ
 
 Cô xem kết quả kiểm tra đầu vào và hỏi lịch học hiện tại của em trước khi đề xuất số buổi. Sau vài tuần, cô và ba mẹ cùng nhìn lại để tăng hoặc giảm. Lịch học nên thay đổi theo tình hình của con, không nên giữ cố định cả năm.
 
-<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a></p>
+<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

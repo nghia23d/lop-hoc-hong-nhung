@@ -1,0 +1,47 @@
+---
+// Tìm dòng sai trên bảng: bấm đúng thì cô khoanh bút đỏ và chỉ ra chỗ hổng. Bài ở src/data/bat-loi.js, logic ở src/scripts/bat-loi.js
+import '../../styles/home/BatLoi.css';
+import { BAI } from '../../data/bat-loi.js';
+---
+<section class="sec" id="tim-loi">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Học thêm mỗi tối,<br>sao điểm vẫn <span class="red">đứng yên?</span></h2>
+      <p class="sub">Thường vì một dòng sai mà không ai kịp thấy. Lời giải trên bảng sai từ dòng nào? Em bấm vào dòng đó thử xem.</p>
+    </div>
+    <div class="bl" id="batLoi">
+      <div class="bl-bang">
+        <div class="bl-chon" role="group" aria-label="Chọn bài">
+          {BAI.map((b, k) => <button type="button" data-bai={k} aria-pressed={k === 0 ? 'true' : 'false'}>{b.ten}</button>)}
+          <span>Bài minh họa</span>
+        </div>
+        {BAI.map((b, k) => (
+          <div class="bl-bai" data-sai={b.sai} data-dap={b.dap} hidden={k > 0}>
+            <p class="bl-de">{b.de}</p>
+            <ol>
+              {b.dong.map((d, i) => (
+                <li class={i > b.sai ? 'bl-sau' : undefined}>
+                  <button type="button">{d}{i === b.sai && <svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 40C2 22 70 5 196 4s196 12 198 28-96 26-206 25S8 46 12 28 92 6 190 7" /></svg>}</button>
+                  {i >= b.sai && <p class="bl-sua" hidden>{i === b.sai ? b.sua : b.tiep[i - b.sai - 1]}</p>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      <div class="bl-co">
+        <div class="bl-noi">
+          <div aria-live="polite" id="blNoi"><p>Đáp số đúng là <b>{BAI[0].dap}</b>. Vậy bài này sai từ dòng nào? Cứ bấm thử, sai cũng không sao.</p></div>
+          {BAI.map((b) => <template><p><b>Đúng rồi, ngay dòng này!</b> {b.giai}</p><p class="bl-goc">{b.goc}</p></template>)}
+          <div class="bl-nut">
+            <button type="button" class="bl-link" id="blChi">Cô chỉ giúp em</button>
+            <a class="btn btn-red" id="blDk" href="#dang-ky" hidden>Tìm chỗ hổng của em</a>
+            <button type="button" class="bl-link" id="blKe" hidden>Bài khác</button>
+          </div>
+        </div>
+        <img class="v2" src="/assets/v2/co-chi.webp" alt="" width="602" height="900" loading="lazy">
+        <img class="v1" src="/assets/co-nhung-dung.webp" alt="" width="602" height="900" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>

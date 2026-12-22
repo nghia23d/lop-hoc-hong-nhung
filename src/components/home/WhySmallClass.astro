@@ -1,13 +1,13 @@
 ---
 import Logo from '../Logo.astro';
 import '../../styles/home/WhySmallClass.css';
-// 01 · So sánh lớp đông và lớp nhỏ
+// So sánh lớp đông và lớp nhỏ
 import SectionHead from '../SectionHead.astro';
 ---
 <section class="sec" id="vi-sao">
   <div class="wrap">
-    <SectionHead tag="01 · Vì sao lớp nhỏ" num="01">Học thêm mỗi tối,<br>sao điểm vẫn <span class="red">đứng yên?</span>
-      <Fragment slot="sub">Ở lớp 30–40 học sinh, một chỗ hổng nhỏ không ai thấy, lâu dần thành mất gốc. Lớp nhỏ của cô bám sát từng em, không để ai bị bỏ lại.</Fragment>
+    <SectionHead>Lớp chỉ nhận 10 em,<br>nên cô thấy <span class="red">dòng sai đó.</span>
+      <Fragment slot="sub">Ở lớp 30–40 học sinh, một dòng sai lẫn vào chồng vở, lâu dần thành mất gốc. Lớp cô đủ nhỏ để buổi nào cô cũng xem vở từng em.</Fragment>
     </SectionHead>
     <div class="compare reveal" data-anim="compare">
       <div class="col col-old">
@@ -15,7 +15,7 @@ import SectionHead from '../SectionHead.astro';
         <ul>
           <li><span class="t"><b>30–40</b> học sinh một lớp</span></li>
           <li><span class="t">Chưa hiểu cũng ngại hỏi, về nhà tự mò</span></li>
-          <li><span class="t">Cả lớp chung một đề, giỏi chán, yếu không theo kịp</span></li>
+          <li><span class="t">Cả lớp làm chung một đề</span></li>
           <li><span class="t">Ba mẹ chỉ biết điểm khi có bảng điểm</span></li>
         </ul>
       </div>
@@ -23,7 +23,7 @@ import SectionHead from '../SectionHead.astro';
       <div class="col col-new">
         <h3><Logo size={28} /> Lớp cô Hồng Nhung</h3>
         <ul>
-          <li><b>Tối đa 10</b> học sinh một lớp</li>
+          <li><span><b>Tối đa 10</b> học sinh một lớp</span></li>
           <li>Hỏi ngay tại chỗ, cô giảng lại theo cách khác</li>
           <li>Bài tập riêng theo đúng chỗ yếu của em</li>
           <li>Ba mẹ nhận báo cáo tiến độ hằng tháng</li>

@@ -49,4 +49,4 @@ Từ năm 2025, đề Toán tốt nghiệp THPT làm trong **90 phút**, gồm 3
 
 Ở lớp cô, AI giúp thống kê em hay sai ở chủ đề nào, cô dựa vào đó để giao phiếu luyện riêng mỗi tuần. Còn 100 ngày là còn kịp, quan trọng là bắt đầu đúng chỗ.
 
-<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a></p>
+<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

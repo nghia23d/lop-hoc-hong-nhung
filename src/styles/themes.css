@@ -32,7 +32,6 @@
 /* bỏ họa tiết trang trí */
 
 :is([data-theme="xanh"],[data-theme="co-dien"]) :is(.checker,.seal,.giant,.subj-deco,.mark svg){display:none!important}
-[data-theme="xanh"] .sec-head[data-num]::before,[data-theme="co-dien"] .sec-head[data-num]::before{display:none}
 [data-theme="xanh"] .sec-yellow::before,[data-theme="xanh"] .sec-yellow::after,[data-theme="xanh"] .cta-band::after,[data-theme="co-dien"] .sec-yellow::before,[data-theme="co-dien"] .sec-yellow::after,[data-theme="co-dien"] .cta-band::after{display:none}
 
 /* nền các khối */

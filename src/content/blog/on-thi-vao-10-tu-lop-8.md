@@ -44,4 +44,4 @@ Nhiều gia đình đợi đến lớp 9 mới bắt đầu ôn thi vào 10. Lú
 
 <div class="tip"><b>Ở lớp cô</b><p>Mỗi em bắt đầu bằng bài kiểm tra đầu vào. Lộ trình 4 giai đoạn ở trên được điều chỉnh theo kết quả thật của em: phần nào vững thì đi nhanh, phần nào hổng thì cô kèm kỹ hơn.</p></div>
 
-<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a></p>
+<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

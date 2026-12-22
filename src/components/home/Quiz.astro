@@ -1,15 +1,13 @@
 ---
 import '../../styles/home/Quiz.css';
-// 07 · Thử sức 30 giây: câu hỏi ở src/data/quiz.js, logic ở src/scripts/quiz.js
+// Câu đố nhanh (trang Thi thử): câu hỏi ở src/data/quiz.js, logic ở src/scripts/quiz.js
 import { GRADES } from '../../data/quiz.js';
 ---
 <section class="sec sec-yellow" id="thu-suc">
   <div class="wrap quiz-in">
     <div class="reveal">
-      <p class="tag">07 · Thử sức 30 giây</p>
-      <h2>Đố em trả lời<br>đúng cả 4 câu!</h2>
-      <p class="sub">Chọn lớp của em: 3 câu kiến thức nền tảng và 1 câu đố mẹo. Sai cũng không sao, đọc lời giải để thấy hiểu bản chất khác học thuộc lòng thế nào.</p>
-      <a class="btn btn-dark mt-m" href="/thi-thu/">Làm bài kiểm tra năng lực đầy đủ →</a>
+      <h2>Chưa có 10 phút?<br>Đố em 4 câu nhanh.</h2>
+      <p class="sub">Dành cho lớp 6–9: 3 câu nền tảng và 1 câu đố mẹo. Sai thì đọc lời giải ngay bên dưới.</p>
     </div>
     <div class="quiz reveal" id="quiz" aria-live="polite">
       <div class="q-grades" role="group" aria-label="Chọn lớp">

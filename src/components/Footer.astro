@@ -10,12 +10,11 @@ const band = !['home', 'lien-he', 'admin', '404'].includes(page);
   <section class="cta-band">
     <div class="wrap cta-band-in">
       <div>
-        <p class="tag tag-light">Kiểm tra đầu vào miễn phí</p>
-        <h2>Sẵn sàng bắt đầu cùng cô?</h2>
-        <p>Mỗi lớp tối đa 10 chỗ. Nhắn cô hôm nay để giữ chỗ cho {SITE.term}.</p>
+        <h2>Chưa biết em hổng ở đâu?</h2>
+        <p>Bài kiểm tra đầu vào miễn phí cho ba mẹ câu trả lời, trước khi quyết định học.</p>
       </div>
       <div class="cta-band-btns">
-        <a class="btn btn-white btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào →</a>
+        <a class="btn btn-white btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí</a>
         <a class="btn btn-yellow btn-lg" href={SITE.zalo} target="_blank" rel="noopener">Nhắn Zalo cô Nhung</a>
       </div>
       <img class="v2 band-bot" src="/assets/v2/bot-chao.webp" alt="" width="420" height="574" loading="lazy">
@@ -25,8 +24,8 @@ const band = !['home', 'lien-he', 'admin', '404'].includes(page);
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <a class="brand brand-light" href="/" aria-label={`${SITE.name} – Trang chủ`}><Logo size={44} /><span><small>Lớp học luyện thi</small><b>Hồng Nhung</b></span></a>
-      <p class="slogan">Đồng hành cùng em đến điểm 10.</p>
+      <a class="brand brand-light" href="/"><Logo size={44} /><span><small>Lớp học luyện thi</small><b>Hồng Nhung</b></span></a>
+      <p class="slogan">Hiểu bài từ gốc. Tự tin vào phòng thi.</p>
       <ul class="contact">
         <li><span>Điện thoại & Zalo</span><a href={`tel:${SITE.phone}`}>{SITE.phoneText}</a></li>
         {SITE.fanpageUrl && <li><span>Trang Facebook</span><a href={SITE.fanpageUrl} target="_blank" rel="noopener">{SITE.fanpageName}</a></li>}
@@ -38,7 +37,7 @@ const band = !['home', 'lien-he', 'admin', '404'].includes(page);
       <iframe title="Bản đồ đường đến lớp: 71 Trương Quốc Dung, Phú Nhuận" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={SITE.mapEmbed}></iframe>
     </div>
   </div>
-  <p class="copy"><a class="map-link" href={SITE.mapLink} target="_blank" rel="noopener">Mở chỉ đường trên Google Maps →</a><br>© {new Date().getFullYear()} {SITE.name} · Toán & Khoa học tự nhiên · Phú Nhuận, TP.HCM</p>
+  <p class="copy"><a class="map-link" href={SITE.mapLink} target="_blank" rel="noopener">Mở chỉ đường trên Google Maps</a><br>© {new Date().getFullYear()} {SITE.name} · Toán & Khoa học tự nhiên · Phú Nhuận, TP.HCM<br>Hình nhân vật trên web là hình minh họa.</p>
 </footer>
 <div class="mbar" aria-label="Liên hệ nhanh">
   <a href={`tel:${SITE.phone}`}><Icon name="phone" />Gọi cô</a>

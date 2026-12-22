@@ -1,9 +1,9 @@
 ---
-/** Tiêu đề section: nhãn nhỏ, tiêu đề lớn (slot mặc định), mô tả (slot "sub"). num = số mờ trang trí. */
-const { tag, num, center = false, light = false } = Astro.props;
+/** Tiêu đề section: tiêu đề lớn (slot mặc định), mô tả (slot "sub"), nhãn nhỏ `tag` chỉ khi thêm thông tin mới. */
+const { tag } = Astro.props;
 ---
-<div class:list={['sec-head reveal', { center }]} data-num={num}>
-  <p class:list={['tag', { 'tag-dark': light }]}>{tag}</p>
+<div class="sec-head reveal">
+  {tag && <p class="tag">{tag}</p>}
   <h2><slot /></h2>
   {Astro.slots.has('sub') && <p class="sub"><slot name="sub" /></p>}
 </div>

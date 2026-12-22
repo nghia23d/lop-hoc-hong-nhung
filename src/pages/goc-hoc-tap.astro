@@ -1,31 +1,34 @@
 ---
 // Góc học tập: gộp Cẩm nang, Thành tích, Thư viện thành 3 tab. Mở thẳng tab bằng #cam-nang | #thanh-tich | #thu-vien
+import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
+import MEDIA from '../data/media.json';
 
+// Tab Thành tích, Thư viện chỉ hiện khi đã có dữ liệu thật (hoặc bật showDemo trong media.json để xem mẫu)
+const demo = MEDIA.showDemo, coDiem = demo || MEDIA.scores.length > 0, coLoi = demo || MEDIA.reviews.length > 0;
+const TABS = [['cam-nang', 'Cẩm nang', true], ['thanh-tich', 'Thành tích', coDiem || coLoi], ['thu-vien', 'Thư viện', demo || MEDIA.items.length > 0]].filter((t) => t[2]);
+const co = (id) => TABS.some((t) => t[0] === id);
+const panel = (id) => (TABS.length > 1 ? { role: 'tabpanel', 'aria-labelledby': 'tab-' + id } : {});
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date - a.data.date);
+// Ảnh bìa bản nhỏ 640px (tools/bia-blog/anh-nho.mjs); bài mới chưa có bản nhỏ thì dùng ảnh gốc
+const nho = (src) => { const s = src.replace(/(\.\w+)$/, '-nho.webp'); return existsSync('public' + s) ? s : src; };
 // Chủ đề để lọc bài (thứ tự hiển thị); bài có chủ đề khác vẫn hiện ở "Tất cả"
 const CATS = ['Toán', 'KHTN', 'Thi vào 10', 'THPT', 'Ba mẹ hỏi'].filter((c) => posts.some((p) => p.data.subject === c));
 const catCss = CATS.map((c, i) => `#cam-nang:has(#cat${i + 1}:checked) .post-card:not([data-cat="${i + 1}"]){display:none}`).join('');
-const upcoming = []; // VD: { subject: 'Toán', color: 'green', big: '?', title: 'Bài sắp viết' }
 ---
 <Base page="goc-hoc-tap">
-<section class="page-hero">
-  <div class="wrap">
-    <p class="crumbs"><a href="/">Trang chủ</a> / Góc học tập</p>
-    <p class="tag">Góc học tập</p>
-    <h1>Mẹo học, kết quả<br><span class="red">và một góc lớp cô.</span></h1>
-    <p class="lead">Bài viết kinh nghiệm học Toán, KHTN, bảng vàng của học sinh và hình ảnh, video trên lớp, gom về một chỗ.</p>
-  </div>
-</section>
+<PageHero crumb="Góc học tập" art="co-nghi">
+  Kẹt chỗ nào,<br><span class="red">đọc đúng chỗ đó.</span>
+  <Fragment slot="lead">Bài viết ngắn về Toán, KHTN, thi vào 10 và những câu ba mẹ hay hỏi. Đọc chừng 5 phút là xong một bài.</Fragment>
+</PageHero>
 <div class="wrap" data-tabs data-hash>
-  <div class="seg" role="tablist" aria-label="Chọn mục">
-    <button role="tab" id="tab-cam-nang" aria-controls="cam-nang" aria-selected="true">Cẩm nang</button>
-    <button role="tab" id="tab-thanh-tich" aria-controls="thanh-tich" aria-selected="false" tabindex="-1">Thành tích</button>
-    <button role="tab" id="tab-thu-vien" aria-controls="thu-vien" aria-selected="false" tabindex="-1">Thư viện</button>
-  </div>
-  <div role="tabpanel" id="cam-nang" aria-labelledby="tab-cam-nang">
+  {TABS.length > 1 && <div class="seg" role="tablist" aria-label="Chọn mục">
+    {TABS.map(([id, ten], i) => <button role="tab" id={`tab-${id}`} aria-controls={id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : undefined}>{ten}</button>)}
+  </div>}
+  <div id="cam-nang" {...panel('cam-nang')}>
 <section class="sec pt-0">
     <div class="wrap">
       <div class="pills post-filter" role="radiogroup" aria-label="Lọc bài viết theo chủ đề">
@@ -37,42 +40,35 @@ const upcoming = []; // VD: { subject: 'Toán', color: 'green', big: '?', title:
     <div class="wrap posts">
       {posts.map((p) => (
         <a class="post-card reveal" data-cat={CATS.indexOf(p.data.subject) + 1} href={`/cam-nang/${p.id}/`}>
+          {p.data.image && <span class={`post-cover post-nho${[...p.data.cover.big].length === 1 ? " to" : ""}`} aria-hidden="true"><b>{p.data.cover.big}</b></span>}
           {p.data.image
-            ? <img class="post-cover" src={p.data.image} alt="" width="1200" height="630" loading="lazy" decoding="async">
+            ? <img class="post-cover" src={nho(p.data.image)} alt="" width="1200" height="630" loading="lazy" decoding="async">
             : <span class={`post-cover cv-${p.data.cover.color}`} aria-hidden="true"><b>{p.data.cover.big}</b><i>{p.data.cover.text}</i></span>}
           <span class="post-meta"><span class="pill pill-blue">{p.data.subject}</span> · {p.data.readTime}</span>
           <h2>{p.data.title}</h2>
           <p>{p.data.description}</p>
         </a>
       ))}
-      {upcoming.map((u) => (
-        <div class="post-card soon">
-          <span class={`post-cover cv-${u.color}`} aria-hidden="true"><b>{u.big}</b><i>Sắp ra mắt</i></span>
-          <span class="post-meta"><span class="pill pill-green">{u.subject}</span></span>
-          <h2>{u.title}</h2>
-          <p>Bài viết đang được cô chuẩn bị.</p>
-        </div>
-      ))}
     </div>
   </section>
   </div>
-  <div role="tabpanel" id="thanh-tich" aria-labelledby="tab-thanh-tich" hidden>
-<section class="sec pt-0">
+  {co("thanh-tich") && <div id="thanh-tich" {...panel("thanh-tich")} hidden>
+{coDiem && <section class="sec pt-0">
   <div class="wrap">
-    <p class="note reveal" data-empty-note>Các thẻ có nhãn “Mẫu minh họa” cho thấy cách kết quả sẽ hiển thị. Cô chỉ đăng kết quả thật khi học sinh và ba mẹ đồng ý, nên phần này sẽ đầy dần theo từng khóa.</p>
-    <div class="sec-head reveal mt-l"><p class="tag">Điểm thi</p><h2>Bảng vàng <span class="red">học sinh</span></h2></div>
+    <p class="note" data-empty-note>Các thẻ có nhãn “Mẫu minh họa” cho thấy cách kết quả sẽ hiển thị. Cô chỉ đăng kết quả thật khi học sinh và ba mẹ đồng ý, nên phần này sẽ đầy dần theo từng khóa.</p>
+    <div class="sec-head reveal mt-l"><h2>Bảng vàng <span class="red">học sinh</span></h2></div>
     <div class="gallery" id="scores" data-slots="6"></div>
   </div>
-</section>
-<section class="sec pt-0">
+</section>}
+{coLoi && <section class="sec pt-0">
   <div class="wrap">
-    <SectionHead tag="Cảm nhận">Ba mẹ và học sinh <span class="red">nói gì?</span>
+    <SectionHead>Ba mẹ và học sinh <span class="red">nói gì?</span>
     </SectionHead>
     <div class="grid3" id="reviews"></div>
   </div>
-</section>
-  </div>
-  <div role="tabpanel" id="thu-vien" aria-labelledby="tab-thu-vien" hidden>
+</section>}
+  </div>}
+  {co("thu-vien") && <div id="thu-vien" {...panel("thu-vien")} hidden>
 <section class="sec pt-0">
   <div class="wrap">
     <div class="tabs reveal" role="group" aria-label="Lọc theo nhóm">
@@ -85,6 +81,6 @@ const upcoming = []; // VD: { subject: 'Toán', color: 'green', big: '?', title:
     <div class="gallery" id="gallery" aria-live="polite"></div>
   </div>
 </section>
-  </div>
+  </div>}
 </div>
 </Base>

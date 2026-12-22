@@ -43,7 +43,7 @@ export function initMedia() {
     var list = M.items.filter(function (x) { return x.cat === cat; });
     if (box.dataset.pick) list = list.slice(+box.dataset.pick).concat(list.slice(0, +box.dataset.pick)); // chọn ảnh thứ mấy làm ảnh chính
     var html = list.slice(0, Math.max(n, list.length && box.dataset.all ? list.length : n)).map(function (x) { return frame(x, ar); });
-    if (!list.length && box.dataset.fallback) html[0] = '<figure class="frame is-demo" style="--ar:' + (ar || '4/3') + '"><img src="' + withBase(box.dataset.fallback) + '" alt="' + esc(box.dataset.alt || '') + '"></figure>';
+    if (!list.length && box.dataset.fallback) html[0] = '<figure class="frame is-demo" style="--ar:' + (ar || '4/3') + '"><img src="' + withBase(box.dataset.fallback) + '" alt="' + esc(box.dataset.alt || '') + '"><span class="demo-badge">Hình minh họa</span></figure>';
     while (html.length < n) html.push(empty(cat, ar));
     box.innerHTML = html.join('');
   });

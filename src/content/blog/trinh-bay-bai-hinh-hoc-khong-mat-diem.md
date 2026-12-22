@@ -41,4 +41,4 @@ Em đi ngược từ kết luận: muốn chứng minh điều này thì cần c
 
 Câu sau thường dùng kết quả câu trước. Nếu chưa làm được câu a, em vẫn được dùng kết quả của nó để làm câu b.
 
-<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a></p>
+<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

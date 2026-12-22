@@ -1,0 +1,15 @@
+---
+/** Đầu trang con: đường dẫn, tiêu đề (slot mặc định), mô tả (slot "lead"), hình nhân vật cắt nền bên phải (chỉ giao diện 'sang'). art = tên file trong /assets/v2/. dk = thêm nút đăng ký trên điện thoại (máy tính đã có ở menu) */
+const { crumb, art, dk } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap ph-in">
+    <div>
+      <p class="crumbs"><a href="/">Trang chủ</a> / {crumb}</p>
+      <h1><slot /></h1>
+      <p class="lead"><slot name="lead" /></p>
+      {dk && <a class="btn btn-red only-mobile" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí</a>}
+    </div>
+    <img class="v2 ph-art" src={`/assets/v2/${art}.webp`} alt="" width="600" height="900" fetchpriority="high">
+  </div>
+</section>

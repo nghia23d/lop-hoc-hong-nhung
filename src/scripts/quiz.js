@@ -1,6 +1,8 @@
 import { $, $$ } from './dom.js';
 import { QUIZ, GRADES } from '../data/quiz.js';
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, ''); // link tạo bằng JS phải tự gắn tiền tố khi web nằm trong thư mục con
+
 /** “Thử sức 30 giây”: chọn lớp 6–9, làm 4 câu, xem lời giải từng câu và kết quả cuối. */
 export function initQuiz() {
   var quiz = $('#quiz');
@@ -37,7 +39,7 @@ export function initQuiz() {
       exp.innerHTML = '<b>' + (ok ? 'Chính xác!' : 'Chưa đúng, đáp án là ' + 'ABCD'[c.a] + '.') + '</b>' + c.e;
       exp.hidden = false;
       var nx = $('#qNext');
-      nx.textContent = i < Q.length - 1 ? 'Câu tiếp theo →' : 'Xem kết quả →';
+      nx.textContent = i < Q.length - 1 ? 'Câu tiếp theo' : 'Xem kết quả';
       nx.hidden = false; nx.focus();
       return;
     }
@@ -49,7 +51,7 @@ export function initQuiz() {
         : 'Không sao cả! Đây đúng là lý do nên học lại từ gốc. Cô giúp em lấp từng lỗ hổng.';
       var next = GRADES[(GRADES.indexOf(grade) + 1) % GRADES.length];
       quiz.innerHTML = '<div class="q-done"><p class="muted">Kết quả lớp ' + grade + ' của em</p><div class="score">' + score + '/' + n + '</div><p>' + msg + '</p>' +
-        '<a class="btn btn-red btn-lg" href="#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a>' +
+        '<a class="btn btn-red btn-lg" href="' + BASE + '/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí</a>' +
         '<div class="q-again"><button type="button" class="btn btn-ghost btn-sm" data-grade="' + grade + '">Làm lại</button><button type="button" class="btn btn-ghost btn-sm" data-grade="' + next + '">Thử đề lớp ' + next + '</button></div></div>';
       $('.q-again button').focus();
     }

@@ -1,24 +1,21 @@
 ---
 import { SITE } from '../config.mjs';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import SCHEDULE from '../data/schedule.json';
 ---
 <Base page="khoa-hoc">
-<section class="page-hero">
-  <div class="wrap">
-    <p class="crumbs"><a href="/">Trang chủ</a> / Khóa học</p>
-    <p class="tag">Khóa học · {SITE.termFull}</p>
-    <h1>Lộ trình rõ ràng<br><span class="red">cho từng khối lớp.</span></h1>
-    <p class="lead">Ngay từ buổi đầu, em và ba mẹ biết tháng này học gì, mục tiêu là gì và đang tiến bộ tới đâu. Chọn khối lớp để xem lộ trình Học kỳ 2.</p>
-  </div>
-</section>
+<PageHero crumb="Khóa học" art="co-sach" dk>
+  Tháng nào học gì,<br><span class="red">ba mẹ biết trước.</span>
+  <Fragment slot="lead">Chọn khối lớp để xem lộ trình {SITE.termFull}: mỗi tháng học phần nào, mục tiêu là gì.</Fragment>
+</PageHero>
 <section class="sec pt-s">
   <div class="wrap">
     <div data-tabs class="reveal">
       <div class="seg" role="tablist" aria-label="Chọn khối lớp">
         <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Lớp 6 – 8</button>
-        <button role="tab" id="t2" aria-controls="p2" aria-selected="true">Lớp 9 · Thi vào 10</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="true">Lớp 9<span class="tab-phu"> · Thi vào 10</span></button>
         <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Lớp 10 – 12</button>
       </div>
       <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="panel-in"><div class="panel-meta"><span class="pill pill-blue">Toán</span> <span class="pill pill-green">KHTN</span><h2>Vững nền tảng, <span class="red">giỏi trên lớp</span></h2><p class="sub">Dành cho em muốn học chắc từ sớm, tự tin với bài kiểm tra trên trường và chuẩn bị nền cho năm lớp 9.</p></div><ol class="phases"><li><span class="ph-n">1</span><div><p class="ph-when">Tháng 1 – 2</p><h3>Lấp lỗ hổng, học chắc bài mới</h3><ul><li>Ôn lại phần còn hổng của Học kỳ 1 (từ bài kiểm tra đầu vào)</li><li>Học trước và học kỹ bài mới của Học kỳ 2 cả Toán và KHTN</li></ul></div></li><li><span class="ph-n">2</span><div><p class="ph-when">Tháng 3</p><h3>Ôn giữa kỳ, rèn kỹ năng trình bày</h3><ul><li>Luyện đề giữa kỳ theo đúng dạng trường hay ra</li><li>Sửa cách trình bày để không mất điểm oan</li></ul></div></li><li><span class="ph-n">3</span><div><p class="ph-when">Tháng 4 – 5</p><h3>Ôn thi cuối năm, tăng tốc</h3><ul><li>Hệ thống toàn bộ kiến thức năm học</li><li>Thi thử cuối kỳ, chữa kỹ lỗi sai cá nhân</li></ul></div></li></ol></div></div>
@@ -30,7 +27,7 @@ import SCHEDULE from '../data/schedule.json';
 
 <section class="sec pt-0">
   <div class="wrap">
-    <SectionHead tag="Bài tập ví dụ">Một bài học ở lớp cô <span class="red">trông thế nào?</span>
+    <SectionHead>Bài tập ở lớp cô <span class="red">trông thế nào?</span>
       <Fragment slot="sub">Mỗi môn một bài toán gắn với đời sống, giải theo đúng các bước cô dạy trên lớp. Thử tự làm trước rồi mới mở lời giải nhé.</Fragment>
     </SectionHead>
     <div class="grid2 items-start ex">
@@ -66,28 +63,27 @@ import SCHEDULE from '../data/schedule.json';
 
 <section class="sec pt-0">
   <div class="wrap">
-    <SectionHead tag="Hình thức học">Lớp nhóm nhỏ hay <span class="red">kèm 1-1 tận nhà?</span>
-      <Fragment slot="sub">Cùng một phương pháp và lộ trình cá nhân hóa bằng AI, chỉ khác cách học. Chưa biết chọn gì, cô tư vấn sau buổi kiểm tra đầu vào.</Fragment>
+    <SectionHead>Lớp nhóm nhỏ hay <span class="red">kèm 1-1 tận nhà?</span>
+      <Fragment slot="sub">Cách dạy như nhau, chỉ khác chỗ ngồi. Chưa biết chọn gì, cô tư vấn sau buổi kiểm tra đầu vào.</Fragment>
     </SectionHead>
     <div class="formats">
-      <article class="fmt reveal"><div><p class="fmt-k">Phù hợp khi em muốn học đều, có bạn cùng tiến</p><h3>Lớp nhóm nhỏ</h3><ul><li>Tối đa 10 học sinh cùng trình độ</li><li>Học tại 71 Trương Quốc Dung, Phú Nhuận</li><li>Thi thử định kỳ cùng cả lớp, cô chữa riêng lỗi sai cho từng em</li></ul></div></article>
-      <article class="fmt fmt-hl reveal"><div><p class="fmt-k">Phù hợp khi em cần tốc độ và sự chú ý riêng</p><h3>Kèm 1-1 tận nhà</h3><ul><li>Cô đến tận nhà, lịch học linh hoạt theo em</li><li>100% thời gian buổi học dành cho một em</li><li>Hợp với em mất gốc nhiều, cần bứt tốc trước kỳ thi</li></ul><a class="fmt-link" href="/lien-he/#dang-ky">Hỏi lịch kèm 1-1 →</a></div></article>
+      <article class="fmt reveal"><div><h3>Lớp nhóm nhỏ</h3><p>Hợp với em muốn học đều, có bạn cùng tiến.</p><ul><li>Tối đa 10 học sinh cùng trình độ</li><li>Học tại 71 Trương Quốc Dung, Phú Nhuận</li><li>Thi thử định kỳ cùng cả lớp, cô chữa riêng lỗi sai cho từng em</li></ul></div></article>
+      <article class="fmt fmt-hl reveal"><div><h3>Kèm 1-1 tận nhà</h3><p>Hợp với em cần tốc độ và sự chú ý riêng.</p><ul><li>Cô đến tận nhà, lịch học linh hoạt theo em</li><li>100% thời gian buổi học dành cho một em</li><li>Hợp với em mất gốc nhiều, cần bứt tốc trước kỳ thi</li></ul><a class="fmt-link" href="/lien-he/#dang-ky">Hỏi lịch kèm 1-1</a></div></article>
     </div>
   </div>
 </section>
 
 <section class="sec pt-0">
   <div class="wrap">
-    <SectionHead tag={`Lịch khai giảng ${SITE.term}`}>Chọn lớp, <span class="red">giữ chỗ sớm.</span>
-      <Fragment slot="sub">Mỗi lớp tối đa 10 em. Lớp đủ chỗ, cô mở lớp mới thay vì nhận thêm.</Fragment>
+    <SectionHead>{SCHEDULE.isSample ? 'Lịch dự kiến' : 'Lịch học'}{' '}<span class="red">{SITE.term}</span>
+      <Fragment slot="sub">{SCHEDULE.isSample ? SCHEDULE.note : 'Mỗi lớp tối đa 10 em. Lớp đủ chỗ, cô mở lớp mới thay vì nhận thêm.'}</Fragment>
     </SectionHead>
-    {SCHEDULE.isSample && <p class="note mb-m">{SCHEDULE.note}</p>}
-    <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Lịch khai giảng (vuốt ngang để xem hết)">
+    <div class="table-wrap reveal">
       <table class="schedule">
-        <thead><tr><th scope="col">Lớp</th><th scope="col">Môn</th><th scope="col">Ngày học</th><th scope="col">Giờ</th><th scope="col">Tình trạng</th></tr></thead>
+        <thead><tr><th scope="col">Lớp</th><th scope="col">Môn</th><th scope="col">Ngày học</th><th scope="col">Giờ</th>{!SCHEDULE.isSample && <th scope="col">Tình trạng</th>}</tr></thead>
         <tbody>
           {SCHEDULE.rows.map((r) => (
-            <tr><td><b>{r.grade}</b></td><td>{r.subject}</td><td>{r.days}</td><td>{r.time}</td><td><span class:list={['pill', r.seats === 'Sắp đủ' ? 'pill-red' : 'pill-green']}>{r.seats}</span></td></tr>
+            <tr><td><b>{r.grade}</b></td><td>{r.subject}</td><td>{r.days}</td><td>{r.time}</td>{!SCHEDULE.isSample && <td><span class:list={['pill', r.seats === 'Sắp đủ' ? 'pill-red' : 'pill-green']}>{r.seats}</span></td>}</tr>
           ))}
         </tbody>
       </table>
@@ -120,11 +116,11 @@ import SCHEDULE from '../data/schedule.json';
 
 <section class="sec sec-tint">
   <div class="wrap">
-    <SectionHead tag="Thông tin lớp học">Học thế nào, <span class="red">học ở đâu?</span>
+    <SectionHead>Học thế nào, <span class="red">học ở đâu?</span>
     </SectionHead>
     <div class="grid3">
       <article class="card reveal"><h3>Mỗi buổi 90 phút</h3><p>Học trực tiếp tại 71 Trương Quốc Dung, Phú Nhuận. Lịch cụ thể theo từng lớp, cô gửi qua Zalo khi xếp lớp.</p></article>
-      <article class="card reveal"><h3>Học phí hợp lý</h3><p>Báo rõ từ đầu theo khối lớp, môn và hình thức học. Học thử trước, thấy phù hợp mới đóng phí.</p></article>
+      <article class="card reveal"><h3>Học phí báo trước</h3><p>Tính theo khối lớp, môn và hình thức học. Cô nhắn con số cụ thể trước khi xếp lớp, học thử thấy hợp mới đóng.</p></article>
       <article class="card reveal"><h3>Nghỉ học có phép</h3><p>Em nhận tài liệu, bài tập của buổi đó và được cô hỗ trợ phần chưa hiểu để không hổng bài.</p></article>
     </div>
   </div>

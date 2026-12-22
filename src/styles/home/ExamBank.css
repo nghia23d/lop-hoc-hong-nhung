@@ -15,10 +15,10 @@
 .exam-head b{font-size:20px}
 .exam-meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
 .exam-meta span{font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
-.exam-meta .upd{background:var(--green-50);border-color:transparent;color:var(--green)}
+.exam-meta .upd{background:var(--green-50);border-color:transparent;color:#0B6B45}
 .exam-rows{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
-.exam-rows li{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;font-size:14px;padding:8px 10px;border-radius:10px;background:#FBF7EF}
-.exam-rows span{font-weight:800;color:var(--red)}
+.exam-rows li{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;font-size:14px;padding:8px 10px;border-radius:10px;background:#FBF7EF}
+.exam-rows span{font-weight:800;color:var(--red-d)}
 .exam-rows em{font-style:normal;font-weight:800}
 .levels{display:flex;height:12px;border-radius:9px;overflow:hidden;background:#EEF0F6}
 .levels i{width:var(--w);transform-origin:left;transition:transform .8s var(--ease)}

@@ -3,11 +3,11 @@ export function initEffects() {
   /* video tự chạy: mặc định có tiếng. Trình duyệt chặn tiếng khi chưa tương tác thì phát không tiếng
      và bật tiếng ở lần chạm/nhấn phím đầu tiên. Chỉ phát khi đang thấy; giảm chuyển động thì không tự chạy. */
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('video[autoplay]').forEach(function (v) {
+  document.querySelectorAll('video[data-autoplay]').forEach(function (v) {
     var b = v.parentElement.querySelector('.vf-sound'), userOff = false;
     var show = function () { if (b) { b.setAttribute('aria-pressed', !v.muted); b.setAttribute('aria-label', v.muted ? 'Bật tiếng' : 'Tắt tiếng'); } };
     if (b) b.addEventListener('click', function () { v.muted = !v.muted; userOff = v.muted; if (!v.muted) v.play().catch(function () {}); show(); });
-    if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
+    if (reduce) { v.controls = true; return; }
     var unlock = function (e) {
       if (b && b.contains(e.target)) return; // bấm thẳng nút tiếng thì để nút tự xử lý
       ['pointerdown', 'keydown'].forEach(function (t) { removeEventListener(t, unlock, true); });

@@ -48,4 +48,4 @@ Lấp kiến thức cần thời gian. Với đa số các em, vài tuần đầ
 
 Nếu ba mẹ chưa rõ con hổng ở đâu, có thể cho con làm bài kiểm tra đầu vào miễn phí. Cô sẽ chỉ ra cụ thể con đang vướng phần nào.
 
-<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a></p>
+<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

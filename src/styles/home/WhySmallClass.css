@@ -17,7 +17,6 @@
 /* Hiệu ứng khi cuộn tới: lớp đông mờ dần và bị gạch, VS bật lên, lớp cô Nhung tích xanh từng dòng */
 .js [data-anim=compare] .col-old li{transition:opacity .5s var(--ease),color .5s}
 .js [data-anim=compare] .col-old li span.t{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:transparent;transition:text-decoration-color .5s var(--ease)}
-.js [data-anim=compare].in .col-old li{opacity:.6}
 .js [data-anim=compare].in .col-old li span.t{text-decoration-color:currentColor}
 .js [data-anim=compare] .vs{transform:scale(0) rotate(-120deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .9s}
 .js [data-anim=compare].in .vs{transform:none}

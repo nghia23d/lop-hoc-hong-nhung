@@ -1,25 +1,25 @@
 {
   "isSample": true,
-  "note": "Lịch mẫu để ba mẹ hình dung. Cô sẽ cập nhật giờ học và số chỗ thật trước khai giảng.",
+  "note": "Lịch này để ba mẹ hình dung, chưa phải lịch chốt. Môn nào chưa có trong bảng, cô xếp khi đủ nhóm hoặc kèm 1-1. Giờ chính thức cô nhắn qua Zalo.",
   "rows": [
     {
       "grade": "Lớp 6 – 7",
       "subject": "Toán",
-      "days": "Thứ 2 · Thứ 4",
+      "days": "Thứ 2, 4",
       "time": "18:00 – 19:30",
       "seats": "Còn chỗ"
     },
     {
       "grade": "Lớp 8",
       "subject": "Toán · KHTN",
-      "days": "Thứ 3 · Thứ 5",
+      "days": "Thứ 3, 5",
       "time": "18:00 – 19:30",
       "seats": "Còn chỗ"
     },
     {
       "grade": "Lớp 9",
       "subject": "Toán · Luyện thi vào 10",
-      "days": "Thứ 3 · Thứ 5 · Thứ 7",
+      "days": "Thứ 3, 5, 7",
       "time": "19:45 – 21:15",
       "seats": "Sắp đủ"
     },
@@ -27,7 +27,7 @@
       "grade": "Lớp 10 – 12",
       "subject": "Toán · Lý · Hóa · Sinh",
       "days": "Thứ 7 · Chủ nhật",
-      "time": "08:00 – 09:30",
+      "time": "Xếp theo nhóm",
       "seats": "Còn chỗ"
     },
     {

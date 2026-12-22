@@ -9,7 +9,7 @@
 
 ## Quy tắc
 - Thông tin chung (SĐT, địa chỉ, số năm kinh nghiệm, menu, tên miền) chỉ sửa ở `src/config.mjs`, không viết cứng vào trang.
-- Nội dung dạng danh sách để ở `src/data/` (seo.json, faq.json, media.json, quiz.js); bài viết ở `src/content/blog/*.md`. Các file JSON và blog được sửa bằng Pages CMS (`.pages.yml`), nên giữ đúng tên trường. Tiêu đề/mô tả SEO lấy từ `seo.json` theo prop `page` của `Base`.
+- Nội dung dạng danh sách để ở `src/data/` (seo.json, faq.json, media.json, bat-loi.js, quiz.js); bài viết ở `src/content/blog/*.md`. Các file JSON và blog được sửa bằng Pages CMS (`.pages.yml`), nên giữ đúng tên trường. Tiêu đề/mô tả SEO lấy từ `seo.json` theo prop `page` của `Base`.
 - Style riêng từng section trang chủ ở `src/styles/home/<Tên>.css`, import trong component cùng tên.
 - CSS theo khu vực trong `src/styles/`, biến màu ở `tokens.css`, mọi breakpoint ở `responsive.css`. JS chia module trong `src/scripts/`, mỗi module tự thoát nếu trang không có phần tử của nó.
 - Đường dẫn tuyệt đối (`/assets/...`, `/khoa-hoc/`).
@@ -18,11 +18,12 @@
 - Hiệu ứng vừa phải, luôn tôn trọng `prefers-reduced-motion`. Giữ focus rõ ràng, chạm ≥44px trên mobile.
 
 ## Trang
-- Menu: Trang chủ, Về cô Nhung, Khóa học, Thi thử (`/thi-thu/`), Góc học tập (`/goc-hoc-tap/`, 3 tab: #cam-nang, #thanh-tich, #thu-vien), Liên hệ. Bài viết vẫn ở `/cam-nang/<slug>/`.
+- Menu: Trang chủ, Về cô Nhung, Khóa học, Thi thử (`/thi-thu/`), Góc học tập (`/goc-hoc-tap/`: #cam-nang; tab #thanh-tich và #thu-vien chỉ hiện khi `media.json` có dữ liệu thật), Liên hệ. Bài viết vẫn ở `/cam-nang/<slug>/`.
+- Trang chủ: điểm nhấn duy nhất là bảng “tìm dòng sai” (`BatLoi`, đề ở `src/data/bat-loi.js`); đừng thêm hiệu ứng tự chạy cạnh nó. Đầu các trang con dùng `PageHero`.
 - Thi thử: đề ở `src/data/thi-thu.js` (q, o, a, e, h = gợi ý, s = các bước, viz = mô hình 3D CSS trong `src/scripts/viz3d.js`).
 
 ## Hai giao diện (chưa chốt)
-- `SITE.theme = 'sang'` là bản mới (trắng sáng, bảng phấn, bạn Bot), CSS ở `src/styles/sang.css`; bản cũ `'vui'` là các file CSS gốc. Nút “Xem giao diện cũ/mới” trong `Base.astro` đổi qua lại (nhớ ở localStorage `gd`).
+- `SITE.theme = 'sang'` là bản mới (trắng sáng, bảng phấn, bạn Bot), CSS ở `src/styles/sang.css`; bản cũ `'vui'` là các file CSS gốc. Nút “Xem giao diện cũ/mới” trong `Base.astro` đổi qua lại (nhớ ở localStorage `gd`), chỉ hiện khi mở bằng `?theme=vui`/`?theme=sang`, khách không thấy.
 - Phần tử chỉ của một bản gắn class `.v1` (cũ) hoặc `.v2` (mới). Ảnh bản mới ở `public/assets/v2/` (Codex tạo, phong cách 3D, nhân vật minh họa chứ không phải ảnh thật); `media.js` tự đổi ảnh mẫu sang thư mục này khi theme là `sang`.
 - Sửa giao diện thì kiểm tra cả hai bản.
 
@@ -34,3 +35,4 @@
 ## Kiểm tra trước khi push
 - `npm run build` không lỗi.
 - Chụp màn hình desktop 1440px và mobile 390px (Playwright): không tràn ngang, không lỗi console.
+- Muốn chấm lại giao diện: bảng chấm và kết quả các lần trước ở `docs/CHAM-DIEM.md`.

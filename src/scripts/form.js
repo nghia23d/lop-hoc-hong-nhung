@@ -43,7 +43,7 @@ $$('[data-subject]').forEach(function (a) {
           form.reset(); okMsg.textContent = '✓ Cô đã nhận được đăng ký. Cô sẽ gọi hoặc nhắn Zalo cho gia đình để hẹn lịch kiểm tra trình độ.';
         }, function () {
           err.textContent = 'Chưa gửi được (mạng chập chờn). Bấm “Nhắn Zalo” để gửi cho cô nhé.';
-        }).then(function () { btn.disabled = false; btn.textContent = 'Gửi đăng ký →'; });
+        }).then(function () { btn.disabled = false; btn.textContent = 'Gửi đăng ký'; });
         return;
       }
       if (via === 'sms') { location.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(msg); okMsg.textContent = 'Đang mở ứng dụng tin nhắn, chỉ cần bấm Gửi là xong!'; return; }

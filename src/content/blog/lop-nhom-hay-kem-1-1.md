@@ -35,4 +35,4 @@ Dù học nhóm hay 1-1, em đều được kiểm tra đầu vào, có lộ tr�
 
 Chưa chắc chọn hình thức nào? Cho em làm bài kiểm tra đầu vào miễn phí, cô sẽ tư vấn dựa trên kết quả thật của em.
 
-<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a></p>
+<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

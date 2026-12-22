@@ -4,13 +4,15 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require(process.env.PW || 'playwright-core');
 const ROOT = path.join(__dirname, '../..'), BLOG = path.join(ROOT, 'src/content/blog'), OUT = path.join(ROOT, 'public/assets/blog');
 const F = (p) => 'file://' + path.join(ROOT, p);
-const BG = { blue: ['#BFE2FF', '#EAF5FF', '#2563EB'], green: ['#C9F0DB', '#EEFBF3', '#0E7C50'], red: ['#FFD9D2', '#FFF3F0', '#E1272C'] };
+const BG = { blue: ['#BFE2FF', '#EAF5FF', '#2563EB'], green: ['#C9F0DB', '#EEFBF3', '#0E7C50'], red: ['#FFD9D2', '#FFF3F0', '#E1272C'], yellow: ['#FFE48F', '#FFF8DF', '#8A5A00'] };
+// mỗi chủ đề một màu
+const MAU = { 'Toán': 'blue', 'KHTN': 'green', 'Thi vào 10': 'red', 'THPT': 'red', 'Ba mẹ hỏi': 'yellow' };
 const POSE = ['co-chi', 'co-sach', 'co-like', 'co-nghi'];
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-const html = (d, i) => { const [a, b, c] = BG[d.color] || BG.blue, pose = d.subject === 'Ba mẹ hỏi' ? 'co-nghi' : POSE[i % 4];
+const html = (d, i) => { const [a, b, c] = BG[MAU[d.subject] || d.color] || BG.blue, pose = d.subject === 'Ba mẹ hỏi' ? 'co-nghi' : POSE[i % 4];
   return `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="${F('node_modules/@fontsource/baloo-2/800.css')}"><link rel="stylesheet" href="${F('node_modules/@fontsource/be-vietnam-pro/700.css')}"><style>
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:'Be Vietnam Pro',sans-serif;color:#17203D;background:linear-gradient(180deg,${a},${b})}
-.t{position:absolute;left:64px;top:56px;width:690px}
+.t{position:absolute;left:64px;top:56px;width:640px;z-index:2}
 .s{display:inline-block;background:#FFC21F;border-radius:99px;padding:8px 22px;font-size:24px;font-weight:700}
 .big{font-family:'Baloo 2';font-size:${d.big.length > 3 ? 120 : 168}px;line-height:1;color:${c};margin:18px 0 6px;white-space:nowrap}
 h1{font-family:'Baloo 2';font-size:${d.title.length > 60 ? 44 : 52}px;line-height:1.12;text-wrap:balance}

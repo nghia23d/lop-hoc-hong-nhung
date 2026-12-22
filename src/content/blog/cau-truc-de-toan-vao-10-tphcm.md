@@ -63,4 +63,4 @@ Bài không khó về tính toán, nhưng rất nhiều em mất điểm vì b�
 
 Nếu em đang học lớp 9, bước đầu tiên là biết mình đang hổng ở bài nào. Buổi kiểm tra đầu vào miễn phí ở lớp cô làm đúng việc đó, rồi cô lên lộ trình ôn theo từng tuần đến ngày thi.
 
-<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra đầu vào miễn phí →</a></p>
+<p><a class="btn btn-red btn-lg" href="/lien-he/#dang-ky">Đăng ký kiểm tra miễn phí →</a></p>

@@ -1,19 +1,18 @@
 ---
 // Thi thử: chọn môn + lớp, bốc ngẫu nhiên 10 câu (câu hình học/hóa có mô hình 3D), gợi ý, điểm, lời giải từng bước, ưu đãi.
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import Quiz from '../components/home/Quiz.astro';
+import ExamBank from '../components/home/ExamBank.astro';
 import { SITE } from '../config.mjs';
 import '../styles/thi-thu.css';
 ---
 <Base page="thi-thu">
-  <section class="page-hero">
-    <div class="wrap">
-      <p class="crumbs"><a href="/">Trang chủ</a> / Thi thử</p>
-      <p class="tag">Kiểm tra năng lực miễn phí</p>
-      <h1>Thi thử 10 phút,<br><span class="red">biết ngay em đang ở đâu.</span></h1>
-      <p class="lead">Chọn môn và lớp, làm 10 câu ngắn. Có gợi ý khi cần, điểm, lời giải từng bước và ưu đãi khi đăng ký học với cô.</p>
-    </div>
-  </section>
+<PageHero crumb="Thi thử" art="bot-laptop">
+  Thi thử 10 phút,<br><span class="red">biết em hổng ở đâu.</span>
+  <Fragment slot="lead">Chọn môn và lớp, làm 10 câu ngắn. Kẹt thì có gợi ý, làm xong có điểm và lời giải từng bước. Miễn phí, không cần để lại số điện thoại.</Fragment>
+</PageHero>
   <section class="sec pt-0">
     <div class="wrap" id="thi-thu" data-offer={SITE.offer.text} data-code={SITE.offer.code} data-endpoint={SITE.sheetEndpoint}>
       <div class="tt-pick" id="ttPick">
@@ -30,16 +29,18 @@ import '../styles/thi-thu.css';
         <div class="tt-grades" role="group" aria-label="Chọn lớp">
           {[6, 7, 8, 9, 10, 11, 12].map((g) => <button type="button" data-grade={g} aria-pressed={g === 9 ? 'true' : 'false'}><small>Lớp</small>{g}</button>)}
         </div>
-        <p class="tt-step"><span>3</span> Tên em <em>(không bắt buộc)</em></p>
-        <input class="tt-name" id="ttName" type="text" maxlength="40" autocomplete="given-name" placeholder="VD: Minh Anh" aria-label="Tên em (không bắt buộc)">
+        <p class="tt-step tt-ten"><span>3</span> Tên em <em>(không bắt buộc)</em></p>
+        <input class="tt-name" id="ttName" type="text" maxlength="40" autocomplete="given-name" placeholder="Tên em, không bắt buộc" aria-label="Tên em (không bắt buộc)">
         <div class="tt-go">
           <ul class="tt-facts"><li><Icon name="list-checks" size={18} /> 10 câu</li><li><Icon name="timer" size={18} /> khoảng 10 phút</li><li><Icon name="lightbulb" size={18} /> có gợi ý</li><li><Icon name="box" size={18} /> hình 3D</li></ul>
-          <button class="btn btn-red btn-lg" type="button" id="ttStart">Bắt đầu làm bài →</button>
+          <button class="btn btn-red btn-lg" type="button" id="ttStart">Bắt đầu làm bài</button>
         </div>
       </div>
       <div id="ttApp"></div>
       <p class="sr-only" id="ttSay" aria-live="polite"></p>
     </div>
   </section>
+  <Quiz />
+  <ExamBank />
   <script>import '../scripts/thi-thu.js';</script>
 </Base>

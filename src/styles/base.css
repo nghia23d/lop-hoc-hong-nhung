@@ -35,10 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sec-yellow{background:var(--yellow) radial-gradient(rgba(255,255,255,.5) 2.6px,transparent 2.8px) 0 0/24px 24px}
 .sec-dark{background:var(--ink) radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.4px) 0 0/22px 22px;color:#fff}
 .checker{height:20px;background:conic-gradient(var(--ink) 25%,var(--bg) 0 50%,var(--ink) 0 75%,var(--bg) 0) 0 0/20px 20px}
-.checker.on-tint{background:conic-gradient(var(--ink) 25%,#FFF1D9 0 50%,var(--ink) 0 75%,#FFF1D9 0) 0 0/20px 20px}
 .sec-head{position:relative;isolation:isolate;max-width:760px;margin-bottom:44px}
-.sec-head[data-num]::before{content:attr(data-num);position:absolute;left:calc(100% + 48px);top:-10px;font-size:170px;font-weight:900;line-height:1;color:rgba(225,39,44,.08);letter-spacing:-.06em;z-index:-1;pointer-events:none}
-.sec-head.center{margin-inline:auto;text-align:center}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin-bottom:18px}
 .tag::before{content:"";width:8px;height:8px;background:var(--red);border-radius:2px}
 .tag-dark{color:var(--yellow)}.tag-dark::before{background:var(--yellow)}
