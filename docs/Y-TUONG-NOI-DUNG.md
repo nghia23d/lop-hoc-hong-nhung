@@ -20,7 +20,7 @@ Chưa có thì web ẩn mục đó, không dùng nội dung mẫu.
 
 - **Câu chuyện tiến bộ** theo khung “Lúc đầu → cô làm gì → sau X tháng”, ẩn tên, có xin phép. Không dùng số liệu bịa.
 - **Chính sách học bù** viết rõ (nếu cô áp dụng): nhiều trung tâm không ghi, lớp nhỏ ghi rõ sẽ nổi bật.
-- **Khoảng học phí** (VD “từ … đ/tháng”): ba mẹ Việt thường tìm giá trước khi liên hệ.
+- **Khoảng học phí** (VD “từ … đ/tháng”): ba mẹ Việt thường tìm giá trước khi liên hệ. Tờ rơi đã ghi (700.000đ và 800.000đ), web chưa đăng, chờ cô đồng ý.
 - **Quà tặng tải về** (không cần server): đề thi thử Toán vào 10 có đáp án (PDF cô soạn), checklist “10 lỗi mất điểm”, bài kiểm tra đầu vào mini in được.
 - **Đố vui lớp 10–12** cho phần Thử sức (hiện có lớp 6–9) → thêm vào `src/data/quiz.js`.
 

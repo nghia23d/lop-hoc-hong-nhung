@@ -10,7 +10,7 @@ Mất khoảng 5 phút, miễn phí, không cần server.
    - Người có quyền truy cập: **Bất kỳ ai**
    Bấm Triển khai, cấp quyền khi Google hỏi.
 5. Copy **URL ứng dụng web** (dạng `https://script.google.com/macros/s/.../exec`).
-6. Dán URL đó vào `sheetEndpoint` trong `src/config.mjs`, push lên GitHub rồi chạy `npm run deploy`. Xong.
+6. Dán URL đó vào `sheetEndpoint` trong `src/config.mjs`, commit, `git pull`, push rồi chạy `npm run deploy`. Xong.
 
 Từ giờ, khi ba mẹ bấm “Gửi đăng ký”, một dòng mới xuất hiện trong Sheet (kèm email báo nếu đã điền).
 

@@ -40,4 +40,4 @@ Mỗi lần hai người chấm mới, không biết điểm cũ, xem ảnh ch�
 
 Sau lần chấm cuối đã sửa tiếp: ảnh bìa bị che chữ, tiêu đề lịch dính chữ, màu bìa theo chủ đề, bỏ dòng "Đang hoạt động" ở khung chat minh họa. Chưa chấm lại sau các sửa này.
 
-Còn thiếu, cần cô cung cấp mới lên điểm được: ảnh thật của cô và lớp, nơi học hoặc bằng cấp, khoảng học phí, lịch học chính thức và ngày khai giảng, link Google Sheet để form gửi thẳng.
+Còn thiếu, cần cô cung cấp mới lên điểm được: ảnh thật của cô và lớp, nơi học hoặc bằng cấp, cho phép đăng học phí lên web (tờ rơi đã có), lịch học chính thức và ngày khai giảng, link Google Sheet để form gửi thẳng.

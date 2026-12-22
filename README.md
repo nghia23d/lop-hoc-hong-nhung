@@ -24,14 +24,15 @@ npm run preview    # xem bản vừa build
 git pull && npm run deploy   # build + đẩy lên nhánh gh-pages, khoảng 1 phút sau web đổi
 ```
 
-Đẩy `main` hay lưu trong Pages CMS **không** làm web đổi, phải deploy. GitHub Actions đang bị khóa vì thanh toán, nên `.github/workflows/deploy.yml` chỉ chạy tay được khi mở khóa. `npm run deploy` build với thư mục con `/lop-hoc-hong-nhung/`; muốn xem `dist/` trên máy sau đó thì `npm run build` lại.
+Đẩy `main` hay lưu trong Pages CMS **không** làm web đổi, phải deploy. Ngược lại, deploy lấy file trên máy kể cả khi chưa commit, nên sửa xong thì commit, `git pull`, push rồi mới deploy để `main` khớp với web. GitHub Actions đang bị khóa vì thanh toán, nên `.github/workflows/deploy.yml` chỉ chạy tay được khi mở khóa. `npm run deploy` build với thư mục con `/lop-hoc-hong-nhung/`; muốn xem `dist/` trên máy sau đó thì `npm run build` lại.
 
 ## Muốn sửa gì thì mở file nào
 
 | Muốn sửa | File |
 |---|---|
 | Số điện thoại, Zalo, địa chỉ, fanpage, tên miền, menu, nhãn menu (`badge`), đợt khai giảng, ưu đãi | `src/config.mjs` |
-| Địa chỉ | `src/config.mjs`: `STREET`, `address`, `mapEmbed`, `mapLink`; rồi `seo.json`. Đổi phường, quận thì `grep -rn "Phú Nhuận" src` và sửa từng chỗ |
+| Số điện thoại, Zalo: những chỗ nằm ngoài `config.mjs` | `src/data/seo.json` (mô tả trang Liên hệ); tờ rơi: hai chân trang trong `tools/to-roi/to-roi.html` và mã QR (lệnh ở mục Tờ rơi) |
+| Địa chỉ | `src/config.mjs`: `STREET`, `address`, `mapEmbed`, `mapLink`; rồi `seo.json` và hai chân trang trong `tools/to-roi/to-roi.html`. Đổi phường, quận thì `grep -rn "Phú Nhuận" src` và sửa từng chỗ |
 | Màu, bo góc, font | `src/styles/sang.css` (bản đang chạy), `tokens.css` (bản `vui`), `themes.css` (`xanh`, `co-dien`). Màu chủ đạo còn viết thẳng ở vài chỗ: `grep -rnE "2563EB|37, ?99, ?235" src tools` |
 | Thêm một mục ở trang chủ | Tạo `src/components/home/<Tên>.astro` và `src/styles/home/<Tên>.css` (component tự import CSS của nó), chèn vào `src/pages/index.astro`. Mục chỉ dành cho bản mới thì gắn class `v2` |
 | Giao diện mặc định | `theme` trong `src/config.mjs`; xem thử bằng `?theme=vui` |
@@ -42,6 +43,10 @@ git pull && npm run deploy   # build + đẩy lên nhánh gh-pages, khoảng 1 p
 | Tiêu đề, mô tả trên Google | CMS hoặc `src/data/seo.json` |
 | Lịch khai giảng (trang Khóa học) | CMS hoặc `src/data/schedule.json`. `isSample: true` là lịch dự kiến, cột "Tình trạng" (`seats`) bị ẩn; cô chốt lịch thì đổi thành `false` |
 | Ảnh, video, điểm thi, cảm nhận thật | CMS hoặc `src/data/media.json` |
+| Chữ trang Khóa học, Về cô Nhung | `src/pages/khoa-hoc.astro`, `gioi-thieu.astro` |
+| Buổi học dài bao lâu, mấy buổi một tuần | `faq.json`, `khoa-hoc.astro`, `components/home/Method.astro` (cây thước chia theo số phút), tờ rơi |
+| Số năm dạy, tên học kỳ | `config.mjs`, rồi `seo.json` và tờ rơi vì hai chỗ này viết thẳng: `grep -rnE "8 năm|[Hh]ọc kỳ" src tools/to-roi` |
+| Tờ rơi in giấy: học phí, giờ học, chữ | `tools/to-roi/to-roi.html`, xem mục Tờ rơi |
 | Bài Cẩm nang | CMS hoặc `src/content/blog/`, xem dưới |
 | Thêm trang mới | `src/pages/<ten>.astro` với `<Base page="<id>">`, thêm mục cùng `id` vào `seo.json` và `.pages.yml`, thêm vào `NAV` trong `config.mjs` |
 
@@ -64,7 +69,7 @@ Nhóm ảnh, video, điểm thi, cảm nhận chưa có dữ liệu thật thì 
 src/config.mjs            thông tin chung, menu
 src/content.config.js     các trường của bài Cẩm nang
 src/layouts/Base.astro    <head>, SEO, đổi giao diện (?theme=)
-src/components/           Header, Footer, PageHero, Icon (Lucide), Logo; home/ là các mục
+src/components/           Header, Footer, PageHero, SectionHead, RegisterSection, FeatureVideo, Icon (Lucide), Logo; home/ là các mục
 src/data/                 nội dung dạng danh sách
 src/scripts/              main.js gọi từng module: nav, form, media, tabs, quiz, bat-loi…; trang Thi thử tự nạp thi-thu, viz3d (Three.js)
 src/styles/               sang.css ghi đè bản gốc; home/<Tên>.css theo từng mục; responsive.css là breakpoint chung
@@ -77,6 +82,12 @@ scripts/deploy.sh         lệnh deploy
 1. Tạo `src/content/blog/<slug>.md`. Bắt buộc: `title`, `description`, `date`, `subject` (Toán, KHTN, Thi vào 10, THPT, Ba mẹ hỏi), `readTime`, `cover` gồm `big`, `text`, `color` (red, green, blue; ảnh bìa lấy màu theo `subject`, không theo `color`). Tùy chọn: `seoTitle`, `seoDescription`, `image`, `draft`.
 2. Ảnh bìa: `PW=<đường dẫn playwright-core> CHROME=<đường dẫn Chrome> node tools/bia-blog/tao-bia.cjs <slug>` (tự điền `image`), rồi `node tools/bia-blog/anh-nho.mjs` tạo bản nhỏ cho danh sách. Playwright cài riêng, không có trong `package.json`.
 3. `npm run build`, xem thử, deploy.
+
+## Tờ rơi (`tools/to-roi/`)
+1. Sửa chữ hai mặt trong `to-roi.html`, màu và cỡ chữ trong `to-roi.css`.
+2. Đổi số Zalo thì tạo lại mã QR: `uv run --with segno python -c "import segno; segno.make('https://zalo.me/<số>', micro=False).save('tools/to-roi/qr-zalo.svg', dark='#17203d', border=0, omitsize=True, xmldecl=False)"`
+3. Xuất PDF (cần uv): `PW=<đường dẫn playwright-core> CHROME=<đường dẫn Chrome> node tools/to-roi/tao-pdf.cjs`. Bản `to-roi-A5-xen-3mm.pdf` gửi tiệm in, `to-roi-A5.pdf` để xem hoặc tự in.
+4. In thử một tờ, quét QR bằng điện thoại rồi mới in nhiều.
 
 ## Đề thi thử (`src/data/thi-thu.js`)
 Khóa: `toan-6` … `toan-12`, `khtn-6` … `khtn-9`, `khoa-hoc-10` … `khoa-hoc-12`. Mỗi đề 15 câu, mỗi lần thi bốc 10. Mỗi câu: `q` câu hỏi, `o` bốn đáp án, `a` vị trí đúng (0 = A), `e` lời giải ngắn, `h` gợi ý không lộ đáp án, `s` các bước giải, `viz` mô hình 3D (tùy chọn, vẽ ở `scripts/viz3d.js`, khung ở `viz-html.js`). Thêm lớp hoặc môn mới thì thêm nút chọn trong `src/pages/thi-thu.astro`.
