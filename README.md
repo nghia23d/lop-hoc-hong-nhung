@@ -12,6 +12,7 @@ Web giới thiệu lớp Toán và Khoa học tự nhiên của cô Lê Hồng N
 | Quy tắc cho AI, chỗ dễ sai | [CLAUDE.md](CLAUDE.md) |
 | Bảng chấm giao diện, điểm các lần trước | [docs/CHAM-DIEM.md](docs/CHAM-DIEM.md) |
 | Việc chờ cô Nhung, ý tưởng nội dung, chủ đề bài viết | [docs/Y-TUONG-NOI-DUNG.md](docs/Y-TUONG-NOI-DUNG.md) |
+| Đổi PDF đề, tài liệu Toán thành file Word sửa được theo mẫu trang của lớp | [tools/pdf-sang-word/README.md](tools/pdf-sang-word/README.md) |
 | Nhận đăng ký vào Google Sheet | [integrations/google-sheets/HUONG-DAN.md](integrations/google-sheets/HUONG-DAN.md) |
 
 ## Chạy và đưa lên web
@@ -74,7 +75,7 @@ src/data/                 nội dung dạng danh sách
 src/scripts/              main.js gọi từng module: nav, form, media, tabs, quiz, bat-loi…; trang Thi thử tự nạp thi-thu, viz3d (Three.js)
 src/styles/               sang.css ghi đè bản gốc; home/<Tên>.css theo từng mục; responsive.css là breakpoint chung
 public/assets/            v2/ ảnh bản đang chạy · blog/ ảnh bìa · media/ ảnh thật tải lên qua CMS
-tools/                    bia-blog/ tạo ảnh bìa · to-roi/ tờ rơi in A5 hai mặt · nhan-vat/ ghép nhân vật bản cũ
+tools/                    bia-blog/ tạo ảnh bìa · to-roi/ tờ rơi in A5 hai mặt · nhan-vat/ ghép nhân vật bản cũ · pdf-sang-word/ PDF tài liệu ra file Word
 scripts/deploy.sh         lệnh deploy
 ```
 

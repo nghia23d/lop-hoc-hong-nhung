@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 *.log
+__pycache__/
+# PDF gốc, chữ gõ lại, file Word: không đưa lên repo công khai
+tools/pdf-sang-word/.lam/
