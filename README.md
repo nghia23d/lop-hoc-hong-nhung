@@ -13,6 +13,7 @@ Web giới thiệu lớp Toán và Khoa học tự nhiên của cô Lê Hồng N
 | Bảng chấm giao diện, điểm các lần trước | [docs/CHAM-DIEM.md](docs/CHAM-DIEM.md) |
 | Việc chờ cô Nhung, ý tưởng nội dung, chủ đề bài viết | [docs/Y-TUONG-NOI-DUNG.md](docs/Y-TUONG-NOI-DUNG.md) |
 | Đổi PDF đề, tài liệu Toán thành file Word sửa được theo mẫu trang của lớp | [tools/pdf-sang-word/README.md](tools/pdf-sang-word/README.md) |
+| Xoá tên trung tâm trong PDF, giữ nguyên phần còn lại | `tools/pdf-sang-word/xoa-ten.py`, một lệnh ([cách chạy](tools/pdf-sang-word/README.md#chỉ-cần-xoá-tên-trung-tâm-giữ-nguyên-pdf)) |
 | Nhận đăng ký vào Google Sheet | [integrations/google-sheets/HUONG-DAN.md](integrations/google-sheets/HUONG-DAN.md) |
 
 ## Chạy và đưa lên web

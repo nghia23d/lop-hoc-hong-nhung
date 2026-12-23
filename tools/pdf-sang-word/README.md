@@ -6,6 +6,16 @@ Số điện thoại, địa chỉ, tên cô lấy từ `src/config.mjs`, đổi
 
 **Repo này công khai.** Không đưa lên git file PDF gốc, chữ đã gõ, hình đã cắt, file Word. Tất cả nằm trong `.lam/` (đã chặn ở `.gitignore`).
 
+## Chỉ cần xoá tên trung tâm, giữ nguyên PDF
+
+Hỏi trước cô cần bản nào. Nếu chỉ cần bỏ tên trung tâm, số điện thoại ở đầu và chân trang thì không phải làm file Word, chạy một lệnh (4 file, 700 trang mất 16 giây):
+
+```
+TIM="tên trung tâm|số điện thoại" uv run xoa-ten.py <file.pdf>…
+```
+
+File sạch nằm ở `.lam/sach/`, giữ tên cũ. Lệnh gỡ hẳn lớp chữ do Acrobat gắn chồng lên (không phải che trắng) rồi tự so từng trang với bản gốc. Xem ba dòng báo cuối: trang khác bản gốc, chữ bị mất, còn sót đều phải là "không có". Mở vài trang và các hình trong bài nhìn lại xem có logo nằm trong hình không. Báo "phải gỡ cách khác" là tên trung tâm in liền trong trang, khi đó mới tính tới che hoặc dựng lại.
+
 ## Chuẩn bị (một lần)
 
 - `uv` (chạy các file `.py`, tự tải thư viện), Node.
@@ -60,6 +70,7 @@ Lần đầu mất khoảng 50 phút vì vừa làm vừa viết công cụ. Có
 |---|---|
 | `chung.py` | Đường dẫn, đọc `cau-hinh.json`, chọn trang bằng `TU=` `DEN=` |
 | `tach.py` | PDF ra ảnh trang, chữ thô, hình cắt sẵn. Ngưỡng tìm hình đo trên mẫu đề LaTeX, mẫu khác thì chỉnh |
+| `xoa-ten.py` | Xoá tên trung tâm ở đầu, chân trang, giữ nguyên PDF |
 | `cat.py` | Cắt lại một hình theo toạ độ trên ảnh trang |
 | `QUY-TAC-GO.md` | Ký hiệu dòng và cách gõ công thức, trợ lý nào cũng phải đọc |
 | `go-lai.js`, `soat-de.js` | Hai workflow: gõ lại, giải thử tìm lỗi |

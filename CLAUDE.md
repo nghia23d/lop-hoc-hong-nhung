@@ -20,6 +20,7 @@ Web lớp học thêm của cô Lê Hồng Nhung (Astro 7, tĩnh). `README.md` c
 | Hỏi đáp, SEO, lịch khai giảng, ảnh thật | `src/data/faq.json`, `seo.json`, `schedule.json`, `media.json` (CMS đang dùng: giữ đúng tên trường) |
 | Bài Cẩm nang | `src/content/blog/<slug>.md`, xem README mục "Viết bài Cẩm nang" |
 | Tờ rơi in giấy (học phí, giờ học, chữ hai mặt) | `tools/to-roi/to-roi.html`, xong chạy lệnh ở đầu `tao-pdf.cjs`; số điện thoại đổi thì tạo lại `qr-zalo.svg` (lệnh ở README, mục Tờ rơi) |
+| Chỉ xoá tên trung tâm trong PDF, giữ nguyên hết | `tools/pdf-sang-word/xoa-ten.py`, cách chạy ở README cạnh nó. Không đưa PDF lên git |
 | PDF đề, tài liệu Toán → file Word theo mẫu trang của lớp | đọc `tools/pdf-sang-word/README.md` rồi làm theo từng bước. Không đưa PDF gốc, file Word lên git |
 | Menu điện thoại | `src/components/Header.astro`, `src/scripts/nav.js`, khối `#menu` trong `responsive.css`, phần ghi đè trong `sang.css` |
 
